@@ -118,8 +118,10 @@
       return html;
     });
 
+  // Si el enlace viene de un aviso de novedad (…&nov=…), se espera a la versión nueva para que la vea ya.
+  var fresca = /[?&](nov|fresca)=/.test(location.search);
   // Si ya había una guardada, la app se abre al instante con ella (también sin conexión).
-  if (guardada.indexOf('<html') >= 0) {
+  if (guardada.indexOf('<html') >= 0 && !fresca) {
     clearTimeout(lento); nueva.catch(function () {});
     // Se espera a que esta página termine de cargar: así la app la sustituye entera (si no, queda debajo de «Cargando…»).
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { mostrar(guardada); }, 0); });
@@ -130,6 +132,8 @@
   nueva.then(function (html) { clearTimeout(lento); mostrar(html); })
     .catch(function () {
       clearTimeout(lento);
+      // Sin conexión, aunque el enlace pidiera la versión nueva, se abre la guardada.
+      if (guardada.indexOf('<html') >= 0) { mostrar(guardada); return; }
       error('No se ha podido cargar tu app. Revisa tu conexión a internet y vuelve a intentarlo.', true);
     });
 })();
