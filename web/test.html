@@ -407,8 +407,8 @@ function resultado(r) {
     '<p class="meta">' + esc(P.sub) + '</p><ul class="lista-inc">' + P.inc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
     '<div class="tarjeta"><h3>Otras opciones</h3>' + otros.map(function (k) { return '<div class="otro"><div><b>' + t(k) + '</b><small>' + esc(PLANES[k].sub) + '</small></div><span data-no-tr>' + PLANES[k].precio + t('/mes') + '</span></div>'; }).join('') +
     '<p class="meta" style="margin:10px 0 0">IVA incluido · sin permanencia</p></div>' +
-    '<div class="final"><a class="btn prin" href="' + esc(urlForm) + '" target="_blank" rel="noopener" data-no-tr>' + t('Quiero el plan {plan} →').replace('{plan}', esc(t(reco.split(' · ')[0]))) + '</a>' +
-    '<a class="btn sec" href="' + esc(wa) + '" target="_blank" rel="noopener">Prefiero hablar antes por WhatsApp</a>' +
+    // 04/12/2026: «Quiero el plan» abre WhatsApp con Jan (el formulario largo lo envía Jan cuando el cliente ya está con él)
+    '<div class="final"><a class="btn prin" href="' + esc('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensajeWa(r, reco))) + '" target="_blank" rel="noopener" data-no-tr>' + t('Quiero el plan {plan} →').replace('{plan}', esc(t(reco.split(' · ')[0]))) + '</a>' +
     '<button type="button" class="btn borde" id="ver-planes" aria-expanded="false" aria-controls="planes-todos" data-no-tr>' + t('Ver todos los planes') + '</button></div>' +
     '<div class="planes-todos" id="planes-todos" hidden><h3 class="tit">' + t('Todos los planes') + '</h3>' + PLANES_WEB.map(function (p, i) { return '<div class="plan' + (p.destacado ? ' destacado' : '') + '" data-plan="' + i + '">' + htmlPlanT(p) + '</div>'; }).join('') +
     '<p class="meta" style="margin:0;text-align:center">' + t('IVA incluido · sin permanencia') + '</p></div>' +
