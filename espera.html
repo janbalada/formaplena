@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1516">
+<meta name="robots" content="noindex, nofollow">
+<title>Forma Plena · Lista de espera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Pantalla de espera de la app (04/12/2026): la app ya está instalada, pero se abre el día de la apertura. */
+:root { color-scheme: dark; --bg: #1E1516; --panel: #281C1D; --line: #3E2C2D; --ink: #FAF7F7; --muted: #C9B5B6; --rojo: #800E13; --rojo2: #9C4347; --rosa: #D3ABAC; --oro: #E7C66B; --ok: #BFE7E3; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.5 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+.envoltura { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 18px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 32px) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+h1, h2, .cifra, .marca { font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+.marca i { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #9C4347, #800E13 55%, #43070A); display: grid; place-items: center; font-style: normal; color: #fff; }
+.hero { border-radius: 24px; padding: 22px 20px 20px; background: linear-gradient(150deg, #9C4347 0%, #800E13 50%, #43070A 100%); }
+.hero small { font-size: 14px; opacity: .9; }
+.hero h1 { margin: 4px 0 6px; font-size: clamp(26px, 7vw, 34px); line-height: 1.08; letter-spacing: -.02em; font-weight: 900; }
+.hero p { margin: 0; font-size: 15px; opacity: .92; }
+.reloj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.reloj div { background: rgba(30, 21, 22, .55); border-radius: 14px; padding: 10px 4px 8px; text-align: center; }
+.reloj b { display: block; font-family: Outfit, sans-serif; font-size: clamp(26px, 8vw, 36px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.reloj span { font-size: 12.5px; opacity: .85; }
+.caja { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.caja h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; line-height: 1.2; }
+.caja p { margin: 0; color: var(--muted); font-size: 15px; }
+.puesto { display: flex; align-items: center; gap: 14px; }
+.puesto .cifra { flex: none; font-size: 40px; font-weight: 900; line-height: 1; color: var(--oro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 14px; border-radius: 14px; border: 0; font: 700 15px Inter, sans-serif; text-decoration: none; cursor: pointer; color: var(--ink); background: #3A2628; }
+.btn.wa { background: #1F8F4E; color: #fff; }
+.btn.rojo { background: var(--rojo); color: #fff; }
+.btn.ancho { grid-column: 1 / -1; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.nota { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.pasos-inst { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.pasos-inst li { margin: 4px 0; }
+.ok { color: var(--ok); font-weight: 600; }
+.vistas { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 12px -18px 0; padding-inline: 18px; scrollbar-width: none; }
+.vistas::-webkit-scrollbar { display: none; }
+.vista { flex: 0 0 78%; scroll-snap-align: start; background: #FAF7F7; color: #1E1516; border-radius: 18px; overflow: hidden; }
+.vista header { background: linear-gradient(135deg, #9C4347, #800E13); color: #fff; padding: 12px 14px; font: 800 15px Outfit, sans-serif; }
+.vista header small { display: block; font: 500 12px Inter, sans-serif; opacity: .85; }
+.vista .c { padding: 10px 12px 12px; display: grid; gap: 6px; font-size: 13px; }
+.fila { display: flex; justify-content: space-between; gap: 8px; background: #F2E7E7; border-radius: 9px; padding: 6px 9px; }
+.fila.hecha { background: #BFE7E3; }
+.fila b { font-weight: 700; }
+.chip { display: inline-block; border-radius: 999px; padding: 4px 10px; background: #F2E7E7; font-weight: 600; margin: 2px 2px 0 0; }
+.chip.on { background: #800E13; color: #fff; }
+.burb { max-width: 85%; padding: 7px 10px; border-radius: 12px; line-height: 1.35; }
+.burb.yo { background: #F2E7E7; justify-self: start; }
+.burb.jan { background: #800E13; color: #fff; justify-self: end; }
+.subir { color: #800E13; font-weight: 700; }
+.consejo h2 { color: var(--oro); }
+.pie { text-align: center; font-size: 13.5px; color: var(--muted); }
+.pie a { color: var(--ink); font-weight: 600; }
+.cargando { text-align: center; padding: 40px 0; color: var(--muted); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { .hero { animation: entra .4s ease; } @keyframes entra { from { opacity: 0; transform: translateY(8px); } } }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <div class="marca"><i>F</i>Forma Plena</div>
+  <div id="cargando" class="cargando">Cargando tu plaza…</div>
+  <div id="contenido" hidden>
+    <div style="display:grid;gap:14px">
+      <section class="hero" id="hero">
+        <small id="saludo"></small>
+        <h1 id="titulo"></h1>
+        <p id="subtitulo"></p>
+        <div class="reloj" id="reloj">
+          <div><b id="r-d">0</b><span data-t="días">días</span></div>
+          <div><b id="r-h">0</b><span data-t="horas">horas</span></div>
+          <div><b id="r-m">0</b><span data-t="min">min</span></div>
+          <div><b id="r-s">0</b><span data-t="seg">seg</span></div>
+        </div>
+        <div class="botones" id="abierta-btns" hidden><a class="btn wa ancho" id="btn-empezar" target="_blank" rel="noopener"></a></div>
+        <div class="botones" id="jan-btns"><a class="btn wa ancho" id="btn-jan" target="_blank" rel="noopener"></a></div>
+      </section>
+
+      <section class="caja">
+        <div class="puesto"><span class="cifra" id="puesto">–</span><div><h2 id="puesto-tit"></h2><p id="puesto-txt"></p></div></div>
+        <div class="botones">
+          <a class="btn wa" id="btn-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2z"/></svg><span data-t="Invitar por WhatsApp">Invitar por WhatsApp</span></a>
+          <button type="button" class="btn" id="btn-copiar" data-t="Copiar mi enlace">Copiar mi enlace</button>
+        </div>
+        <p class="nota" id="amigos"></p>
+      </section>
+
+      <section class="caja" id="instalar">
+        <h2 data-t="Ponla ya en tu móvil">Ponla ya en tu móvil</h2>
+        <p id="inst-txt" data-t="Así, el día que se abra, la tendrás a un toque.">Así, el día que se abra, la tendrás a un toque.</p>
+        <ol class="pasos-inst" id="inst-pasos"></ol>
+        <div class="botones" id="inst-btn-caja" hidden><button type="button" class="btn rojo ancho" id="btn-instalar" data-t="Instalar la app">Instalar la app</button></div>
+      </section>
+
+      <section class="caja">
+        <h2 data-t="Lo que tendrás dentro">Lo que tendrás dentro</h2>
+        <p data-t="Tu entrenador en el móvil: el plan hecho para ti, con revisión cada semana.">Tu entrenador en el móvil: el plan hecho para ti, con revisión cada semana.</p>
+        <div class="vistas" aria-label="Vista previa de la app">
+          <div class="vista"><header><span data-t="Tu entreno de hoy">Tu entreno de hoy</span><small data-t="Lunes · Pierna">Lunes · Pierna</small></header><div class="c">
+            <div class="fila hecha"><span>Sentadilla goblet</span><b>3 × 12 · 16 kg ✓</b></div>
+            <div class="fila hecha"><span>Hip thrust</span><b>3 × 10 · 40 kg ✓</b></div>
+            <div class="fila"><span>Zancadas</span><b>3 × 10</b></div>
+            <span class="subir" data-t="↑ Hoy toca subir a 42,5 kg">↑ Hoy toca subir a 42,5 kg</span></div></div>
+          <div class="vista"><header><span data-t="Tu alimentación">Tu alimentación</span><small data-t="Con opciones para elegir">Con opciones para elegir</small></header><div class="c">
+            <b data-t="Comida">Comida</b>
+            <div><span class="chip on" data-t="Salmón con patata">Salmón con patata</span><span class="chip" data-t="Pollo con arroz">Pollo con arroz</span><span class="chip" data-t="Lentejas">Lentejas</span></div>
+            <b data-t="Cena">Cena</b>
+            <div><span class="chip" data-t="Tortilla y ensalada">Tortilla y ensalada</span><span class="chip on" data-t="Revuelto de gambas">Revuelto de gambas</span></div></div></div>
+          <div class="vista"><header><span data-t="Chat con Jan">Chat con Jan</span><small data-t="Te contesta tu entrenador">Te contesta tu entrenador</small></header><div class="c">
+            <div class="burb yo" data-t="La prensa está ocupada 😅">La prensa está ocupada 😅</div>
+            <div class="burb jan" data-t="Cámbiala por sentadilla búlgara, 3 × 10. ¡Dale!">Cámbiala por sentadilla búlgara, 3 × 10. ¡Dale!</div>
+            <div class="burb yo" data-t="¡Hecho! Nuevo récord 💪">¡Hecho! Nuevo récord 💪</div></div></div>
+          <div class="vista"><header><span data-t="Liga del mes">Liga del mes</span><small data-t="Opcional, si te apetece">Opcional, si te apetece</small></header><div class="c">
+            <div class="fila"><span>1.º Marta</span><b>1.240</b></div>
+            <div class="fila hecha"><span data-t="2.º Tú">2.º Tú</span><b>1.180</b></div>
+            <div class="fila"><span>3.º Àlex</span><b>960</b></div></div></div>
+        </div>
+        <p class="nota" data-t="Pantallas de ejemplo.">Pantallas de ejemplo.</p>
+      </section>
+
+      <section class="caja consejo" id="consejo" hidden>
+        <p class="nota" style="margin:0 0 4px" data-t="Consejo de la semana">Consejo de la semana</p>
+        <h2 id="consejo-tit"></h2>
+        <p id="consejo-txt"></p>
+      </section>
+
+      <p class="pie"><span data-t="¿Dudas?">¿Dudas?</span> <a href="https://wa.me/34681193409" target="_blank" rel="noopener" data-t="Escríbele a Jan">Escríbele a Jan</a> · WhatsApp 681 19 34 09</p>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const TOKEN = '__TOKEN__', API = '__API__';
+  const TR = {
+    ca: { 'días': 'dies', 'horas': 'hores', 'min': 'min', 'seg': 'seg', 'Invitar por WhatsApp': 'Convida per WhatsApp', 'Copiar mi enlace': 'Copia el meu enllaç', 'Ponla ya en tu móvil': 'Posa-la ja al mòbil', 'Así, el día que se abra, la tendrás a un toque.': 'Així, el dia que s\'obri, la tindràs a un toc.', 'Instalar la app': 'Instal·la l\'app', 'Lo que tendrás dentro': 'El que tindràs a dins', 'Tu entrenador en el móvil: el plan hecho para ti, con revisión cada semana.': 'El teu entrenador al mòbil: el pla fet per a tu, amb revisió cada setmana.', 'Tu entreno de hoy': 'El teu entrenament d\'avui', 'Lunes · Pierna': 'Dilluns · Cama', '↑ Hoy toca subir a 42,5 kg': '↑ Avui toca pujar a 42,5 kg', 'Tu alimentación': 'La teva alimentació', 'Con opciones para elegir': 'Amb opcions per triar', 'Comida': 'Dinar', 'Cena': 'Sopar', 'Salmón con patata': 'Salmó amb patata', 'Pollo con arroz': 'Pollastre amb arròs', 'Lentejas': 'Llenties', 'Tortilla y ensalada': 'Truita i amanida', 'Revuelto de gambas': 'Remenat de gambes', 'Chat con Jan': 'Xat amb en Jan', 'Te contesta tu entrenador': 'Et respon el teu entrenador', 'La prensa está ocupada 😅': 'La premsa està ocupada 😅', 'Cámbiala por sentadilla búlgara, 3 × 10. ¡Dale!': 'Canvia-la per esquat búlgar, 3 × 10. Som-hi!', '¡Hecho! Nuevo récord 💪': 'Fet! Nou rècord 💪', 'Liga del mes': 'Lliga del mes', 'Opcional, si te apetece': 'Opcional, si et ve de gust', '2.º Tú': '2n Tu', 'Pantallas de ejemplo.': 'Pantalles d\'exemple.', 'Consejo de la semana': 'Consell de la setmana', '¿Dudas?': 'Dubtes?', 'Escríbele a Jan': 'Escriu-li a en Jan' },
+    en: { 'días': 'days', 'horas': 'hours', 'min': 'min', 'seg': 'sec', 'Invitar por WhatsApp': 'Invite on WhatsApp', 'Copiar mi enlace': 'Copy my link', 'Ponla ya en tu móvil': 'Add it to your phone now', 'Así, el día que se abra, la tendrás a un toque.': 'So on opening day it\'s one tap away.', 'Instalar la app': 'Install the app', 'Lo que tendrás dentro': 'What you\'ll get', 'Tu entrenador en el móvil: el plan hecho para ti, con revisión cada semana.': 'Your coach on your phone: a plan made for you, reviewed every week.', 'Tu entreno de hoy': 'Today\'s workout', 'Lunes · Pierna': 'Monday · Legs', '↑ Hoy toca subir a 42,5 kg': '↑ Today: go up to 42.5 kg', 'Tu alimentación': 'Your nutrition', 'Con opciones para elegir': 'With options to choose from', 'Comida': 'Lunch', 'Cena': 'Dinner', 'Salmón con patata': 'Salmon and potato', 'Pollo con arroz': 'Chicken and rice', 'Lentejas': 'Lentils', 'Tortilla y ensalada': 'Omelette and salad', 'Revuelto de gambas': 'Prawn scramble', 'Chat con Jan': 'Chat with Jan', 'Te contesta tu entrenador': 'Your coach replies', 'La prensa está ocupada 😅': 'The leg press is busy 😅', 'Cámbiala por sentadilla búlgara, 3 × 10. ¡Dale!': 'Swap it for Bulgarian split squats, 3 × 10. Go!', '¡Hecho! Nuevo récord 💪': 'Done! New record 💪', 'Liga del mes': 'Monthly league', 'Opcional, si te apetece': 'Optional, if you like', '2.º Tú': '2nd You', 'Pantallas de ejemplo.': 'Sample screens.', 'Consejo de la semana': 'Tip of the week', '¿Dudas?': 'Questions?', 'Escríbele a Jan': 'Message Jan' }
+  };
+  let LANG = 'es';
+  const t = s => (TR[LANG] && TR[LANG][s]) || s;
+  const $ = id => document.getElementById(id);
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalada = () => { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  let D = null, avisoInst = null;
+
+  function api(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    if (!API || API.indexOf('__') === 0) return new Promise(function (ok, ko) { const r = google.script.run.withSuccessHandler(ok).withFailureHandler(ko); r[fn].apply(r, [TOKEN].concat(args)); });
+    return fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ fn: fn, args: [TOKEN].concat(args) }) })
+      .then(r => r.json()).then(j => { if (j && j.ok) return j.r; throw new Error((j && j.error) || 'Error'); });
+  }
+
+  function textos() {
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.getAttribute('data-t')); });
+    document.documentElement.lang = LANG;
+  }
+
+  function pintar() {
+    LANG = { ca: 'ca', en: 'en' }[D.idioma] || 'es';
+    textos();
+    const abierta = D.abierta || Date.now() >= Date.parse(D.apertura);
+    const T = {
+      es: { hola: '¡Hola, ' + D.nombre + '!', esp: 'Ya tienes tu plaza en la lista de espera', espSub: 'La app de Forma Plena se abre el 23 de diciembre. Tú entras de los primeros.', ab: '¡La app ya está abierta!', abSub: 'Escríbele a Jan para elegir tu plan y activar tu cuenta.', empezar: 'Quiero empezar', puesto: 'Tu puesto en la lista', puestoTxt: 'de ' + D.total + ' personas. Cada amigo que se apunte con tu enlace te sube ' + D.sube + ' puestos.', amigos: n => n ? 'Has traído ' + n + (n === 1 ? ' amigo' : ' amigos') + '. ¡Gracias!' : 'Todavía no has invitado a nadie.', copiado: '¡Enlace copiado!', msgAmigo: '¡Me he apuntado a Forma Plena, un entrenador con app que te hace el plan de entreno y alimentación! Haz el test de 2 minutos y entra en la lista de espera: ', hablar: 'Hablar con Jan por WhatsApp', msgHablar: 'Hola Jan, soy ' + D.nombre + ', estoy en la lista de espera de Forma Plena y me gustaría hablar contigo.', msgJan: 'Hola Jan, soy ' + D.nombre + ' y estaba en la lista de espera. Quiero empezar, ¿qué plan me recomiendas?', yaInst: '✓ Ya la tienes en tu móvil. El día 23 se abre aquí mismo.', ios: ['Abre este enlace en Safari.', 'Pulsa el botón Compartir (el cuadrado con la flecha).', 'Elige «Añadir a pantalla de inicio».'], android: ['Pulsa el menú ⋮ de Chrome, arriba a la derecha.', 'Elige «Instalar aplicación» o «Añadir a pantalla de inicio».'] },
+      ca: { hola: 'Hola, ' + D.nombre + '!', esp: 'Ja tens la teva plaça a la llista d\'espera', espSub: 'L\'app de Forma Plena s\'obre el 23 de desembre. Tu hi entres dels primers.', ab: 'L\'app ja és oberta!', abSub: 'Escriu-li a en Jan per triar el teu pla i activar el compte.', empezar: 'Vull començar', puesto: 'La teva posició a la llista', puestoTxt: 'de ' + D.total + ' persones. Cada amic que s\'apunti amb el teu enllaç et fa pujar ' + D.sube + ' posicions.', amigos: n => n ? 'Has portat ' + n + (n === 1 ? ' amic' : ' amics') + '. Gràcies!' : 'Encara no has convidat ningú.', copiado: 'Enllaç copiat!', msgAmigo: 'M\'he apuntat a Forma Plena, un entrenador amb app que et fa el pla d\'entrenament i alimentació! Fes el test de 2 minuts i entra a la llista d\'espera: ', hablar: 'Parla amb en Jan per WhatsApp', msgHablar: 'Hola Jan, soc ' + D.nombre + ', soc a la llista d\'espera de Forma Plena i m\'agradaria parlar amb tu.', msgJan: 'Hola Jan, soc ' + D.nombre + ' i era a la llista d\'espera. Vull començar, quin pla em recomanes?', yaInst: '✓ Ja la tens al mòbil. El dia 23 s\'obre aquí mateix.', ios: ['Obre aquest enllaç amb Safari.', 'Toca el botó Compartir (el quadrat amb la fletxa).', 'Tria «Afegir a la pantalla d\'inici».'], android: ['Toca el menú ⋮ de Chrome, a dalt a la dreta.', 'Tria «Instal·la l\'aplicació» o «Afegeix a la pantalla d\'inici».'] },
+      en: { hola: 'Hi, ' + D.nombre + '!', esp: 'You\'re on the waiting list', espSub: 'The Forma Plena app opens on 23 December. You\'ll be among the first in.', ab: 'The app is open!', abSub: 'Message Jan to choose your plan and activate your account.', empezar: 'I want to start', puesto: 'Your place in the list', puestoTxt: 'of ' + D.total + ' people. Each friend who joins with your link moves you up ' + D.sube + ' places.', amigos: n => n ? 'You\'ve brought ' + n + (n === 1 ? ' friend' : ' friends') + '. Thanks!' : 'You haven\'t invited anyone yet.', copiado: 'Link copied!', msgAmigo: 'I\'ve joined Forma Plena, a coach with an app who builds your training and nutrition plan! Take the 2-minute test and join the waiting list: ', hablar: 'Talk to Jan on WhatsApp', msgHablar: 'Hi Jan, I\'m ' + D.nombre + ', I\'m on the Forma Plena waiting list and I\'d like to talk to you.', msgJan: 'Hi Jan, I\'m ' + D.nombre + ' and I was on the waiting list. I want to start, which plan do you recommend?', yaInst: '✓ It\'s already on your phone. On the 23rd it opens right here.', ios: ['Open this link in Safari.', 'Tap Share (the square with the arrow).', 'Choose “Add to Home Screen”.'], android: ['Tap Chrome\'s ⋮ menu, top right.', 'Choose “Install app” or “Add to Home screen”.'] }
+    }[LANG];
+    window.T = T;
+    $('saludo').textContent = T.hola;
+    $('titulo').textContent = abierta ? T.ab : T.esp;
+    $('subtitulo').textContent = abierta ? T.abSub : T.espSub;
+    $('reloj').hidden = abierta;
+    $('abierta-btns').hidden = !abierta;
+    $('jan-btns').hidden = abierta;
+    $('btn-jan').textContent = T.hablar;
+    $('btn-jan').href = 'https://wa.me/34681193409?text=' + encodeURIComponent(T.msgHablar);
+    $('btn-empezar').textContent = T.empezar;
+    $('btn-empezar').href = 'https://wa.me/34681193409?text=' + encodeURIComponent(T.msgJan);
+    $('puesto').textContent = 'n.º ' + D.puesto;
+    $('puesto-tit').textContent = T.puesto;
+    $('puesto-txt').textContent = T.puestoTxt;
+    $('amigos').textContent = T.amigos(D.amigos);
+    $('btn-wa').href = 'https://wa.me/?text=' + encodeURIComponent(T.msgAmigo + D.enlaceAmigo);
+    if (instalada()) { $('inst-txt').textContent = T.yaInst; $('inst-pasos').innerHTML = ''; $('inst-txt').className = 'ok'; }
+    else $('inst-pasos').innerHTML = (IOS ? T.ios : T.android).map(p => '<li>' + p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</li>').join('');
+    if (D.consejo) { $('consejo').hidden = false; $('consejo-tit').textContent = D.consejo.titulo; $('consejo-txt').textContent = D.consejo.texto; }
+    $('cargando').hidden = true; $('contenido').hidden = false;
+    reloj();
+  }
+
+  function reloj() {
+    if (!D) return;
+    let s = Math.max(0, Math.floor((Date.parse(D.apertura) - Date.now()) / 1000));
+    if (s === 0 && !$('reloj').hidden) { D.abierta = true; pintar(); return; }
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60); s -= m * 60;
+    $('r-d').textContent = d; $('r-h').textContent = String(h).padStart(2, '0'); $('r-m').textContent = String(m).padStart(2, '0'); $('r-s').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(reloj, 1000);
+
+  $('btn-copiar').addEventListener('click', function () {
+    if (!D) return;
+    const b = this, hecho = () => { b.textContent = window.T.copiado; setTimeout(() => { b.textContent = t('Copiar mi enlace'); }, 2000); };
+    try { navigator.clipboard.writeText(D.enlaceAmigo).then(hecho, () => { prompt('', D.enlaceAmigo); }); } catch (e) { try { prompt('', D.enlaceAmigo); } catch (e2) {} }
+  });
+  window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); avisoInst = ev; $('inst-btn-caja').hidden = false; });
+  $('btn-instalar').addEventListener('click', function () { if (avisoInst) { avisoInst.prompt(); avisoInst = null; $('inst-btn-caja').hidden = true; } });
+
+  function cargar(intento) {
+    api('listaDatos').then(function (r) { D = r; pintar(); }).catch(function (e) {
+      if (intento < 2) return setTimeout(function () { cargar(intento + 1); }, 1500);
+      $('cargando').textContent = (e && e.message) || 'No se ha podido cargar tu plaza. Revisa tu conexión.';
+    });
+  }
+  cargar(0);
+}
+</script>
+</body>
+</html>
