@@ -403,7 +403,9 @@ function resultado(r) {
     '<button type="button" class="btn borde" id="ver-planes" aria-expanded="false" aria-controls="planes-todos" data-no-tr>' + t('Ver todos los planes') + '</button></div>' +
     '<div class="planes-todos" id="planes-todos" hidden><h3 class="tit">' + t('Todos los planes') + '</h3>' + PLANES_WEB.map(function (p, i) { return '<div class="plan' + (p.destacado ? ' destacado' : '') + '" data-plan="' + i + '">' + htmlPlanT(p) + '</div>'; }).join('') +
     '<p class="meta" style="margin:0;text-align:center">' + t('IVA incluido · sin permanencia') + '</p></div>' +
-    '<p class="nota" style="text-align:center;margin-top:14px">' + (enHorario() ? 'Jan te escribirá por WhatsApp en unos minutos.' : 'Jan te escribirá por WhatsApp mañana a primera hora.') + '</p></section>';
+    '<p class="nota" style="text-align:center;margin-top:14px">' + (enHorario() ? 'Jan te escribirá por WhatsApp en unos minutos.' : 'Jan te escribirá por WhatsApp mañana a primera hora.') + '</p>' +
+    // 06/12/2026: también puede elegir ya la hora de su llamada con Jan (20 min)
+    (r.llamada ? '<p class="nota" style="text-align:center;margin-top:8px">¿Prefieres elegir tú la hora? <a href="' + esc(r.llamada) + '" style="color:var(--ok);font-weight:700">Reserva tu llamada de 20 minutos con Jan →</a></p>' : '') + '</section>';
   $('#test').innerHTML = h;
   traducir($('#test'));
   // 28/11/2026: «Ver más» no despliega: abre WhatsApp con Jan, con el plan recomendado

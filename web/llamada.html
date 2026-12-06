@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1516">
+<link rel="icon" href="icons/favicon.ico?v=3" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
+<title>Tu llamada con Jan · Forma Plena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Reserva de la llamada con Jan para quien ha hecho el test (06/12/2026). Mismo diseño que el test. */
+:root {
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --violeta: #D3ABAC; --soft: #33191B; --ok: #BFE7E3; --error: #F4A7A0; --rojo: #800E13; --naranja: #E7C66B;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  --f-disp: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.envoltura { max-width: 560px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2, h3 { font-family: var(--f-disp); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.cab { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 900; font-size: 18px; text-decoration: none; color: inherit; }
+.marca i { width: 32px; height: 32px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; }
+.cab small { color: var(--muted); font-weight: 600; font-size: 14px; }
+.hero { background: var(--grad); border-radius: 24px; padding: 22px; color: #fff; }
+.hero h1 { font-size: clamp(26px, 6.5vw, 34px); font-weight: 800; }
+.hero p { margin-top: 8px; opacity: .92; }
+.bloque { margin-top: 24px; }
+.bloque h2 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+.medios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.op { font: inherit; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 14px; padding: 12px 8px; font-weight: 600; cursor: pointer; text-align: center; min-width: 0; }
+.op span { display: block; font-size: 20px; }
+.op[aria-pressed="true"] { border-color: #B97A7D; background: var(--soft); }
+.op:hover { border-color: #5A4243; }
+.op:focus-visible, .btn:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.dias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.dia { flex: none; width: 74px; scroll-snap-align: start; }
+.dia b { display: block; font-family: var(--f-disp); font-size: 22px; font-weight: 800; }
+.dia small { display: block; color: var(--muted); font-size: 12px; text-transform: capitalize; }
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.horas .op { padding: 10px 4px; font-family: var(--f-disp); font-weight: 700; font-size: 17px; }
+.acciones { margin-top: 26px; }
+.btn { font-family: var(--f-disp); font-weight: 800; font-size: 17px; border-radius: 999px; padding: 15px 22px; border: 0; cursor: pointer; text-decoration: none; display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; }
+.btn.prin { background: var(--rojo); color: #FAF7F7; box-shadow: 0 4px 12px rgba(128, 14, 19, .35); }
+.btn.prin:not([disabled]):hover { background: #5A0A0D; }
+.btn.prin[disabled] { opacity: .45; box-shadow: none; cursor: default; }
+.btn.sec { background: transparent; color: var(--ink); border: 2px solid var(--line); margin-top: 10px; }
+.nota { font-size: 13px; color: var(--muted); margin-top: 10px; text-align: center; }
+.error { color: var(--error); font-size: 14px; font-weight: 600; margin-top: 12px; min-height: 1em; }
+.cargando { text-align: center; padding: 60px 0; }
+.rueda { width: 46px; height: 46px; margin: 0 auto 18px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--violeta); animation: g .9s linear infinite; }
+@keyframes g { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rueda { animation: none; } }
+.cargando p { color: var(--muted); }
+.ok { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin-top: 16px; text-align: center; }
+.ok .grande { font-size: 44px; }
+.ok h2 { font-size: 26px; margin-top: 6px; }
+.ok .cuando { font-family: var(--f-disp); font-size: 20px; font-weight: 800; color: var(--ok); margin-top: 12px; }
+.ok p { color: var(--muted); margin-top: 8px; }
+.ok a { color: var(--ok); word-break: break-all; }
+.pie { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+.pie a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="cab">
+    <a class="marca" href="./"><i>F</i>Forma Plena</a>
+    <small>20 min · gratis</small>
+  </header>
+  <main id="app"><div class="cargando"><div class="rueda"></div><p>Buscando los huecos libres de Jan…</p></div></main>
+  <p class="pie">¿Prefieres escribir? <a href="https://wa.me/34681193409" target="_blank" rel="noopener">WhatsApp · 681 19 34 09</a></p>
+</div>
+<script>
+var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
+var CLAVE = (new URLSearchParams(location.search).get('c') || '').replace(/[^a-zA-Z0-9]/g, '');
+var D = null, sel = { medio: 'WhatsApp', fecha: '', hora: '' }, cambiando = false;
+var ICONO = { WhatsApp: '💬', 'Teléfono': '📞', Videollamada: '🎥' };
+var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+var $ = function (s) { return document.querySelector(s); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(fn, args) {
+  return fetch(SERVIDOR, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ fn: fn, args: [CLAVE].concat(args || []) }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Error'); return j.r; });
+}
+function error(msg) {
+  $('#app').innerHTML = '<div class="cargando"><h2>Vaya…</h2><p style="margin-top:8px">' + esc(msg) + '</p></div>';
+}
+function cargar() {
+  if (CLAVE.length < 16) return error('Este enlace no está completo. Escríbele a Jan por WhatsApp y te pasa uno nuevo.');
+  api('llamadaHuecos').then(function (r) { D = r; if (r.reserva && !cambiando) hecho(r.reserva); else pintar(); })
+    .catch(function (e) { error(e && e.message && e.message !== 'Failed to fetch' ? e.message : 'No se ha podido cargar. Revisa tu conexión y vuelve a intentarlo.'); });
+}
+function pintar() {
+  if (!sel.fecha && D.dias.length) sel.fecha = D.dias[0].fecha;
+  var dia = D.dias.filter(function (d) { return d.fecha === sel.fecha; })[0];
+  var h = '<section class="hero"><h1>' + (D.nombre ? esc(D.nombre) + ', elige' : 'Elige') + ' cuándo hablamos</h1>' +
+    '<p>Una llamada de ' + D.minutos + ' minutos con Jan para ver tu objetivo y cómo te puede ayudar. Sin compromiso.</p></section>';
+  h += '<div class="bloque"><h2>¿Cómo prefieres hablar?</h2><div class="medios">' + D.medios.map(function (m) {
+    return '<button type="button" class="op" data-medio="' + esc(m) + '" aria-pressed="' + (sel.medio === m) + '"><span aria-hidden="true">' + (ICONO[m] || '📞') + '</span>' + esc(m) + '</button>';
+  }).join('') + '</div></div>';
+  if (!D.dias.length) {
+    h += '<div class="bloque"><p>Ahora mismo Jan no tiene huecos libres en las próximas dos semanas. Escríbele por WhatsApp y buscáis una hora.</p></div>';
+  } else {
+    h += '<div class="bloque"><h2>Día</h2><div class="dias">' + D.dias.map(function (d) {
+      var f = new Date(d.fecha + 'T12:00:00');
+      return '<button type="button" class="op dia" data-fecha="' + d.fecha + '" aria-pressed="' + (sel.fecha === d.fecha) + '"><small>' + DIAS[f.getDay()] + '</small><b>' + f.getDate() + '</b><small>' + f.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '') + '</small></button>';
+    }).join('') + '</div></div>';
+    h += '<div class="bloque"><h2>Hora</h2><div class="horas">' + (dia ? dia.horas : []).map(function (x) {
+      return '<button type="button" class="op" data-hora="' + x + '" aria-pressed="' + (sel.hora === x) + '">' + x + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="acciones"><button type="button" class="btn prin" id="reservar"' + (sel.hora ? '' : ' disabled') + '>' + (sel.hora ? 'Reservar ' + esc(textoSel()) : 'Elige una hora') + '</button>' +
+      (cambiando && D.reserva ? '<button type="button" class="btn sec" id="volver">Dejarla como estaba</button>' : '') +
+      '<p class="nota">Hora de España peninsular. ' + (sel.medio === 'Videollamada' ? 'Te daremos el enlace de la videollamada al reservar.' : 'Jan te llamará al número que pusiste en el test.') + '</p><p class="error" id="err"></p></div>';
+  }
+  $('#app').innerHTML = h;
+}
+function textoSel() {
+  var f = new Date(sel.fecha + 'T12:00:00');
+  return f.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + ' a las ' + sel.hora;
+}
+function hecho(r) {
+  $('#app').innerHTML = '<div class="ok"><div class="grande" aria-hidden="true">✅</div><h2>¡Llamada reservada!</h2>' +
+    '<p class="cuando">' + esc(r.texto.charAt(0).toUpperCase() + r.texto.slice(1)) + '</p>' +
+    '<p>' + (/video/i.test(r.medio) ? 'Por videollamada' + (r.enlace ? ': <a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">' + esc(r.enlace) + '</a>' : '. Jan te enviará el enlace por WhatsApp.') : (/whats/i.test(r.medio) ? 'Jan te llamará por WhatsApp.' : 'Jan te llamará por teléfono.')) + '</p>' +
+    '<p>Si te surge algo, puedes cambiar la hora aquí mismo.</p>' +
+    '<button type="button" class="btn sec" id="cambiar">Cambiar la hora</button></div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.medio) { sel.medio = b.dataset.medio; pintar(); }
+  else if (b.dataset.fecha) { sel.fecha = b.dataset.fecha; sel.hora = ''; pintar(); }
+  else if (b.dataset.hora) { sel.hora = b.dataset.hora; pintar(); var r = $('#reservar'); if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else if (b.id === 'cambiar') { cambiando = true; sel.fecha = ''; sel.hora = ''; pintar(); }
+  else if (b.id === 'volver') { cambiando = false; hecho(D.reserva); }
+  else if (b.id === 'reservar' && sel.hora) {
+    b.disabled = true; b.textContent = 'Reservando…';
+    api('llamadaReservar', [sel.fecha, sel.hora, sel.medio]).then(function (r) {
+      if (r.ok) { D.reserva = r.reserva; cambiando = false; hecho(r.reserva); return; }
+      if (r.ocupado) { D.dias = r.dias || []; sel.hora = ''; pintar(); $('#err').textContent = 'Esa hora se acaba de ocupar. Elige otra, por favor.'; }
+    }).catch(function (err) {
+      b.disabled = false; b.textContent = 'Reservar ' + textoSel();
+      $('#err').textContent = err && err.message && err.message !== 'Failed to fetch' ? err.message : 'No se ha podido reservar. Revisa tu conexión y vuelve a intentarlo.';
+    });
+  }
+});
+cargar();
+</script>
+</body>
+</html>
