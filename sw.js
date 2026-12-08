@@ -1,7 +1,7 @@
-// Forma Plena · guarda la pasarela de la app en el móvil para que abra rápido y también sin conexión.
+// Método Tesón · guarda la pasarela de la app en el móvil para que abra rápido y también sin conexión.
 // Solo se ocupa de la puerta de la app (index, icono y manifest). La web pública (web/) no pasa por aquí.
 // También recibe los avisos en el móvil (🔔): al llegar uno, pide el texto al servidor y lo muestra.
-var CACHE = 'fp-puerta-v2';
+var CACHE = 'fp-puerta-v3';
 // Servidor de la app (para pedir el texto de cada aviso)
 var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
 var BASICOS = ['./', './index.html', './manifest.webmanifest', './icons/favicon-32.png', './icons/apple-touch-icon.png'];
@@ -54,9 +54,9 @@ function avisosPendientes() {
 }
 self.addEventListener('push', function (e) {
   e.waitUntil(avisosPendientes().then(function (lista) {
-    if (!lista.length) lista = [{ id: 'fp', titulo: 'Forma Plena', texto: 'Tienes un aviso nuevo en tu app.' }];
+    if (!lista.length) lista = [{ id: 'fp', titulo: 'Método Tesón', texto: 'Tienes un aviso nuevo en tu app.' }];
     return Promise.all(lista.slice(-3).map(function (a) {
-      return self.registration.showNotification(a.titulo || 'Forma Plena', {
+      return self.registration.showNotification(a.titulo || 'Método Tesón', {
         body: a.texto || '', icon: 'icons/icono-192.png', badge: 'icons/favicon-32.png', tag: a.id || 'fp', data: { url: './' }
       });
     }));
