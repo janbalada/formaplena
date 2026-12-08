@@ -207,6 +207,7 @@ var R = { frena: [], lugar: [], mejora: [] }, paso = 0;
 var VISITA = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), MARCADOS = {};
 function marca(p) {
   if (MARCADOS[p]) return; MARCADOS[p] = 1;
+  if (window.MT_EVENTO) MT_EVENTO('test_paso', { paso: String(p) });
   try { fetch(SERVIDOR, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify({ fn: 'testPaso', args: ['', VISITA, p, ref ? 'amigo' : 'web'] }) }).catch(function () {}); } catch (e) {}
 }
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -380,6 +381,7 @@ function enviar() {
 function resultado(r) {
   window.ULTIMO_RES = r;
   marca('resultado');
+  if (window.MT_EVENTO) MT_EVENTO('generate_lead', { pagina: 'test', via: 'panel' });
   $('#barra').style.width = '100%';
   $('#cuenta').textContent = t('¡Listo!');
   // 28/11/2026: el formulario se abre sabiendo que ya ha hecho el test (se salta los datos básicos)
@@ -557,5 +559,6 @@ ponerIdioma(LANG);
 try { document.getElementById('anio').textContent = new Date().getFullYear(); } catch (e) {}
 pintar();
 </script>
+<script src="medicion.js"></script>
 </body>
 </html>

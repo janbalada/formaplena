@@ -661,6 +661,7 @@ var WEB = {
   document.getElementById('pop-ir').addEventListener('click', function (e) {
     var err = popError(); popActualizar();
     if (err) { e.preventDefault(); document.getElementById('pop-error').textContent = err; return; }
+    if (window.MT_EVENTO) MT_EVENTO('generate_lead', { pagina: 'web', via: 'whatsapp' });
     setTimeout(function () { pop.close ? pop.close() : pop.removeAttribute('open'); }, 300);
   });
   document.getElementById('pop-form').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('pop-ir').click(); });
@@ -725,47 +726,6 @@ var WEB = {
   });
 })();
 </script>
-<script>
-// Píxel de Meta para medir los anuncios. Solo funciona si WEB.metaPixel tiene un ID
-// y la persona pulsa «Aceptar» en el aviso; si lo rechaza o no contesta, no se carga nada.
-(function () {
-  var id = window.WEB && WEB.metaPixel ? String(WEB.metaPixel).replace(/\D/g, '') : '';
-  if (!id) return;
-  var CLAVE = 'mt_medicion';
-  var TXT = {
-    es: ['Usamos una cookie de Meta solo para saber si nuestros anuncios funcionan. ¿La aceptas?', 'Aceptar', 'Rechazar', 'Más información'],
-    ca: ['Fem servir una galeta de Meta només per saber si els nostres anuncis funcionen. L\'acceptes?', 'Acceptar', 'Rebutjar', 'Més informació'],
-    en: ['We use a Meta cookie only to know whether our ads work. Do you accept it?', 'Accept', 'Decline', 'More information']
-  };
-  function cargar() {
-    if (window.fbq) return;
-    var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-    if (!window._fbq) window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    var s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(s);
-    fbq('init', id); fbq('track', 'PageView');
-    document.addEventListener('click', function (ev) {
-      var a = ev.target.closest && ev.target.closest('a'); if (!a || !a.href) return;
-      if (/test\.html|docs\.google\.com\/forms/.test(a.href)) fbq('track', 'Lead');
-      else if (/wa\.me\//.test(a.href)) fbq('track', 'Contact');
-    });
-  }
-  var v = null; try { v = localStorage.getItem(CLAVE); } catch (e) {}
-  if (v === 'si') { cargar(); return; }
-  if (v === 'no') return;
-  var l = TXT[document.documentElement.lang] ? document.documentElement.lang : 'es', x = TXT[l];
-  var c = document.createElement('div');
-  c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Cookies');
-  c.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#1E1516;color:#FAF7F7;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 14px/1.45 Inter,system-ui,sans-serif';
-  c.innerHTML = '<p style="margin:0 0 10px">' + x[0] + ' <a href="privacidad.html" style="color:#F2C9CB">' + x[3] + '</a></p>' +
-    '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-m="no" style="font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid #6E5F65;background:transparent;color:#FAF7F7;cursor:pointer">' + x[2] + '</button>' +
-    '<button type="button" data-m="si" style="font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:0;background:#FAF7F7;color:#800E13;cursor:pointer">' + x[1] + '</button></div>';
-  c.addEventListener('click', function (ev) {
-    var b = ev.target.closest('button'); if (!b) return;
-    try { localStorage.setItem(CLAVE, b.dataset.m); } catch (e) {}
-    c.remove(); if (b.dataset.m === 'si') cargar();
-  });
-  document.body.appendChild(c);
-})();
-</script>
+<script src="medicion.js"></script>
 </body>
 </html>
