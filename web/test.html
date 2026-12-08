@@ -175,6 +175,8 @@ input[type=text], input[type=tel], input[type=number] { font: inherit; font-size
 @keyframes wa-late { 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 @media (prefers-reduced-motion: reduce) { .wa-fondo, .wa-caja, .wa-ico { animation: none; } }
 @media (max-width: 420px) { .campos { grid-template-columns: 1fr 1fr; } .opciones.dos { grid-template-columns: 1fr; } }
+/* 08/12/2026 (28): en móviles estrechos la cabecera se partía en dos líneas */
+@media (max-width: 380px) { .marca { font-size: 16px; gap: 8px; white-space: nowrap; } .marca i { width: 28px; height: 28px; font-size: 14px; } .cab small { font-size: 12.5px; white-space: nowrap; } .cab-der { gap: 6px; } }
 </style>
 </head>
 <body>

@@ -103,7 +103,8 @@ html, body { overflow-x: clip; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--bg); z-index: 29; pointer-events: none; }
 @media (max-width: 1180px) { .cab { margin-inline: -12px; padding-inline: 14px; } }
 section[id], main[id] { scroll-margin-top: 84px; }
-@media (max-width: 720px) {
+/* 08/12/2026 (28): en tablet (hasta 900 px) el menú también pasa a dos filas; antes se partían «Método Tesón» y «Qué incluye» */
+@media (max-width: 900px) {
   .cab { flex-wrap: wrap; row-gap: 8px; padding-block: 12px 10px; margin-top: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); border-radius: 16px; }
   .cab-btns { gap: 6px; }
   .cab-btn { min-height: 36px; padding: 6px 12px; font-size: 13px; }
@@ -119,6 +120,8 @@ section[id], main[id] { scroll-margin-top: 84px; }
   .cab nav { gap: 9px; font-size: 13px; }
   section[id], main[id] { scroll-margin-top: 104px; }
 }
+/* 08/12/2026 (28): en móviles muy estrechos (320–370 px) el selector de idioma quedaba fuera de la pantalla */
+@media (max-width: 370px) { .cab nav a[href="#metodo"] { display: none; } }
 
 /* Portada */
 .portada { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 40px 72px; }
