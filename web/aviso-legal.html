@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aviso legal de Método Tesón: quién está detrás de la web, cómo contactar y las condiciones de uso.">
+<meta name="theme-color" content="#1E1516">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<title>Aviso legal · Método Tesón</title>
+<style>
+/* Aviso legal (auditoría del 09/12/2026, decisión 1 · LSSI, artículo 10). Mismo estilo que privacidad.html. Sin fuentes ni servicios externos. */
+:root {
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --violeta: #D3ABAC; --rojo: #800E13; --oro: #E7C66B;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.envoltorio { max-width: 760px; margin: 0 auto; padding: 18px 20px 48px; }
+.cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px 18px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; text-decoration: none; color: inherit; white-space: nowrap; }
+.marca i { width: 32px; height: 32px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; }
+.idioma select { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 10px; min-height: 34px; }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 6px; }
+h2 { font-size: 19px; margin: 30px 0 6px; color: var(--violeta); }
+p, li, dd { color: #EDE3E3; }
+a { color: var(--oro); }
+.fecha { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.caja { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 18px 0; }
+.pie { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pie a { color: inherit; font-weight: 700; text-decoration: none; }
+.pie-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.pie a, .pie-cookies { display: inline-flex; align-items: center; min-height: 24px; }
+.pie-cookies { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+[data-lang] { display: none; }
+html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="en"] [data-lang="en"] { display: block; }
+html[lang="es"] span[data-lang="es"], html[lang="ca"] span[data-lang="ca"], html[lang="en"] span[data-lang="en"] { display: inline; }
+.datos h2 { margin-top: 0; }
+.datos dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 10px 0 0; }
+.datos dt { color: var(--muted); font-weight: 700; }
+.datos dd { margin: 0; overflow-wrap: anywhere; }
+.falta { border-color: #E5484D; background: #3A1416; font-weight: 700; }
+@media (max-width: 520px) { .datos dl { grid-template-columns: 1fr; gap: 0; } .datos dd { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+  <header class="cab">
+    <a class="marca" href="./"><i>T</i>Método Tesón</a>
+    <label class="idioma"><select id="idioma" aria-label="Idioma"><option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option></select></label>
+  </header>
+
+  <div data-lang="es"><h1>Aviso legal</h1><p class="fecha">Última actualización: 9 de diciembre de 2026</p></div>
+  <div data-lang="ca"><h1>Avís legal</h1><p class="fecha">Última actualització: 9 de desembre de 2026</p></div>
+  <div data-lang="en"><h1>Legal notice</h1><p class="fecha">Last updated: 9 December 2026</p></div>
+
+  <div class="caja falta" id="faltan" hidden>Faltan tus datos (nombre, NIF y dirección) en el apartado 1. Sin ellos, esta página no se puede publicar.</div>
+
+  <!-- Datos del titular (LSSI, art. 10.1 a y e): una sola vez para los 3 idiomas -->
+  <section class="caja datos" id="datos">
+    <h2><span data-lang="es">1. Quién está detrás de esta web</span><span data-lang="ca">1. Qui hi ha darrere d'aquest web</span><span data-lang="en">1. Who runs this website</span></h2>
+    <dl>
+      <dt><span data-lang="es">Titular</span><span data-lang="ca">Titular</span><span data-lang="en">Owner</span></dt>
+      <dd>
+Jan Balada Caudet
+      </dd>
+      <dt><span data-lang="es">NIF</span><span data-lang="ca">NIF</span><span data-lang="en">Tax ID (NIF)</span></dt>
+      <dd>
+23877827D
+      </dd>
+      <dt><span data-lang="es">Dirección</span><span data-lang="ca">Adreça</span><span data-lang="en">Address</span></dt>
+      <dd>
+Avinguda de Madrid, 9, 08028 Barcelona
+      </dd>
+      <dt><span data-lang="es">Email</span><span data-lang="ca">Correu</span><span data-lang="en">Email</span></dt>
+      <dd><a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a></dd>
+      <dt>WhatsApp</dt>
+      <dd><a href="https://wa.me/34681193409"><span data-lang="en">+34 </span>681 19 34 09</a></dd>
+      <dt><span data-lang="es">Nombre comercial</span><span data-lang="ca">Nom comercial</span><span data-lang="en">Trading name</span></dt>
+      <dd>Método Tesón</dd>
+      <dt><span data-lang="es">Actividad</span><span data-lang="ca">Activitat</span><span data-lang="en">Activity</span></dt>
+      <dd><span data-lang="es">Entrenamiento personal online y pautas de alimentación</span><span data-lang="ca">Entrenament personal en línia i pautes d'alimentació</span><span data-lang="en">Online personal training and eating guidelines</span></dd>
+    </dl>
+  </section>
+
+  <!-- ===================== CASTELLANO ===================== -->
+  <main data-lang="es">
+    <h2>2. Qué ofrece esta web</h2>
+    <p>Método Tesón es un servicio de entrenamiento personal online, con pautas de alimentación y seguimiento por una app y por chat. En esta web se explican los planes, hay un test gratis y orientativo y puedes escribir a Jan.</p>
+
+    <h2>3. Precios</h2>
+    <p>Los precios de la web están en euros e incluyen el IVA.</p>
+
+    <h2>4. Salud</h2>
+    <p>El test, los vídeos y lo que se publica en la web son orientativos y generales: no sustituyen el consejo de un médico ni de otro profesional sanitario. Si tienes una lesión o una enfermedad, consulta antes con un profesional sanitario.</p>
+    <p>Las pautas de alimentación acompañan al entrenamiento de personas sanas. No son un tratamiento: si tienes una enfermedad o necesitas una alimentación especial, acude a tu médico o a un dietista-nutricionista.</p>
+
+    <h2>5. Contenidos y marca</h2>
+    <p>Los textos, las imágenes, los vídeos, el logotipo y el nombre «Método Tesón» son del titular de la web o se usan con licencia o permiso. No se pueden copiar ni reutilizar con fines comerciales sin permiso por escrito.</p>
+
+    <h2>6. Errores y cambios</h2>
+    <p>La web se revisa para que la información sea correcta y esté al día, pero puede tener algún error o quedarse desfasada. Si ves alguno, escribe a Jan y lo revisará.</p>
+
+    <h2>7. Enlaces a otras webs</h2>
+    <p>La web enlaza a WhatsApp, Instagram y formularios de Google. Esas páginas tienen sus propias condiciones y su propia política de privacidad, que no dependen de Método Tesón.</p>
+
+    <h2>8. Tus datos y las cookies</h2>
+    <p>En la <a href="privacidad.html">política de privacidad</a> se explica qué datos se guardan y para qué. Puedes cambiar tu elección sobre las cookies cuando quieras desde el enlace «Cookies» del pie.</p>
+
+    <h2>9. Ley aplicable</h2>
+    <p>Esta web se rige por la ley española. Si eres consumidor, conservas todos los derechos que te reconoce la ley. Si tienes cualquier queja, escribe a Jan por WhatsApp o email.</p>
+  </main>
+
+  <!-- ===================== CATALÀ ===================== -->
+  <main data-lang="ca">
+    <h2>2. Què ofereix aquest web</h2>
+    <p>Método Tesón és un servei d'entrenament personal en línia, amb pautes d'alimentació i seguiment per una app i per xat. En aquest web s'expliquen els plans, hi ha un test gratuït i orientatiu i pots escriure a en Jan.</p>
+
+    <h2>3. Preus</h2>
+    <p>Els preus del web són en euros i inclouen l'IVA.</p>
+
+    <h2>4. Salut</h2>
+    <p>El test, els vídeos i el que es publica al web són orientatius i generals: no substitueixen el consell d'un metge ni d'un altre professional sanitari. Si tens una lesió o una malaltia, consulta-ho abans amb un professional sanitari.</p>
+    <p>Les pautes d'alimentació acompanyen l'entrenament de persones sanes. No són un tractament: si tens una malaltia o necessites una alimentació especial, adreça't al teu metge o a un dietista-nutricionista.</p>
+
+    <h2>5. Continguts i marca</h2>
+    <p>Els textos, les imatges, els vídeos, el logotip i el nom «Método Tesón» són del titular del web o s'utilitzen amb llicència o permís. No es poden copiar ni reutilitzar amb finalitats comercials sense permís per escrit.</p>
+
+    <h2>6. Errors i canvis</h2>
+    <p>El web es revisa perquè la informació sigui correcta i estigui al dia, però pot tenir algun error o quedar desfasada. Si en veus algun, escriu a en Jan i ho revisarà.</p>
+
+    <h2>7. Enllaços a altres webs</h2>
+    <p>El web enllaça a WhatsApp, Instagram i formularis de Google. Aquestes pàgines tenen les seves pròpies condicions i la seva pròpia política de privacitat, que no depenen de Método Tesón.</p>
+
+    <h2>8. Les teves dades i les galetes</h2>
+    <p>A la <a href="privacidad.html">política de privacitat</a> s'explica quines dades es guarden i per a què. Pots canviar la teva elecció sobre les galetes quan vulguis des de l'enllaç «Galetes» del peu.</p>
+
+    <h2>9. Llei aplicable</h2>
+    <p>Aquest web es regeix per la llei espanyola. Si ets consumidor, conserves tots els drets que et reconeix la llei. Si tens qualsevol queixa, escriu a en Jan per WhatsApp o correu.</p>
+  </main>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <main data-lang="en">
+    <h2>2. What this website offers</h2>
+    <p>Método Tesón is an online personal training service, with eating guidelines and follow-up through an app and chat. This website explains the plans, has a free test for guidance only and lets you message Jan.</p>
+
+    <h2>3. Prices</h2>
+    <p>Prices on this website are in euros and include VAT.</p>
+
+    <h2>4. Health</h2>
+    <p>The test, the videos and what is published on this website are general and for guidance only: they do not replace advice from a doctor or another health professional. If you have an injury or an illness, check with a health professional first.</p>
+    <p>The eating guidelines go with the training of healthy people. They are not a treatment: if you have an illness or need a special way of eating, see your doctor or a dietitian-nutritionist.</p>
+
+    <h2>5. Content and brand</h2>
+    <p>The texts, images, videos, logo and the name “Método Tesón” belong to the owner of this website or are used under licence or with permission. They may not be copied or reused for commercial purposes without written permission.</p>
+
+    <h2>6. Mistakes and changes</h2>
+    <p>The website is checked to keep the information correct and up to date, but it may contain a mistake or become outdated. If you spot one, message Jan so it can be checked.</p>
+
+    <h2>7. Links to other websites</h2>
+    <p>This website links to WhatsApp, Instagram and Google forms. Those pages have their own terms and privacy policies, which do not depend on Método Tesón.</p>
+
+    <h2>8. Your data and cookies</h2>
+    <p>The <a href="privacidad.html">privacy policy</a> explains what data is stored and why. You can change your cookie choice at any time from the “Cookies” link at the bottom of the page.</p>
+
+    <h2>9. Applicable law</h2>
+    <p>This website is governed by Spanish law. If you are a consumer, you keep all the rights the law gives you. If you have any complaint, message Jan on WhatsApp or by email.</p>
+  </main>
+
+  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><a href="privacidad.html" id="priv">Privacidad</a><button type="button" class="pie-cookies js-cookies" id="cookies">Cookies</button><a href="./" id="volver">← Volver a la web</a></span></footer>
+</div>
+<script>
+(function () {
+  var LANGS = ['es', 'ca', 'en'],
+      VOLVER = { es: '← Volver a la web', ca: '← Tornar al web', en: '← Back to the website' },
+      PRIV = { es: 'Privacidad', ca: 'Privacitat', en: 'Privacy' },
+      TITULO = { es: 'Aviso legal', ca: 'Avís legal', en: 'Legal notice' };
+  function elegir() {
+    var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+    if (LANGS.indexOf(q) >= 0) return q;
+    try { var g = localStorage.getItem('fp_lang'); if (LANGS.indexOf(g) >= 0) return g; } catch (e) {}
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
+    for (var i = 0; i < ls.length; i++) { var c = String(ls[i]).toLowerCase().slice(0, 2); if (LANGS.indexOf(c) >= 0) return c; if (c === 'eu' || c === 'gl') return 'es'; }
+    return 'es';
+  }
+  function poner(l, guardar) {
+    document.documentElement.lang = l;
+    document.getElementById('idioma').value = l;
+    document.getElementById('volver').textContent = VOLVER[l];
+    document.getElementById('volver').href = './?lang=' + l;
+    document.getElementById('priv').textContent = PRIV[l];
+    document.getElementById('cookies').textContent = l === 'ca' ? 'Galetes' : 'Cookies';
+    document.title = TITULO[l] + ' · Método Tesón';
+    if (guardar) { try { localStorage.setItem('fp_lang', l); } catch (e) {} }
+  }
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  document.getElementById('idioma').addEventListener('change', function () { poner(this.value, true); });
+  poner(elegir(), false);
+  // Mientras quede algún hueco sin rellenar, se avisa arriba: así no se publica
+  if (/RELLENA_/.test(document.getElementById('datos').textContent)) document.getElementById('faltan').hidden = false;
+})();
+</script>
+<!-- Como en privacidad.html: medicion.js solo vuelve a abrir el aviso de cookies desde el pie; en esta página no carga nada -->
+<script>window.MT_SOLO_AVISO = true;</script>
+<script src="medicion.js"></script>
+</body>
+</html>

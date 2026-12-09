@@ -197,7 +197,7 @@ input[type=text], input[type=tel], input[type=number] { font: inherit; font-size
   </header>
   <div class="barra" aria-hidden="true"><div id="barra"></div></div>
   <main id="test"></main>
-  <footer class="pie" data-no-tr><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><a href="https://wa.me/34681193409" target="_blank" rel="noopener">WhatsApp · 681 19 34 09</a><a href="mailto:janbaladacaudetd@gmail.com">Email · janbaladacaudetd@gmail.com</a><button type="button" class="pie-cookies js-cookies">Cookies</button></span></footer>
+  <footer class="pie" data-no-tr><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><a href="https://wa.me/34681193409" target="_blank" rel="noopener">WhatsApp · 681 19 34 09</a><a href="mailto:janbaladacaudetd@gmail.com">Email · janbaladacaudetd@gmail.com</a><a href="aviso-legal.html" target="_blank" rel="noopener" class="js-aviso">Aviso legal</a><button type="button" class="pie-cookies js-cookies">Cookies</button></span></footer>
 </div>
 <script>
 var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
@@ -717,6 +717,7 @@ function ponerIdioma(l) {
   document.title = t('Test gratis · Método Tesón');
   document.querySelectorAll('.js-idioma').forEach(function (s) { s.value = l; });
   document.querySelectorAll('.js-cookies').forEach(function (b) { b.textContent = l === 'ca' ? 'Galetes' : 'Cookies'; });
+  document.querySelectorAll('.js-aviso').forEach(function (a) { a.textContent = l === 'ca' ? 'Avís legal' : l === 'en' ? 'Legal notice' : 'Aviso legal'; });
 }
 document.querySelector('.js-idioma').addEventListener('change', function () {
   if ($('#test .paso') && !window.ULTIMO_RES) guardarCampos();

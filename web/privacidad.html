@@ -58,7 +58,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <div class="caja">En pocas palabras: tus datos (también los de salud) solo se usan para prepararte y seguir tu plan. No se venden ni se ceden a nadie. Puedes pedir que se borren cuando quieras escribiendo a Jan.</div>
 
     <h2>1. Quién trata tus datos</h2>
-    <p>Jan Balada, entrenador de Método Tesón (coaching online de entreno y nutrición). Contacto: WhatsApp <a href="https://wa.me/34681193409">681 19 34 09</a> · email <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
+    <p>Jan Balada Caudet, entrenador personal de Método Tesón (entrenamiento personal online y pautas de alimentación). El NIF y la dirección están en el <a href="aviso-legal.html">aviso legal</a>. Contacto: WhatsApp <a href="https://wa.me/34681193409">681 19 34 09</a> · email <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
 
     <h2>2. Qué datos se guardan</h2>
     <ul>
@@ -113,7 +113,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <div class="caja">En poques paraules: les teves dades (també les de salut) només s'utilitzen per preparar i seguir el teu pla. No es venen ni es cedeixen a ningú. Pots demanar que s'esborrin quan vulguis escrivint a en Jan.</div>
 
     <h2>1. Qui tracta les teves dades</h2>
-    <p>Jan Balada, entrenador de Método Tesón (coaching en línia d'entrenament i nutrició). Contacte: WhatsApp <a href="https://wa.me/34681193409">681 19 34 09</a> · correu <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
+    <p>Jan Balada Caudet, entrenador personal de Método Tesón (entrenament personal en línia i pautes d'alimentació). El NIF i l'adreça són a l'<a href="aviso-legal.html">avís legal</a>. Contacte: WhatsApp <a href="https://wa.me/34681193409">681 19 34 09</a> · correu <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
 
     <h2>2. Quines dades es guarden</h2>
     <ul>
@@ -168,7 +168,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <div class="caja">In short: your data (health data included) is only used to prepare and follow your plan. It is never sold or passed on. You can ask for it to be deleted at any time by messaging Jan.</div>
 
     <h2>1. Who handles your data</h2>
-    <p>Jan Balada, coach at Método Tesón (online training and nutrition coaching). Contact: WhatsApp <a href="https://wa.me/34681193409">+34 681 19 34 09</a> · email <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
+    <p>Jan Balada Caudet, personal trainer at Método Tesón (online personal training and eating guidelines). The tax ID (NIF) and address are in the <a href="aviso-legal.html">legal notice</a>. Contact: WhatsApp <a href="https://wa.me/34681193409">+34 681 19 34 09</a> · email <a href="mailto:janbaladacaudetd@gmail.com">janbaladacaudetd@gmail.com</a>.</p>
 
     <h2>2. What data is stored</h2>
     <ul>
@@ -216,7 +216,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>The app uses no advertising or analytics cookies: it stores your access link, language and preferences on your phone so it works faster. The website and the test only use measurement cookies (Google Analytics, to count visits, and the Meta pixel, to know whether ads work) if you accept them in the notice shown when you arrive. If you decline or do not answer, they are not loaded. You can change your mind at any time from the “Cookies” link at the bottom of the website.</p>
   </main>
 
-  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><button type="button" class="pie-cookies js-cookies" id="cookies">Cookies</button><a href="./" id="volver">← Volver a la web</a></span></footer>
+  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><a href="aviso-legal.html" id="aviso">Aviso legal</a><button type="button" class="pie-cookies js-cookies" id="cookies">Cookies</button><a href="./" id="volver">← Volver a la web</a></span></footer>
 </div>
 <script>
 (function () {
@@ -235,6 +235,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     document.getElementById('volver').textContent = VOLVER[l];
     document.getElementById('volver').href = './?lang=' + l;
     document.getElementById('cookies').textContent = l === 'ca' ? 'Galetes' : 'Cookies';
+    document.getElementById('aviso').textContent = { es: 'Aviso legal', ca: 'Avís legal', en: 'Legal notice' }[l];
     document.title = { es: 'Privacidad', ca: 'Privacitat', en: 'Privacy' }[l] + ' · Método Tesón';
     if (guardar) { try { localStorage.setItem('fp_lang', l); } catch (e) {} }
   }
