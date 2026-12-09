@@ -213,13 +213,13 @@ function marca(p) {
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function $(s) { return document.querySelector(s); }
 
-// Planes (propuesta del 25/11/2026, orientativa)
+// Planes (propuesta del 25/11/2026, orientativa; 09/12/2026: Premium a 89 €, igual que en la web)
 var PLANES = {
   'Esencial': { precio: '29 €', sub: 'Entreno y nutrición, con una revisión al mes', inc: ['Rutina y pautas de alimentación a medida', 'App con el vídeo de cada ejercicio y tu progreso', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 48 h'] },
   'Esencial · solo entreno': { precio: '15 €', sub: 'Tu entreno a medida, con una revisión al mes', inc: ['Rutina a medida', 'App con el vídeo de cada ejercicio y tu progreso', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 48 h'] },
   'Esencial · solo nutrición': { precio: '15 €', sub: 'Tus pautas de alimentación, con una revisión al mes', inc: ['Pautas de alimentación con opciones para elegir', 'Marca tus comidas en la app en un toque', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 48 h'] },
   'Completo': { precio: '49 €', sub: 'Entreno y nutrición, revisados contigo cada semana', inc: ['Rutina y pautas de alimentación a medida', 'Revisión cada domingo y ajustes según tu progreso', 'Chat con tu entrenador, respuesta en menos de 24 h', 'Videollamada de bienvenida de 20 minutos'] },
-  'Premium': { precio: '79 €', sub: 'El trato más cercano, con videollamada cada 15 días', inc: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día'] }
+  'Premium': { precio: '89 €', sub: 'El trato más cercano, con videollamada cada 15 días', inc: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día'] }
 };
 function recomendar(acomp, necesita) {
   var r = { mes: 'Esencial', semana: 'Completo', cerca: 'Premium' }[acomp] || 'Completo';
@@ -568,7 +568,7 @@ var PLANES_WEB = [
         { nombre: 'Solo nutrición', incluye: ['Pautas de alimentación a medida, con opciones', 'Marca tus comidas en la app en un toque', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 48 h'] }] }] },
   { nombre: 'Completo', precio: 49, detalle: 'Entreno y nutrición, revisados contigo cada semana.', destacado: true, sello: 'El más elegido',
     incluye: ['Rutina y pautas de alimentación a medida', 'Revisión cada domingo y ajustes', 'Chat con tu entrenador, respuesta en menos de 24 h', 'Videollamada de bienvenida', 'Informe mensual de tu progreso', 'Calentamiento guiado, liga y retos del mes'] },
-  { nombre: 'Premium', precio: 79, detalle: 'El trato más cercano: hablamos cara a cara cada dos semanas.',
+  { nombre: 'Premium', precio: 89, detalle: 'El trato más cercano: hablamos cara a cara cada dos semanas.',
     incluye: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día', 'Informe mensual comentado contigo', 'Plazas limitadas'] }
 ];
 function precioT(n) { return LANG === 'en' ? '€' + n + '<small> /month</small>' : n + ' €<small> /mes</small>'; }
