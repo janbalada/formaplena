@@ -36,6 +36,10 @@ a { color: var(--oro); }
 .caja { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 18px 0; }
 .pie { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .pie a { color: inherit; font-weight: 700; text-decoration: none; }
+/* 09/12/2026 (auditoría): enlace «Cookies» (C2) y enlaces del pie de al menos 24 px de alto (C16) */
+.pie-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.pie a, .pie-cookies { display: inline-flex; align-items: center; min-height: 24px; }
+.pie-cookies { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
 [data-lang] { display: none; }
 html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="en"] [data-lang="en"] { display: block; }
 </style>
@@ -50,7 +54,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
   <!-- ===================== CASTELLANO ===================== -->
   <main data-lang="es">
     <h1>Política de privacidad</h1>
-    <p class="fecha">Última actualización: 8 de diciembre de 2026</p>
+    <p class="fecha">Última actualización: 9 de diciembre de 2026</p>
     <div class="caja">En pocas palabras: tus datos (también los de salud) solo se usan para prepararte y seguir tu plan. No se venden ni se ceden a nadie. Puedes pedir que se borren cuando quieras escribiendo a Jan.</div>
 
     <h2>1. Quién trata tus datos</h2>
@@ -58,7 +62,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
 
     <h2>2. Qué datos se guardan</h2>
     <ul>
-      <li><b>Test gratis de la web:</b> nombre, WhatsApp, edad, sexo, altura, peso, objetivo y tus respuestas (incluidas molestias o lesiones si las marcas).</li>
+      <li><b>Test gratis de la web:</b> tus respuestas (edad, sexo, altura, peso, objetivo…) sirven para calcular tu estimación en tu propio navegador. Solo se guardan si dejas tu nombre y tu WhatsApp para ver tu entreno y tu plan: entonces se guardan con ellos, junto con dónde nos has visto y, si llegas desde un enlace con etiqueta de campaña (UTM), esa etiqueta. Si marcas lesiones o molestias, esa respuesta no se guarda. Sin ningún dato tuyo, también se apunta hasta qué paso del test se llega.</li>
       <li><b>Formulario de alta:</b> datos de contacto, datos físicos, salud (lesiones, enfermedades, medicación u otras condiciones que quieras contar), hábitos, horarios, material y preferencias de comida.</li>
       <li><b>App de clientes:</b> entrenos y pesos, peso corporal y medidas, fotos de progreso, comidas, agua y pasos marcados, mensajes y audios del chat, reservas y ajustes.</li>
     </ul>
@@ -72,7 +76,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>Las fotos de progreso son privadas: solo las ve Jan para tu seguimiento. Tus resultados o tu antes y después solo se publicarían con tu permiso por escrito, aparte de este.</p>
 
     <h2>4. Base legal</h2>
-    <p>Tu consentimiento explícito, que das al marcar la casilla del test o del formulario de alta (para los datos de salud, artículo 9.2.a del RGPD), y la prestación del servicio que contratas. Puedes retirar el consentimiento cuando quieras; lo tratado antes sigue siendo válido.</p>
+    <p>Tu consentimiento, que das al marcar la casilla del test; tu consentimiento explícito en el formulario de alta (para los datos de salud, artículo 9.2.a del RGPD), y la prestación del servicio que contratas. Puedes retirar el consentimiento cuando quieras; lo tratado antes sigue siendo válido.</p>
 
     <h2>5. Quién más los ve</h2>
     <p>Nadie más. Para funcionar se usan estos proveedores, que guardan o procesan los datos por cuenta de Jan:</p>
@@ -99,13 +103,13 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>El servicio es para mayores de 16 años. Entre 16 y 17 años hace falta la autorización de tu padre, madre o tutor.</p>
 
     <h2>9. Datos en tu móvil</h2>
-    <p>La app no usa cookies de publicidad ni de analítica: guarda en tu móvil tu enlace de acceso, el idioma y tus preferencias para funcionar más rápido. La web y el test solo usan cookies de medición (Google Analytics, para contar las visitas, y el píxel de Meta, para saber si los anuncios funcionan) si las aceptas en el aviso que aparece al entrar. Si las rechazas o no contestas, no se cargan. Puedes cambiar de opinión borrando los datos de la web en tu navegador.</p>
+    <p>La app no usa cookies de publicidad ni de analítica: guarda en tu móvil tu enlace de acceso, el idioma y tus preferencias para funcionar más rápido. La web y el test solo usan cookies de medición (Google Analytics, para contar las visitas, y el píxel de Meta, para saber si los anuncios funcionan) si las aceptas en el aviso que aparece al entrar. Si las rechazas o no contestas, no se cargan. Puedes cambiar de opinión cuando quieras desde el enlace «Cookies» del pie de la web.</p>
   </main>
 
   <!-- ===================== CATALÀ ===================== -->
   <main data-lang="ca">
     <h1>Política de privacitat</h1>
-    <p class="fecha">Última actualització: 8 de desembre de 2026</p>
+    <p class="fecha">Última actualització: 9 de desembre de 2026</p>
     <div class="caja">En poques paraules: les teves dades (també les de salut) només s'utilitzen per preparar i seguir el teu pla. No es venen ni es cedeixen a ningú. Pots demanar que s'esborrin quan vulguis escrivint a en Jan.</div>
 
     <h2>1. Qui tracta les teves dades</h2>
@@ -113,7 +117,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
 
     <h2>2. Quines dades es guarden</h2>
     <ul>
-      <li><b>Test gratuït del web:</b> nom, WhatsApp, edat, sexe, alçada, pes, objectiu i les teves respostes (incloses molèsties o lesions si les marques).</li>
+      <li><b>Test gratuït del web:</b> les teves respostes (edat, sexe, alçada, pes, objectiu…) serveixen per calcular la teva estimació al teu propi navegador. Només es guarden si deixes el teu nom i el teu WhatsApp per veure el teu entrenament i el teu pla: aleshores es guarden amb ells, juntament amb on ens has vist i, si arribes des d'un enllaç amb etiqueta de campanya (UTM), aquesta etiqueta. Si marques lesions o molèsties, aquesta resposta no es guarda. Sense cap dada teva, també s'apunta fins a quin pas del test s'arriba.</li>
       <li><b>Formulari d'alta:</b> dades de contacte, dades físiques, salut (lesions, malalties, medicació o altres condicions que vulguis explicar), hàbits, horaris, material i preferències de menjar.</li>
       <li><b>App de clients:</b> entrenaments i pesos, pes corporal i mesures, fotos de progrés, àpats, aigua i passos marcats, missatges i àudios del xat, reserves i ajustos.</li>
     </ul>
@@ -127,7 +131,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>Les fotos de progrés són privades: només les veu en Jan per al teu seguiment. Els teus resultats o el teu abans i després només es publicarien amb el teu permís per escrit, a part d'aquest.</p>
 
     <h2>4. Base legal</h2>
-    <p>El teu consentiment explícit, que dones en marcar la casella del test o del formulari d'alta (per a les dades de salut, article 9.2.a del RGPD), i la prestació del servei que contractes. Pots retirar el consentiment quan vulguis; el que s'ha tractat abans continua sent vàlid.</p>
+    <p>El teu consentiment, que dones en marcar la casella del test; el teu consentiment explícit al formulari d'alta (per a les dades de salut, article 9.2.a del RGPD), i la prestació del servei que contractes. Pots retirar el consentiment quan vulguis; el que s'ha tractat abans continua sent vàlid.</p>
 
     <h2>5. Qui més les veu</h2>
     <p>Ningú més. Per funcionar s'utilitzen aquests proveïdors, que guarden o processen les dades per compte d'en Jan:</p>
@@ -154,13 +158,13 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>El servei és per a majors de 16 anys. Entre 16 i 17 anys cal l'autorització del teu pare, mare o tutor.</p>
 
     <h2>9. Dades al teu mòbil</h2>
-    <p>L'app no fa servir galetes de publicitat ni d'analítica: guarda al teu mòbil el teu enllaç d'accés, l'idioma i les teves preferències per funcionar més de pressa. El web i el test només fan servir galetes de mesura (Google Analytics, per comptar les visites, i el píxel de Meta, per saber si els anuncis funcionen) si les acceptes a l'avís que surt en entrar. Si les rebutges o no contestes, no es carreguen. Pots canviar d'opinió esborrant les dades del web al navegador.</p>
+    <p>L'app no fa servir galetes de publicitat ni d'analítica: guarda al teu mòbil el teu enllaç d'accés, l'idioma i les teves preferències per funcionar més de pressa. El web i el test només fan servir galetes de mesura (Google Analytics, per comptar les visites, i el píxel de Meta, per saber si els anuncis funcionen) si les acceptes a l'avís que surt en entrar. Si les rebutges o no contestes, no es carreguen. Pots canviar d'opinió quan vulguis des de l'enllaç «Galetes» del peu del web.</p>
   </main>
 
   <!-- ===================== ENGLISH ===================== -->
   <main data-lang="en">
     <h1>Privacy policy</h1>
-    <p class="fecha">Last updated: 8 December 2026</p>
+    <p class="fecha">Last updated: 9 December 2026</p>
     <div class="caja">In short: your data (health data included) is only used to prepare and follow your plan. It is never sold or passed on. You can ask for it to be deleted at any time by messaging Jan.</div>
 
     <h2>1. Who handles your data</h2>
@@ -168,7 +172,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
 
     <h2>2. What data is stored</h2>
     <ul>
-      <li><b>Free test on the website:</b> name, WhatsApp, age, sex, height, weight, goal and your answers (including aches or injuries if you tick them).</li>
+      <li><b>Free test on the website:</b> your answers (age, sex, height, weight, goal…) are used to calculate your estimate in your own browser. They are only stored if you leave your name and WhatsApp number to see your workout and your plan: then they are stored with them, together with where you saw us and, if you arrive from a link with a campaign tag (UTM), that tag. If you tick injuries or aches, that answer is not stored. Without any of your details, we also record how far through the test people get.</li>
       <li><b>Sign-up form:</b> contact details, body data, health (injuries, illnesses, medication or other conditions you choose to share), habits, schedule, equipment and food preferences.</li>
       <li><b>Client app:</b> workouts and weights, body weight and measurements, progress photos, meals, water and steps you log, chat messages and voice notes, bookings and settings.</li>
     </ul>
@@ -182,7 +186,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>Progress photos are private: only Jan sees them, to follow your progress. Your results or before-and-after would only ever be published with your separate written permission.</p>
 
     <h2>4. Legal basis</h2>
-    <p>Your explicit consent, given when you tick the box in the test or the sign-up form (for health data, Article 9(2)(a) GDPR), and providing the service you sign up for. You can withdraw your consent at any time; anything done before remains valid.</p>
+    <p>Your consent, given when you tick the box in the test; your explicit consent in the sign-up form (for health data, Article 9(2)(a) GDPR); and providing the service you sign up for. You can withdraw your consent at any time; anything done before remains valid.</p>
 
     <h2>5. Who else sees it</h2>
     <p>Nobody else. These providers store or process the data on Jan's behalf so that everything works:</p>
@@ -209,10 +213,10 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     <p>The service is for people aged 16 and over. If you are 16 or 17, a parent or guardian needs to give permission.</p>
 
     <h2>9. Data on your phone</h2>
-    <p>The app uses no advertising or analytics cookies: it stores your access link, language and preferences on your phone so it works faster. The website and the test only use measurement cookies (Google Analytics, to count visits, and the Meta pixel, to know whether ads work) if you accept them in the notice shown when you arrive. If you decline or do not answer, they are not loaded. You can change your mind by clearing the website's data in your browser.</p>
+    <p>The app uses no advertising or analytics cookies: it stores your access link, language and preferences on your phone so it works faster. The website and the test only use measurement cookies (Google Analytics, to count visits, and the Meta pixel, to know whether ads work) if you accept them in the notice shown when you arrive. If you decline or do not answer, they are not loaded. You can change your mind at any time from the “Cookies” link at the bottom of the website.</p>
   </main>
 
-  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><a href="./" id="volver">← Volver a la web</a></footer>
+  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><button type="button" class="pie-cookies js-cookies" id="cookies">Cookies</button><a href="./" id="volver">← Volver a la web</a></span></footer>
 </div>
 <script>
 (function () {
@@ -230,6 +234,7 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
     document.getElementById('idioma').value = l;
     document.getElementById('volver').textContent = VOLVER[l];
     document.getElementById('volver').href = './?lang=' + l;
+    document.getElementById('cookies').textContent = l === 'ca' ? 'Galetes' : 'Cookies';
     document.title = { es: 'Privacidad', ca: 'Privacitat', en: 'Privacy' }[l] + ' · Método Tesón';
     if (guardar) { try { localStorage.setItem('fp_lang', l); } catch (e) {} }
   }
@@ -238,5 +243,8 @@ html[lang="es"] [data-lang="es"], html[lang="ca"] [data-lang="ca"], html[lang="e
   poner(elegir(), false);
 })();
 </script>
+<!-- 09/12/2026 (auditoría, C2): aquí medicion.js solo vuelve a abrir el aviso de cookies desde el pie; en esta página no carga nada -->
+<script>window.MT_SOLO_AVISO = true;</script>
+<script src="medicion.js"></script>
 </body>
 </html>
