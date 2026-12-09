@@ -378,6 +378,108 @@ function enviar() {
     });
 }
 
+// ---------- 09/12/2026: ejemplo de primer entreno sin IA ----------
+// Desde el 8/12 la IA del test está apagada y el servidor no manda ejemplo. Entonces sale uno de plantilla:
+// el primer día de su semana (cuerpo completo, torso o empuje, como en «Tu semana»), en su sitio y para su nivel.
+// Los ejercicios se llaman igual que en la app (hoja «Vídeos ejercicios»).
+var EJ_SESION = { cc: { es: 'Cuerpo completo', ca: 'Cos complet', en: 'Full body' }, torso: { es: 'Torso', ca: 'Tors', en: 'Upper body' }, empuje: { es: 'Empuje', ca: 'Empenta', en: 'Push' } };
+var EJ_SITIO = { gimnasio: { es: '', ca: '', en: '' }, casa: { es: ' en casa', ca: ' a casa', en: ' at home' }, fuera: { es: ' al aire libre', ca: " a l'aire lliure", en: ' outdoors' } };
+var EJ_LADO = { es: ' por lado', ca: ' per costat', en: ' per side' };
+var EJ_NOTA = { es: 'Calienta 5 minutos antes y acaba cada serie pudiendo hacer 1 o 2 repeticiones más.', ca: 'Escalfa 5 minuts abans i acaba cada sèrie podent fer 1 o 2 repeticions més.', en: 'Warm up for 5 minutes first and finish each set able to do 1 or 2 more reps.' };
+// Series y repeticiones por nivel. b = ejercicio principal, a = complementario, c = abdomen (en segundos)
+var EJ_DOSIS = {
+  cero: { b: [2, '10–12'], a: [2, '10–12'], c: [2, '20 s'] },
+  poco: { b: [3, '10–12'], a: [2, '10–12'], c: [2, '30 s'] },
+  medio: { b: [3, '8–12'], a: [3, '10–12'], c: [3, '30 s'] },
+  alto: { b: [3, '8–10'], a: [3, '10–12'], c: [3, '40 s'] }
+};
+// [ejercicio, tipo]. Una «u» tras el tipo: a una pierna o de lado (las repeticiones son por lado).
+// n = empieza (nunca ha entrenado o poco); x = ya entrena (con regularidad o desde hace años)
+var EJ_PLANTILLAS = {
+  gimnasio: {
+    cc: { n: [['Prensa de piernas', 'b'], ['Press de pecho en máquina', 'b'], ['Jalón al pecho', 'b'], ['Puente de glúteo', 'a'], ['Remo en polea baja', 'a'], ['Plancha frontal', 'c']],
+      x: [['Sentadilla con barra', 'b'], ['Press banca con barra', 'b'], ['Remo con barra', 'b'], ['Peso muerto rumano con barra', 'b'], ['Press de hombro con mancuernas sentado', 'a'], ['Plancha frontal', 'c']] },
+    torso: { n: [['Press de pecho en máquina', 'b'], ['Jalón al pecho', 'b'], ['Press de hombro en máquina', 'b'], ['Remo en polea baja', 'b'], ['Curl de bíceps con mancuernas', 'a'], ['Extensión de tríceps en polea', 'a']],
+      x: [['Press banca con barra', 'b'], ['Remo con barra', 'b'], ['Press militar con barra', 'b'], ['Jalón al pecho', 'b'], ['Elevaciones laterales con mancuernas', 'a'], ['Curl de bíceps con mancuernas', 'a']] },
+    empuje: { n: [['Press de pecho en máquina', 'b'], ['Press de hombro en máquina', 'b'], ['Aperturas de pectoral en máquina', 'a'], ['Elevaciones laterales con mancuernas', 'a'], ['Extensión de tríceps en polea', 'a'], ['Plancha frontal', 'c']],
+      x: [['Press banca con barra', 'b'], ['Press militar con barra', 'b'], ['Press inclinado con mancuernas', 'b'], ['Elevaciones laterales con mancuernas', 'a'], ['Aperturas en polea', 'a'], ['Extensión de tríceps en polea', 'a']] }
+  },
+  casa: {
+    cc: { n: [['Sentadilla con peso corporal', 'b'], ['Flexiones inclinadas (manos en banco)', 'b'], ['Puente de glúteo', 'b'], ['Superman (extensión lumbar en suelo)', 'a'], ['Zancada lateral', 'au'], ['Plancha frontal', 'c']],
+      x: [['Sentadilla búlgara', 'bu'], ['Flexiones', 'b'], ['Remo con banda', 'b'], ['Puente de glúteo a una pierna', 'bu'], ['Fondos en banco', 'a'], ['Plancha frontal', 'c']] },
+    torso: { n: [['Flexiones inclinadas (manos en banco)', 'b'], ['Remo con banda', 'b'], ['Press de hombro con banda', 'b'], ['Curl de bíceps con banda', 'a'], ['Superman (extensión lumbar en suelo)', 'a'], ['Plancha frontal', 'c']],
+      x: [['Flexiones', 'b'], ['Remo con banda', 'b'], ['Press de hombro con banda', 'b'], ['Fondos en banco', 'a'], ['Elevaciones laterales con banda', 'a'], ['Curl de bíceps con banda', 'a']] },
+    empuje: { n: [['Flexiones inclinadas (manos en banco)', 'b'], ['Press de pecho con banda', 'b'], ['Press de hombro con banda', 'b'], ['Elevaciones laterales con banda', 'a'], ['Extensión de tríceps con banda', 'a'], ['Plancha frontal', 'c']],
+      x: [['Flexiones', 'b'], ['Press de hombro con banda', 'b'], ['Fondos en banco', 'b'], ['Elevaciones laterales con banda', 'a'], ['Extensión de tríceps con banda', 'a'], ['Plancha frontal', 'c']] }
+  },
+  fuera: {
+    cc: { n: [['Sentadilla con peso corporal', 'b'], ['Flexiones inclinadas (manos en banco)', 'b'], ['Remo invertido', 'b'], ['Step-up a banco', 'au'], ['Plancha frontal', 'c']],
+      x: [['Sentadilla búlgara', 'bu'], ['Flexiones', 'b'], ['Remo invertido', 'b'], ['Fondos en banco', 'a'], ['Zancada lateral', 'au'], ['Plancha frontal', 'c']] },
+    torso: { n: [['Flexiones inclinadas (manos en banco)', 'b'], ['Remo invertido', 'b'], ['Fondos en banco', 'a'], ['Plancha frontal', 'c'], ['Plancha lateral', 'cu']],
+      x: [['Flexiones', 'b'], ['Remo invertido', 'b'], ['Fondos en banco', 'b'], ['Flexiones con pies elevados', 'a'], ['Plancha lateral', 'cu'], ['Plancha frontal', 'c']] },
+    empuje: { n: [['Flexiones inclinadas (manos en banco)', 'b'], ['Fondos en banco', 'b'], ['Flexiones', 'a'], ['Plancha frontal', 'c'], ['Plancha lateral', 'cu']],
+      x: [['Flexiones', 'b'], ['Fondos en banco', 'b'], ['Flexiones con pies elevados', 'b'], ['Plancha frontal', 'c'], ['Plancha lateral', 'cu']] }
+  }
+};
+// Consejo de cada ejercicio: [es, ca, en]. «Ejercicio|casa» = el consejo que sale si entrena en casa.
+var EJ_CONSEJOS = {
+  "Prensa de piernas": ["Espalda bien apoyada en el respaldo y no bloquees las rodillas arriba.", "Esquena ben recolzada al respatller i no bloquegis els genolls a dalt.", "Keep your back flat against the pad and don't lock your knees at the top."],
+  "Press de pecho en máquina": ["Junta las escápulas, empuja sin bloquear los codos y vuelve despacio.", "Ajunta els omòplats, empeny sense bloquejar els colzes i torna a poc a poc.", "Squeeze your shoulder blades together, push without locking your elbows and return slowly."],
+  "Jalón al pecho": ["Pecho alto: lleva la barra a la parte alta del pecho tirando con los codos y sube controlando.", "Pit amunt: porta la barra a la part alta del pit estirant amb els colzes i puja controlant.", "Chest up: pull the bar to your upper chest by driving your elbows down, then let it rise under control."],
+  "Puente de glúteo": ["Empuja con los talones y aprieta los glúteos arriba un segundo.", "Empeny amb els talons i estreny els glutis a dalt un segon.", "Push through your heels and squeeze your glutes at the top for a second."],
+  "Remo en polea baja": ["Espalda recta: lleva los codos atrás y junta las escápulas.", "Esquena recta: porta els colzes enrere i ajunta els omòplats.", "Back straight: drive your elbows back and squeeze your shoulder blades together."],
+  "Plancha frontal": ["Cuerpo en línea recta, sin hundir la zona lumbar; si cuesta, apoya las rodillas.", "Cos en línia recta, sense enfonsar la zona lumbar; si costa, recolza els genolls.", "Body in a straight line without letting your lower back sag; if it's too hard, rest on your knees."],
+  "Sentadilla con barra": ["Espalda neutra y rodillas en la línea de los pies; baja solo hasta donde mantengas la técnica.", "Esquena neutra i genolls en la línia dels peus; baixa només fins on mantinguis la tècnica.", "Neutral back and knees in line with your toes; only go as low as you can keep good form."],
+  "Press banca con barra": ["Escápulas juntas y pies firmes; baja la barra a la mitad del pecho y empuja sin rebotar.", "Omòplats junts i peus ferms; baixa la barra a la meitat del pit i empeny sense rebotar.", "Shoulder blades together and feet planted; lower the bar to mid-chest and press without bouncing."],
+  "Remo con barra": ["Tronco inclinado y espalda neutra; tira con los codos hacia atrás sin dar tirones.", "Tronc inclinat i esquena neutra; estira amb els colzes cap enrere sense estrebades.", "Lean forward with a neutral back; pull your elbows back without jerking."],
+  "Peso muerto rumano con barra": ["Espalda recta: baja llevando la cadera atrás y sube apretando el glúteo.", "Esquena recta: baixa portant el maluc enrere i puja estrenyent el gluti.", "Back straight: lower by pushing your hips back and come up squeezing your glutes."],
+  "Press de hombro con mancuernas sentado": ["Espalda apoyada: sube las mancuernas sin arquear la espalda y baja controlando.", "Esquena recolzada: puja les manuelles sense arquejar l'esquena i baixa controlant.", "Back supported: press the dumbbells up without arching your back and lower under control."],
+  "Press de hombro en máquina": ["Espalda apoyada: empuja hacia arriba sin bloquear los codos y baja hasta la altura de las orejas.", "Esquena recolzada: empeny cap amunt sense bloquejar els colzes i baixa fins a l'altura de les orelles.", "Back supported: press up without locking your elbows and lower to ear height."],
+  "Curl de bíceps con mancuernas": ["Codos pegados al cuerpo y sin balancearte.", "Colzes enganxats al cos i sense balancejar-te.", "Keep your elbows by your sides and don't swing."],
+  "Extensión de tríceps en polea": ["Codos pegados al cuerpo: estira del todo abajo y sube despacio.", "Colzes enganxats al cos: estira del tot a baix i puja a poc a poc.", "Elbows pinned to your sides: straighten your arms fully and come back up slowly."],
+  "Press militar con barra": ["Abdomen y glúteos apretados: sube la barra por encima de la cabeza sin arquear la espalda.", "Abdomen i glutis contrets: puja la barra per sobre del cap sense arquejar l'esquena.", "Brace your abs and glutes: press the bar overhead without arching your back."],
+  "Elevaciones laterales con mancuernas": ["Sube hasta la altura de los hombros con los codos un poco doblados, sin balancearte.", "Puja fins a l'altura de les espatlles amb els colzes una mica doblegats, sense balancejar-te.", "Raise to shoulder height with a slight bend in your elbows, without swinging."],
+  "Aperturas de pectoral en máquina": ["Brazos casi estirados: cierra controlando y abre despacio, sin notar tensión en el hombro.", "Braços gairebé estirats: tanca controlant i obre a poc a poc, sense notar tensió a l'espatlla.", "Arms almost straight: bring them together under control and open slowly, with no strain in your shoulders."],
+  "Press inclinado con mancuernas": ["Banco a 30–45°: baja las mancuernas a los lados del pecho y sube controlando.", "Banc a 30–45°: baixa les manuelles als costats del pit i puja controlant.", "Bench at 30–45°: lower the dumbbells to the sides of your chest and press up under control."],
+  "Aperturas en polea": ["Codos un poco doblados: junta las manos delante del pecho y abre despacio hasta notar el estiramiento.", "Colzes una mica doblegats: ajunta les mans davant del pit i obre a poc a poc fins a notar l'estirament.", "Slight bend in your elbows: bring your hands together in front of your chest and open slowly until you feel the stretch."],
+  "Sentadilla con peso corporal": ["Pies a la anchura de los hombros y cadera atrás; si te cuesta, baja hasta rozar una silla o un banco.", "Peus a l'amplada de les espatlles i maluc enrere; si et costa, baixa fins a fregar una cadira o un banc.", "Feet shoulder-width apart and hips back; if it's hard, lower until you touch a chair or a bench."],
+  "Flexiones inclinadas (manos en banco)|casa": ["Manos en una mesa firme o en la encimera y cuerpo en línea recta: cuanto más alto el apoyo, más fácil.", "Mans en una taula ferma o al taulell de la cuina i cos en línia recta: com més alt el suport, més fàcil.", "Hands on a sturdy table or kitchen counter, body in a straight line: the higher the support, the easier it is."],
+  "Flexiones inclinadas (manos en banco)": ["Manos en un banco y cuerpo en línea recta: cuanto más alto el apoyo, más fácil.", "Mans en un banc i cos en línia recta: com més alt el suport, més fàcil.", "Hands on a bench, body in a straight line: the higher the support, the easier it is."],
+  "Superman (extensión lumbar en suelo)": ["Boca abajo y mirando al suelo, levanta un poco brazos y piernas y aguanta 2 segundos, sin forzar la zona lumbar.", "De bocaterrosa i mirant a terra, aixeca una mica braços i cames i aguanta 2 segons, sense forçar la zona lumbar.", "Face down and looking at the floor, lift your arms and legs slightly and hold for 2 seconds, without straining your lower back."],
+  "Zancada lateral": ["Da un paso largo hacia un lado y baja llevando la cadera atrás, con la otra pierna estirada.", "Fes una passa llarga cap a un costat i baixa portant el maluc enrere, amb l'altra cama estirada.", "Take a wide step to the side and sit your hips back, keeping the other leg straight."],
+  "Sentadilla búlgara|casa": ["Pie de atrás en una silla o en el sofá: baja recto, con mucho control, y sube con la pierna de delante.", "Peu del darrere en una cadira o al sofà: baixa recte, amb molt de control, i puja amb la cama del davant.", "Rear foot on a chair or the sofa: lower straight down with control and drive up with your front leg."],
+  "Sentadilla búlgara": ["Pie de atrás en un banco: baja recto, con mucho control, y sube con la pierna de delante.", "Peu del darrere en un banc: baixa recte, amb molt de control, i puja amb la cama del davant.", "Rear foot on a bench: lower straight down with control and drive up with your front leg."],
+  "Flexiones": ["Cuerpo en línea recta y pecho cerca del suelo; si aún no te salen, apoya las rodillas.", "Cos en línia recta i pit a prop del terra; si encara no te'n surten, recolza els genolls.", "Body in a straight line and chest close to the floor; if you can't do them yet, rest on your knees."],
+  "Puente de glúteo a una pierna": ["Una pierna en el aire: empuja con el talón de la otra y sube la cadera sin que se tuerza.", "Una cama a l'aire: empeny amb el taló de l'altra i puja el maluc sense que es torci.", "One leg in the air: push through the other heel and lift your hips without letting them tilt."],
+  "Remo con banda": ["Sentado, con la goma rodeando los pies: lleva los codos atrás juntando las escápulas y vuelve despacio.", "Assegut, amb la goma envoltant els peus: porta els colzes enrere ajuntant els omòplats i torna a poc a poc.", "Sitting with the band around your feet: drive your elbows back, squeezing your shoulder blades, and return slowly."],
+  "Fondos en banco|casa": ["Manos en una silla firme contra la pared y piernas dobladas: baja hasta unos 90° de codo, sin molestias en el hombro.", "Mans en una cadira ferma contra la paret i cames doblegades: baixa fins a uns 90° de colze, sense molèsties a l'espatlla.", "Hands on a sturdy chair against the wall, knees bent: lower until your elbows reach about 90°, with no shoulder discomfort."],
+  "Fondos en banco": ["Manos en un banco y piernas dobladas: baja hasta unos 90° de codo, sin molestias en el hombro.", "Mans en un banc i cames doblegades: baixa fins a uns 90° de colze, sense molèsties a l'espatlla.", "Hands on a bench, knees bent: lower until your elbows reach about 90°, with no shoulder discomfort."],
+  "Press de hombro con banda": ["Pisa la goma y empuja hacia arriba sin arquear la espalda; baja controlando.", "Trepitja la goma i empeny cap amunt sense arquejar l'esquena; baixa controlant.", "Stand on the band and press up without arching your back; lower under control."],
+  "Curl de bíceps con banda": ["Pisa la goma y codos pegados al cuerpo: sube y baja controlando.", "Trepitja la goma i colzes enganxats al cos: puja i baixa controlant.", "Stand on the band, elbows by your sides: curl up and lower under control."],
+  "Elevaciones laterales con banda": ["Pisa la goma y sube los brazos hasta la altura de los hombros, con los codos un poco doblados; baja despacio.", "Trepitja la goma i puja els braços fins a l'altura de les espatlles, amb els colzes una mica doblegats; baixa a poc a poc.", "Stand on the band and raise your arms to shoulder height with a slight bend in your elbows; lower slowly."],
+  "Press de pecho con banda": ["Goma por detrás de la espalda, un extremo en cada mano: empuja al frente hasta estirar los brazos y vuelve despacio.", "Goma per darrere l'esquena, un extrem a cada mà: empeny endavant fins a estirar els braços i torna a poc a poc.", "Band behind your back, one end in each hand: push forward until your arms are straight and return slowly."],
+  "Extensión de tríceps con banda": ["Codos fijos: estira los brazos del todo y vuelve despacio.", "Colzes fixos: estira els braços del tot i torna a poc a poc.", "Elbows still: straighten your arms fully and return slowly."],
+  "Remo invertido": ["En una barra baja del parque, cuerpo recto como en una plancha: tira del pecho hacia la barra; cuanto más vertical estés, más fácil.", "En una barra baixa del parc, cos recte com en una planxa: estira el pit cap a la barra; com més vertical estiguis, més fàcil.", "On a low park bar, body straight like a plank: pull your chest to the bar; the more upright you are, the easier it is."],
+  "Step-up a banco": ["En un banco estable y no muy alto, apoya todo el pie y sube empujando con esa pierna; baja controlando.", "En un banc estable i no gaire alt, recolza tot el peu i puja empenyent amb aquesta cama; baixa controlant.", "On a stable bench that isn't too high, place your whole foot on it and step up by pushing through that leg; step down under control."],
+  "Plancha lateral": ["Codo bajo el hombro y cuerpo en línea recta; mantén la cadera alta sin dejarla caer.", "Colze sota l'espatlla i cos en línia recta; mantén el maluc amunt sense deixar-lo caure.", "Elbow under your shoulder and body in a straight line; keep your hips up without letting them drop."],
+  "Flexiones con pies elevados": ["Pies sobre un banco o un escalón y cuerpo en línea recta, sin hundir la zona lumbar.", "Peus sobre un banc o un graó i cos en línia recta, sense enfonsar la zona lumbar.", "Feet on a bench or a step and body in a straight line, without letting your lower back sag."]
+};
+function ejemploPlantilla(a) {
+  var L = EJ_LADO[LANG] ? LANG : 'es', idx = { es: 0, ca: 1, en: 2 }[L];
+  var dias = +a.dias || 3, lugar = a.lugar || [], nivel = EJ_DOSIS[a.nivel] ? a.nivel : 'poco';
+  var sesion = dias <= 3 ? 'cc' : (dias === 4 ? 'torso' : 'empuje');
+  var sitio = lugar.indexOf('gimnasio') >= 0 ? 'gimnasio' : (lugar.indexOf('casa') >= 0 ? 'casa' : (lugar.indexOf('fuera') >= 0 ? 'fuera' : 'gimnasio'));
+  var lista = EJ_PLANTILLAS[sitio][sesion][nivel === 'medio' || nivel === 'alto' ? 'x' : 'n'];
+  return {
+    nombre: EJ_SESION[sesion][L] + EJ_SITIO[sitio][L],
+    plantilla: true,
+    ejercicios: lista.map(function (e) {
+      var d = EJ_DOSIS[nivel][e[1].charAt(0)], c = EJ_CONSEJOS[e[0] + '|' + sitio] || EJ_CONSEJOS[e[0]];
+      return { nombre: e[0], series: d[0], reps: d[1] + (e[1].indexOf('u') > 0 ? EJ_LADO[L] : ''), consejo: c ? c[idx] : '' };
+    })
+  };
+}
+
 function resultado(r) {
   window.ULTIMO_RES = r;
   marca('resultado');
@@ -391,9 +493,12 @@ function resultado(r) {
     '<div class="cifras"><div><b>' + r.kcal.toLocaleString(LANG === 'en' ? 'en-GB' : LANG + '-ES') + '</b><span>kcal al día, aprox.</span></div><div><b>' + r.prot + ' g</b><span>de proteína al día</span></div></div></div>' +
     '<p class="nota">Estimación orientativa a partir de tus respuestas. En tu plan la ajustamos semana a semana con tu progreso real.</p>' +
     '<div class="tarjeta"><h3 data-no-tr>' + t('Tu semana: {plan}').replace('{plan}', esc(t(r.plan))) + '</h3><p class="meta">Encaja con tus días y con lo que buscas.</p>';
-  if (r.ejemplo && r.ejemplo.ejercicios && r.ejemplo.ejercicios.length) {
-    var muchos = r.ejemplo.ejercicios.length > 2;
-    h += '<p class="meta" style="margin-bottom:4px" data-no-tr><b>' + t('Ejemplo de tu primer entreno · {nombre}').replace('{nombre}', esc(t(r.ejemplo.nombre))) + '</b></p><div class="ej-lista' + (muchos ? ' plegada' : '') + '" id="ej-lista">' + r.ejemplo.ejercicios.map(function (e, i) {
+  // 09/12/2026: si el servidor no manda ejemplo (su IA está apagada), sale el de la plantilla (se hace en cada pintada, así sigue el idioma)
+  var ej = r.ejemplo;
+  if (!(ej && ej.ejercicios && ej.ejercicios.length)) { try { ej = ejemploPlantilla(R); } catch (e) { ej = null; } }
+  if (ej && ej.ejercicios && ej.ejercicios.length) {
+    var muchos = ej.ejercicios.length > 2;
+    h += '<p class="meta" style="margin-bottom:4px" data-no-tr><b>' + t('Ejemplo de tu primer entreno · {nombre}').replace('{nombre}', esc(t(ej.nombre))) + '</b></p><p class="meta" data-no-tr>' + esc(EJ_NOTA[LANG] || EJ_NOTA.es) + '</p><div class="ej-lista' + (muchos ? ' plegada' : '') + '" id="ej-lista">' + ej.ejercicios.map(function (e, i) {
       return '<div class="ej"><span class="n">' + (i + 1) + '</span><div data-no-tr><b>' + esc(e.nombre) + '</b><small>' + e.series + ' ' + t(+e.series === 1 ? 'serie' : 'series') + ' × ' + esc(e.reps) + (/^[\d\s–-]+$/.test(String(e.reps)) ? ' reps' : '') + '</small>' + (e.consejo ? '<p>' + esc(e.consejo) + '</p>' : '') + '</div></div>';
     }).join('') + '</div>' + (muchos ? '<div class="ver-mas-caja"><a class="ver-mas js-ver-mas" href="#" target="_blank" rel="noopener">' + t('Ver más') + '</a></div>' : '');
   }
