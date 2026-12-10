@@ -71,7 +71,7 @@
     rueda.style.display = 'none';
     texto.textContent = 'Pega aquí el enlace de tu app (el que te envió tu entrenador) para entrar. Solo tendrás que hacerlo una vez.';
     var f = document.createElement('form'); f.className = 'pegar';
-    f.innerHTML = '<input id="enlace" type="url" inputmode="url" autocomplete="off" placeholder="https://janbalada.github.io/formaplena/?k=…" aria-label="Enlace de tu app"><button type="submit">Entrar</button>';
+    f.innerHTML = '<input id="enlace" type="url" inputmode="url" autocomplete="off" placeholder="https://metodoteson.com/?k=…" aria-label="Enlace de tu app"><button type="submit">Entrar</button>';
     f.onsubmit = function (ev) {
       ev.preventDefault();
       var v = document.getElementById('enlace').value, m = v.match(/[?&]k=([a-zA-Z0-9]+)/), c = limpiar(m ? m[1] : v);
@@ -79,6 +79,10 @@
       guardar(c); location.href = location.pathname + '?k=' + c;
     };
     texto.parentNode.appendChild(f);
+    // Quien llega sin enlace y no es cliente puede ir a la web.
+    var w = document.createElement('a'); w.href = 'web/'; w.textContent = '¿Aún no eres cliente? Conoce Método Tesón →';
+    w.style.cssText = 'display:block;margin-top:18px;color:inherit;opacity:.8;font-size:15px;text-align:center';
+    texto.parentNode.appendChild(w);
   }
 
   function error(msg, reintentar) {
