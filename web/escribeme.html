@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cuéntale a Jan, entrenador personal de Método Tesón, qué quieres conseguir y te escribe por WhatsApp en menos de 24 horas.">
+<meta name="theme-color" content="#1E1516">
+<meta property="og:title" content="Escríbeme · Método Tesón">
+<meta property="og:description" content="Cuéntame tu objetivo y te digo cómo empezar. Te contesto por WhatsApp en menos de 24 horas.">
+<meta property="og:image" content="https://metodoteson.com/web/icons/icono-512.png">
+<link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<title>Escríbeme · Método Tesón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<!-- 10/12/2026: página «Escríbeme», la 2.ª puerta de la rueda de páginas (web · Escríbeme · test). Opción 1 elegida por Jan: formulario corto.
+     Guarda en «Interesados» solo nombre, WhatsApp, objetivo y dónde le ha visto (función «escribeme» del servidor, v127). Sin datos de salud (D-013). -->
+<style>
+:root {
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --violeta: #D3ABAC; --soft: #33191B; --ok: #BFE7E3; --error: #F4A7A0; --rojo: #800E13; --oro: #E7C66B;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  --grad-txt: linear-gradient(135deg, #FAF7F7 0%, #D3ABAC 100%);
+  --f-disp: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.envoltura { max-width: 520px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 40px max(18px, env(safe-area-inset-left, 0px)); }
+.cab { display: flex; align-items: center; justify-content: space-between; padding-block: 18px 26px; }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 900; font-size: 18px; text-decoration: none; color: inherit; }
+.marca i { width: 32px; height: 32px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; }
+.cab small { color: var(--muted); font-weight: 600; font-size: 14px; }
+.et { font-family: var(--f-disp); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--violeta); }
+h1 { font-family: var(--f-disp); font-weight: 900; font-size: clamp(32px, 8.5vw, 40px); line-height: 1.05; letter-spacing: -.03em; margin: 10px 0 12px; text-wrap: balance; }
+h1 em { font-style: normal; background: var(--grad-txt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+form { display: grid; gap: 14px; }
+label.campo { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+input[type=text], input[type=tel], select { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 13px 14px; min-width: 0; }
+select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+input:focus-visible, select:focus-visible, .btn:focus-visible, .permiso input:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+input[aria-invalid=true], select[aria-invalid=true] { border-color: var(--error); }
+.permiso { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.permiso input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #800E13; }
+.permiso a { color: var(--ok); font-weight: 600; }
+.btn { font-family: var(--f-disp); font-weight: 800; font-size: 18px; border-radius: 999px; padding: 16px 22px; border: 0; cursor: pointer; width: 100%; background: var(--rojo); color: #FAF7F7; box-shadow: 0 4px 12px rgba(128, 14, 19, .35); }
+.btn:hover:not([disabled]) { background: #5A0A0D; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.fino { font-size: 13px; color: var(--muted); text-align: center; margin: -4px 0 0; }
+.error { color: var(--error); font-size: 14px; font-weight: 600; min-height: 1em; margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ok { text-align: center; padding: 40px 0 10px; }
+.ok .ico { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-size: 34px; }
+.ok h2 { font-family: var(--f-disp); font-size: 30px; margin: 0 0 8px; }
+.ok p { color: var(--muted); margin: 0 0 22px; }
+.ok a.sec { display: block; text-align: center; color: var(--ink); font-weight: 700; text-decoration: none; border: 2px solid var(--line); border-radius: 999px; padding: 14px; }
+.ok a.sec:hover { border-color: #B97A7D; }
+.pie { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.pie-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.pie a, .pie-cookies { display: inline-flex; align-items: center; min-height: 24px; color: inherit; font-weight: 700; text-decoration: none; }
+.pie-cookies { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.pie a:hover, .pie-cookies:hover { color: var(--violeta); }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="cab">
+    <a class="marca" href="./"><i>T</i>Método Tesón</a>
+    <small>Menos de 1 minuto</small>
+  </header>
+  <main id="caja">
+    <div class="et">Escríbeme</div>
+    <h1>Cuéntame tu objetivo y te digo <em>cómo empezar</em>.</h1>
+    <p class="sub">Te contesto yo, Jan, por WhatsApp en menos de 24 horas. Sin compromiso.</p>
+    <form id="form" novalidate>
+      <label class="campo">Tu nombre<input type="text" id="nombre" autocomplete="given-name" maxlength="60" placeholder="Laura" required></label>
+      <label class="campo">Tu WhatsApp<input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="600 000 000" required></label>
+      <label class="campo">¿Qué quieres conseguir?
+        <select id="objetivo" required>
+          <option value="">Elige una opción</option>
+          <option value="grasa">Perder grasa</option>
+          <option value="musculo">Ganar músculo</option>
+          <option value="ambos">Perder grasa y ganar músculo</option>
+          <option value="rendimiento">Rendir más en mi deporte</option>
+          <option value="salud">Ponerme en forma y cuidar mi salud</option>
+        </select></label>
+      <label class="campo">¿Dónde me has visto?
+        <select id="donde">
+          <option value="">Elige una opción</option>
+          <option value="tiktok">TikTok</option>
+          <option value="instagram">Instagram</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook</option>
+          <option value="amigo">Me lo han recomendado</option>
+          <option value="otro">Otro sitio</option>
+        </select></label>
+      <div class="hp" aria-hidden="true"><label>Web<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="permiso"><input type="checkbox" id="acepto"><span>Acepto que Jan, de Método Tesón, guarde estos datos para escribirme por WhatsApp sobre mi consulta. Puedo pedir que se borren cuando quiera. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn" type="submit" id="enviar">Escríbeme</button>
+      <p class="fino">Prefieres hacerlo tú: <a href="https://wa.me/34681193409" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp · 681 19 34 09</a></p>
+    </form>
+  </main>
+  <footer class="pie"><span>© <span id="anio"></span> Método Tesón</span><span class="pie-links"><a href="./">Web</a><a href="test.html">Test gratis</a><a href="aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a><button type="button" class="pie-cookies js-cookies">Cookies</button></span></footer>
+</div>
+<script>
+var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
+var Q = new URLSearchParams(location.search);
+// Origen del anuncio (?o=a1…) y etiquetas de campaña (UTM), igual que el test
+var origenAnuncio = String(Q.get('o') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 20);
+var UTM = (function () { var o = []; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = String(Q.get(k) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40); if (v) o.push(k.slice(4) + '=' + v); }); return o.join(' · '); })();
+// Si llega desde una red con UTM, «¿Dónde me has visto?» ya viene marcado
+(function () { var s = String(Q.get('utm_source') || '').toLowerCase(); if (/^(facebook|instagram|tiktok|youtube)$/.test(s)) document.getElementById('donde').value = s; })();
+try { document.getElementById('anio').textContent = new Date().getFullYear(); } catch (e) {}
+
+var $ = function (id) { return document.getElementById(id); };
+var empezado = false;
+$('form').addEventListener('input', function () {
+  if (!empezado) { empezado = true; if (window.MT_EVENTO) MT_EVENTO('form_start', { pagina: 'escribeme' }); }
+  $('error').textContent = '';
+  ['nombre', 'tel', 'objetivo'].forEach(function (k) { $(k).removeAttribute('aria-invalid'); });
+});
+function mal(id, txt) { $('error').textContent = txt; if (id) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); } return false; }
+function telLimpio() {
+  var t = $('tel').value.replace(/[^0-9+]/g, '');
+  if (t.indexOf('00') === 0) t = '+' + t.slice(2);
+  return t;
+}
+function validar() {
+  if (!$('nombre').value.trim()) return mal('nombre', 'Escribe tu nombre.');
+  if (telLimpio().replace(/\D/g, '').length < 9) return mal('tel', 'Escribe un WhatsApp válido.');
+  if (!$('objetivo').value) return mal('objetivo', 'Elige qué quieres conseguir.');
+  if (!$('acepto').checked) return mal('acepto', 'Marca la casilla para que pueda escribirte.');
+  return true;
+}
+$('form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  if (!validar()) return;
+  var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  var datos = { nombre: $('nombre').value.trim(), tel: telLimpio(), acepto: true, objetivo: $('objetivo').value, donde: $('donde').value,
+    o: origenAnuncio, utm: UTM, website: $('website').value };
+  fetch(SERVIDOR, { method: 'POST', credentials: 'omit', redirect: 'follow', body: JSON.stringify({ fn: 'escribeme', args: ['', datos] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'Error');
+      if (window.MT_EVENTO) MT_EVENTO('generate_lead', { pagina: 'escribeme', via: 'formulario' });
+      var nombre = datos.nombre.split(' ')[0].replace(/[<>&"]/g, '');
+      $('caja').innerHTML = '<div class="ok"><div class="ico">✅</div><h2>¡Recibido, ' + nombre + '!</h2>' +
+        '<p>Te escribo por WhatsApp en menos de 24 horas. Si quieres ir adelantando, haz el test: en 2 minutos ves tus calorías orientativas y el plan que te encaja.</p>' +
+        '<a class="btn" href="test.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">Hacer el test gratis →</a>' +
+        '<a class="sec" href="./">Ver la web</a></div>';
+      window.scrollTo(0, 0);
+    })
+    .catch(function (err) {
+      b.disabled = false; b.textContent = 'Escríbeme';
+      var m = err && err.message && err.message !== 'Failed to fetch' && err.message !== 'Error' ? err.message : 'No se ha podido enviar. Revisa tu conexión e inténtalo otra vez, o escríbeme por WhatsApp.';
+      mal(null, m);
+    });
+});
+</script>
+<script src="medicion.js"></script>
+</body>
+</html>
