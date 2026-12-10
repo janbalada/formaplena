@@ -289,7 +289,11 @@ function calculoBasico(a) {
   var bmr = 10 * peso + 6.25 * altura - 5 * edad + (sexo === 'Hombre' ? 5 : (sexo === 'Mujer' ? -161 : -78));
   var mant = bmr * Math.min(1.75, 1.3 + 0.03 * dias);
   var aj = { 'Perder grasa': 0.82, 'Ganar masa muscular': 1.1, 'Perder grasa y ganar músculo': 0.9, 'Mejorar rendimiento deportivo': 1, 'Mejorar salud y hábitos': 0.95 }[objetivo];
-  return { objetivo: objetivo, kcal: Math.round(mant * aj / 50) * 50, prot: Math.round(peso * (objetivo === 'Mejorar salud y hábitos' ? 1.6 : 1.8)) };
+  // 10/12/2026 (revisión de calorías): con IMC por debajo de 18,5 (bajo peso según la OMS) no se enseña déficit, y nunca se enseña menos del mínimo:
+  // el mayor entre 1200 kcal (mujer), 1500 (hombre), 1350 (otro) y su metabolismo basal (guía AHA/ACC/TOS 2013 · NICE NG246). Igual que testWeb del servidor
+  if (peso / Math.pow(altura / 100, 2) < 18.5) aj = Math.max(aj, 1);
+  var kcalMinimo = Math.max(sexo === 'Hombre' ? 1500 : (sexo === 'Mujer' ? 1200 : 1350), Math.ceil(bmr / 50) * 50);
+  return { objetivo: objetivo, kcal: Math.max(Math.round(mant * aj / 50) * 50, kcalMinimo), prot: Math.round(peso * (objetivo === 'Mejorar salud y hábitos' ? 1.6 : 1.8)) };
 }
 // 09/12/2026 (D-013): «Lesiones o molestias» solo sirve para enseñar el aviso de salud; no se envía al panel
 function marcoLesion() { return yaEntrena() ? R.mejora.indexOf('Cuidar molestias o lesiones') >= 0 : R.frena.indexOf('Lesiones o molestias') >= 0; }
