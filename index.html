@@ -14,32 +14,70 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Método Tesón">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Inter Black solo para la «T» (no bloquea la carga; sin conexión se usa la letra del sistema) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&amp;display=swap&amp;text=T" media="print" onload="this.media='all'">
 <style>
+  /* 11/12/2026 · Pantalla de carga del rediseño (Figma «loading screen» 232:87) */
+  :root { --rojo: #800E13; --granate: #2D0507; --blanco: #FAF7F7; --negro: #1E1516; }
   html, body { margin: 0; height: 100%; }
   body {
+    min-height: 100vh; min-height: 100dvh; box-sizing: border-box;
     display: flex; align-items: center; justify-content: center; text-align: center;
-    background: linear-gradient(135deg, #43070A, #800E13 55%, #9C4347); color: #fff;
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding: 0 24px;
+    background-color: var(--rojo);
+    background-image: linear-gradient(114.70deg, #800E13 0%, #2D0507 173.46%);
+    background-attachment: fixed; color: var(--blanco);
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* Inter solo en la «T»: la fuente descargada solo trae esa letra */
+    padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
   }
-  .marca { font-size: 13px; font-weight: 700; letter-spacing: .08em; opacity: .9; text-transform: uppercase; }
-  .titulo { font-size: 26px; font-weight: 900; margin: 8px 0 22px; }
-  .rueda { width: 40px; height: 40px; margin: 0 auto; border-radius: 50%;
-    border: 4px solid rgba(255,255,255,.35); border-top-color: #fff; animation: g .9s linear infinite; }
-  @keyframes g { to { transform: rotate(360deg); } }
-  .texto { margin-top: 16px; font-size: 15px; opacity: .95; line-height: 1.45; }
-  .pegar { margin-top: 18px; display: grid; gap: 10px; max-width: 340px; margin-inline: auto; }
-  .pegar input { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 0; color: #17122B; }
+  /* Bloque centrado: el logo queda unos 30 px por encima del centro, como en Figma */
+  .carga { width: 100%; max-width: 340px; padding-bottom: 7px; display: flex; flex-direction: column; align-items: center; }
+  .logo {
+    width: 86px; height: 86px; border-radius: 16.125px; background: var(--blanco); overflow: hidden;
+    display: grid; place-items: center; flex: none;
+  }
+  .logo span {
+    color: var(--rojo); font-family: Inter, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900; font-size: 59.548px; line-height: 1; transform: translateY(1px);
+  }
+  /* Barrita blanca 35 × 12 que va y viene mientras carga (el carril no se ve, como en Figma) */
+  .carril { position: relative; width: 224px; max-width: 62vw; height: 12px; margin-top: 41px; flex: none; }
+  .barra {
+    position: absolute; left: 0; top: 0; width: 35px; height: 12px; border-radius: 999px; background: var(--blanco);
+    animation: vaiven 1.4s cubic-bezier(.65, 0, .35, 1) infinite alternate;
+  }
+  @keyframes vaiven { from { left: 0; width: 35px; } 50% { width: 64px; } to { left: calc(100% - 35px); width: 35px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .barra { animation: latido 1.6s ease-in-out infinite; }
+    @keyframes latido { 50% { opacity: .45; } }
+  }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Textos (un momento, errores y «pega tu enlace») sobre el degradado */
+  .texto { margin-top: 26px; font-size: 15px; line-height: 1.45; color: var(--blanco); opacity: .95; max-width: 320px; text-shadow: 0 1px 2px rgba(30, 21, 22, .25); }
+  .texto:empty { display: none; }
+  .pegar { margin-top: 18px; display: grid; gap: 10px; width: 100%; max-width: 340px; margin-inline: auto; }
+  .pegar input {
+    font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(250, 247, 247, .6);
+    background: var(--blanco); color: var(--negro); box-shadow: 0 4px 14px rgba(30, 21, 22, .25);
+  }
+  .pegar input::placeholder { color: #8A7476; }
+  .pegar input:focus { outline: 2px solid var(--blanco); outline-offset: 2px; }
   .pegar button { margin-top: 0; }
-  button { margin-top: 20px; background: #fff; color: #800E13; border: 0; border-radius: 14px;
-    font: inherit; font-weight: 800; font-size: 17px; padding: 14px 26px; }
+  button {
+    margin-top: 20px; background: var(--blanco); color: var(--rojo); border: 0; border-radius: 14px;
+    font: inherit; font-weight: 800; font-size: 17px; padding: 14px 26px; box-shadow: 0 4px 14px rgba(30, 21, 22, .3); cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  .carga a { color: var(--blanco) !important; }
 </style>
 </head>
 <body>
-<div>
-  <div class="marca">Método Tesón</div>
-  <div class="titulo">Mis entrenos</div>
-  <div class="rueda" id="rueda"></div>
-  <div class="texto" id="texto">Cargando tu app…</div>
+<div class="carga" role="main">
+  <div class="logo" aria-hidden="true"><span>T</span></div>
+  <span class="oculto">Método Tesón · Cargando tu app…</span>
+  <div class="carril" id="rueda" role="progressbar" aria-label="Cargando tu app"><div class="barra"></div></div>
+  <div class="texto" id="texto" aria-live="polite"></div>
 </div>
 <script>
 (function () {
