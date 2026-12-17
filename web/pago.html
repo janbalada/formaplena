@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1516">
+<link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<title>Pagar tu plan · Método Tesón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Página de pago con Bizum (17/12/2026, prompt 3 · fase 1). Jan manda el enlace por WhatsApp al final de la llamada:
+   pago.html?plan=completo&p=mes   (plan: basic | esencial | completo | premium · p: mes | tri | anual · lang: es | ca | en)
+   No guarda nada ni mide nada: el cliente hace el Bizum desde su banco y avisa a Jan por WhatsApp con el botón. */
+:root {
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --violeta: #D3ABAC; --soft: #33191B; --ok: #BFE7E3; --rojo: #800E13; --naranja: #E7C66B; --bizum: #05C3DD;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  --f-disp: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.envoltura { max-width: 560px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2, h3 { font-family: var(--f-disp); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.cab { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 900; font-size: 18px; text-decoration: none; color: inherit; }
+.marca i { width: 32px; height: 32px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; }
+.idiomas { display: flex; gap: 4px; }
+.idiomas button { font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+.idiomas button[aria-pressed="true"] { color: var(--ink); border-color: var(--line); }
+.hero { background: var(--grad); border-radius: 24px; padding: 24px 22px; color: #fff; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.hero .etq { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.hero h1 { font-size: clamp(28px, 7vw, 36px); font-weight: 900; margin-top: 6px; }
+.hero .precio { font-family: var(--f-disp); font-weight: 900; font-size: 52px; line-height: 1; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.hero .precio small { font-size: 18px; font-weight: 600; opacity: .85; }
+.hero .mes { margin-top: 6px; font-weight: 700; opacity: .92; }
+.incluye { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.incluye li { display: flex; gap: 8px; font-size: 15px; opacity: .95; }
+.incluye li::before { content: '✓'; font-weight: 800; color: var(--ok); }
+.bloque { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+.bloque h2 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.bizum { display: inline-grid; place-items: center; background: var(--bizum); color: #0A2A30; font-family: var(--f-disp); font-weight: 900; font-size: 13px; letter-spacing: .02em; border-radius: 8px; padding: 3px 9px; }
+.pasos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: p; }
+.pasos > li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; counter-increment: p; }
+.pasos > li::before { content: counter(p); width: 30px; height: 30px; border-radius: 50%; background: var(--soft); border: 1px solid #5A2A2D; display: grid; place-items: center; font-family: var(--f-disp); font-weight: 800; color: var(--violeta); }
+.dato { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 10px 14px; margin-top: 8px; }
+.dato small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.dato b { display: block; font-family: var(--f-disp); font-size: 20px; font-weight: 800; word-break: break-word; }
+.copiar { flex: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--soft); border: 1px solid #5A2A2D; border-radius: 999px; padding: 8px 14px; cursor: pointer; min-width: 92px; }
+.copiar.hecho { color: #0A2A30; background: var(--ok); border-color: var(--ok); }
+.copiar:focus-visible, .btn:focus-visible, .idiomas button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.btn { font-family: var(--f-disp); font-weight: 800; font-size: 17px; border-radius: 999px; padding: 15px 22px; border: 0; cursor: pointer; text-decoration: none; display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; background: var(--rojo); color: #FAF7F7; box-shadow: 0 4px 12px rgba(128, 14, 19, .35); }
+.btn:hover { background: #5A0A0D; }
+.nota { font-size: 13px; color: var(--muted); margin-top: 10px; text-align: center; }
+.condiciones { margin-top: 22px; display: grid; gap: 10px; }
+.condiciones p { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+.condiciones p span { flex: none; }
+.error { text-align: center; padding: 60px 0; }
+.error p { color: var(--muted); margin-top: 8px; }
+.pie { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+.pie a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="cab">
+    <a class="marca" href="./"><i>T</i>Método Tesón</a>
+    <div class="idiomas" role="group" aria-label="Idioma"><button type="button" data-lang="es">ES</button><button type="button" data-lang="ca">CA</button><button type="button" data-lang="en">EN</button></div>
+  </header>
+  <main id="app"></main>
+  <p class="pie"><span id="pie-txt"></span> <a href="https://wa.me/34681193409" target="_blank" rel="noopener">WhatsApp · 681 19 34 09</a></p>
+</div>
+<script>
+var BIZUM = '681193409', WHATSAPP = '34681193409';
+// Precios exactos de la web (index.html, WEB.planes). Si cambian allí, se cambian aquí.
+var PLANES = {
+  basic: { nombre: 'Basic', mes: 15, tri: 40, anual: 153 },
+  esencial: { nombre: 'Esencial', mes: 29, tri: 78, anual: 295 },
+  completo: { nombre: 'Completo', mes: 49, tri: 132, anual: 499 },
+  premium: { nombre: 'Premium', mes: 89, tri: 239, anual: 899 }
+};
+var TX = {
+  es: {
+    titulo: 'Pagar tu plan', etq: 'Tu plan', mes: '/mes', tri: 'cada 3 meses', anual: 'al año', sale: 'Te sale a {x} € al mes',
+    modo: { mes: 'Pago mensual', tri: 'Pago trimestral (−10 %)', anual: 'Pago anual (−15 %)' },
+    incluye: {
+      basic: ['Solo entreno o solo nutrición, a medida', 'App con vídeos y progresión', 'Revisión de tu plan cada 4 semanas'],
+      esencial: ['Rutina y pautas de alimentación a medida', 'App con vídeos y progresión', 'Revisión de tu plan cada 4 semanas'],
+      completo: ['Rutina y pautas de alimentación a medida', 'Revisión cada domingo y ajustes', 'Chat con tu entrenador, respuesta en menos de 24 h', 'Videollamada de bienvenida'],
+      premium: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día', 'Corrección de técnica con tus vídeos']
+    },
+    como: 'Paga con', pasos: ['Abre la app de tu banco y entra en <b>Bizum → Enviar dinero</b>.', 'Envíalo a este número:', 'Con este importe:', 'Y en el concepto escribe esto y tu nombre:'],
+    numero: 'Número', importe: 'Importe', concepto: 'Concepto', copiar: 'Copiar', copiado: '✓ Copiado',
+    conceptoTxt: 'Método Tesón {plan}',
+    ya: 'Ya he hecho el Bizum', yaNota: 'Se abre WhatsApp con el mensaje listo para avisar a Jan. Lo envías tú.',
+    wa: 'Hola Jan, acabo de hacer el Bizum de {importe} € del plan {plan} ({modo}). Me llamo: ',
+    cond: ['Sin permanencia: puedes darte de baja cuando quieras escribiéndole a Jan. No se renueva y mantienes el acceso hasta el final del periodo pagado.', 'Tu plan estará listo en 1–2 días después del pago.', 'Si cambias de plan, Jan te pasa el enlace del nuevo.'],
+    pie: '¿Alguna duda?', error: 'Este enlace de pago no está completo', errorTxt: 'Pídele a Jan por WhatsApp que te lo vuelva a enviar.'
+  },
+  ca: {
+    titulo: 'Pagar el teu pla', etq: 'El teu pla', mes: '/mes', tri: 'cada 3 mesos', anual: 'l’any', sale: 'Et surt a {x} € al mes',
+    modo: { mes: 'Pagament mensual', tri: 'Pagament trimestral (−10 %)', anual: 'Pagament anual (−15 %)' },
+    incluye: {
+      basic: ['Només entrenament o només nutrició, a mida', 'App amb vídeos i progressió', 'Revisió del teu pla cada 4 setmanes'],
+      esencial: ['Rutina i pautes d’alimentació a mida', 'App amb vídeos i progressió', 'Revisió del teu pla cada 4 setmanes'],
+      completo: ['Rutina i pautes d’alimentació a mida', 'Revisió cada diumenge i ajustos', 'Xat amb el teu entrenador, resposta en menys de 24 h', 'Videotrucada de benvinguda'],
+      premium: ['Tot el del pla Completo', 'Videotrucada amb tu cada 15 dies', 'Xat prioritari: resposta el mateix dia', 'Correcció de tècnica amb els teus vídeos']
+    },
+    como: 'Paga amb', pasos: ['Obre l’app del teu banc i entra a <b>Bizum → Enviar diners</b>.', 'Envia’l a aquest número:', 'Amb aquest import:', 'I al concepte escriu això i el teu nom:'],
+    numero: 'Número', importe: 'Import', concepto: 'Concepte', copiar: 'Copiar', copiado: '✓ Copiat',
+    conceptoTxt: 'Método Tesón {plan}',
+    ya: 'Ja he fet el Bizum', yaNota: 'S’obre WhatsApp amb el missatge a punt per avisar en Jan. L’envies tu.',
+    wa: 'Hola Jan, acabo de fer el Bizum de {importe} € del pla {plan} ({modo}). Em dic: ',
+    cond: ['Sense permanència: et pots donar de baixa quan vulguis escrivint a en Jan. No es renova i mantens l’accés fins al final del període pagat.', 'El teu pla estarà llest en 1–2 dies després del pagament.', 'Si canvies de pla, en Jan et passa l’enllaç del nou.'],
+    pie: 'Algun dubte?', error: 'Aquest enllaç de pagament no està complet', errorTxt: 'Demana a en Jan per WhatsApp que te’l torni a enviar.'
+  },
+  en: {
+    titulo: 'Pay for your plan', etq: 'Your plan', mes: '/month', tri: 'every 3 months', anual: 'per year', sale: 'That’s {x} € a month',
+    modo: { mes: 'Monthly payment', tri: 'Quarterly payment (−10 %)', anual: 'Yearly payment (−15 %)' },
+    incluye: {
+      basic: ['Training only or nutrition only, tailored to you', 'App with videos and progression', 'Plan review every 4 weeks'],
+      esencial: ['Tailored training and eating guidelines', 'App with videos and progression', 'Plan review every 4 weeks'],
+      completo: ['Tailored training and eating guidelines', 'Review every Sunday with adjustments', 'Chat with your coach, reply within 24 h', 'Welcome video call'],
+      premium: ['Everything in the Completo plan', 'Video call with you every 15 days', 'Priority chat: same-day reply', 'Technique check with your videos']
+    },
+    como: 'Pay with', pasos: ['Open your bank app and go to <b>Bizum → Send money</b>.', 'Send it to this number:', 'With this amount:', 'And in the description write this and your name:'],
+    numero: 'Number', importe: 'Amount', concepto: 'Description', copiar: 'Copy', copiado: '✓ Copied',
+    conceptoTxt: 'Método Tesón {plan}',
+    ya: 'I’ve sent the Bizum', yaNota: 'WhatsApp opens with the message ready to let Jan know. You send it.',
+    wa: 'Hi Jan, I’ve just sent the Bizum of {importe} € for the {plan} plan ({modo}). My name is: ',
+    cond: ['No commitment: cancel whenever you want by messaging Jan. It won’t renew and you keep access until the end of the paid period.', 'Your plan will be ready 1–2 days after payment.', 'If you change plans, Jan will send you the link for the new one.'],
+    pie: 'Any questions?', error: 'This payment link is incomplete', errorTxt: 'Ask Jan on WhatsApp to send it again.'
+  }
+};
+var Q = new URLSearchParams(location.search);
+var LANG = (function () { var l = String(Q.get('lang') || '').toLowerCase(); if (TX[l]) return l; var n = String(navigator.language || '').slice(0, 2); return TX[n] ? n : 'es'; })();
+var PLAN = String(Q.get('plan') || '').toLowerCase(), MODO = String(Q.get('p') || 'mes').toLowerCase();
+if (!/^(mes|tri|anual)$/.test(MODO)) MODO = 'mes';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function eur(n) { return (Math.round(n * 100) / 100).toLocaleString(LANG === 'en' ? 'en-GB' : 'es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+function pintar() {
+  var t = TX[LANG], p = PLANES[PLAN];
+  document.documentElement.lang = LANG; document.title = t.titulo + ' · Método Tesón';
+  document.querySelectorAll('.idiomas button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)); });
+  document.getElementById('pie-txt').textContent = t.pie;
+  if (!p) { document.getElementById('app').innerHTML = '<div class="error"><h2>' + t.error + '</h2><p>' + t.errorTxt + '</p></div>'; return; }
+  var importe = p[MODO], periodo = MODO === 'mes' ? t.mes : MODO === 'tri' ? t.tri : t.anual;
+  var concepto = t.conceptoTxt.replace('{plan}', p.nombre);
+  var h = '<section class="hero"><p class="etq">' + t.etq + ' · ' + esc(t.modo[MODO]) + '</p><h1>' + esc(p.nombre) + '</h1>' +
+    '<p class="precio">' + eur(importe) + ' €<small> ' + esc(periodo) + '</small></p>' +
+    (MODO !== 'mes' ? '<p class="mes">' + t.sale.replace('{x}', eur(importe / (MODO === 'tri' ? 3 : 12))) + '</p>' : '') +
+    '<ul class="incluye">' + t.incluye[PLAN].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
+  h += '<section class="bloque"><h2>' + t.como + ' <span class="bizum">bizum</span></h2><ol class="pasos">' +
+    '<li><p>' + t.pasos[0] + '</p></li>' +
+    '<li><div><p>' + t.pasos[1] + '</p><div class="dato"><div><small>' + t.numero + '</small><b>681 19 34 09</b></div><button type="button" class="copiar" data-copiar="' + BIZUM + '">' + t.copiar + '</button></div></div></li>' +
+    '<li><div><p>' + t.pasos[2] + '</p><div class="dato"><div><small>' + t.importe + '</small><b>' + eur(importe) + ' €</b></div><button type="button" class="copiar" data-copiar="' + String(importe).replace('.', ',') + '">' + t.copiar + '</button></div></div></li>' +
+    '<li><div><p>' + t.pasos[3] + '</p><div class="dato"><div><small>' + t.concepto + '</small><b>' + esc(concepto) + '</b></div><button type="button" class="copiar" data-copiar="' + esc(concepto) + '">' + t.copiar + '</button></div></div></li>' +
+    '</ol>';
+  var msg = t.wa.replace('{importe}', eur(importe)).replace('{plan}', p.nombre).replace('{modo}', t.modo[MODO]);
+  h += '<a class="btn" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">✅ ' + t.ya + '</a><p class="nota">' + t.yaNota + '</p></section>';
+  h += '<div class="condiciones">' + t.cond.map(function (c, i) { return '<p><span aria-hidden="true">' + ['🔓', '⏱️', '🔁'][i] + '</span>' + esc(c) + '</p>'; }).join('') + '</div>';
+  document.getElementById('app').innerHTML = h;
+}
+document.addEventListener('click', function (e) {
+  var l = e.target.closest('[data-lang]'); if (l) { LANG = l.dataset.lang; pintar(); return; }
+  var b = e.target.closest('[data-copiar]'); if (!b) return;
+  var v = b.getAttribute('data-copiar'), t = TX[LANG];
+  function ok() { b.textContent = t.copiado; b.classList.add('hecho'); setTimeout(function () { b.textContent = t.copiar; b.classList.remove('hecho'); }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, function () { prompt(t.copiar, v); });
+  else prompt(t.copiar, v);
+});
+pintar();
+</script>
+</body>
+</html>

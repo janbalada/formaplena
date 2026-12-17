@@ -67,6 +67,8 @@ p { margin: 0; }
 .ok .cuando { font-family: var(--f-disp); font-size: 20px; font-weight: 800; color: var(--ok); margin-top: 12px; }
 .ok p { color: var(--muted); margin-top: 8px; }
 .ok a { color: var(--ok); word-break: break-all; }
+.campo { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+.campo:focus { outline: none; border-color: #B97A7D; }
 .pie { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
 .pie a { color: inherit; }
 </style>
@@ -83,7 +85,9 @@ p { margin: 0; }
 <script>
 var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
 var CLAVE = (new URLSearchParams(location.search).get('c') || '').replace(/[^a-zA-Z0-9]/g, '');
-var D = null, sel = { medio: 'WhatsApp', fecha: '', hora: '' }, cambiando = false;
+// 17/12/2026 (prompt 3 · fase 1.2): videollamada por defecto y email obligatorio para los recordatorios 24 h y 1 h antes.
+var D = null, sel = { medio: 'Videollamada', fecha: '', hora: '', email: '' }, cambiando = false;
+function emailOk(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '').trim()); }
 var ICONO = { WhatsApp: '💬', 'Teléfono': '📞', Videollamada: '🎥' };
 var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 var $ = function (s) { return document.querySelector(s); };
@@ -119,6 +123,9 @@ function pintar() {
     h += '<div class="bloque"><h2>Hora</h2><div class="horas">' + (dia ? dia.horas : []).map(function (x) {
       return '<button type="button" class="op" data-hora="' + x + '" aria-pressed="' + (sel.hora === x) + '">' + x + '</button>';
     }).join('') + '</div></div>';
+    if (!sel.email && D.email) sel.email = D.email;
+    h += '<div class="bloque"><h2>Tu email</h2><input class="campo" id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" value="' + esc(sel.email) + '">' +
+      '<p class="nota" style="text-align:left">Te llega la confirmación y un recordatorio 24 h y 1 h antes, con el enlace para cambiar la hora. Solo para esta llamada.</p></div>';
     h += '<div class="acciones"><button type="button" class="btn prin" id="reservar"' + (sel.hora ? '' : ' disabled') + '>' + (sel.hora ? 'Reservar ' + esc(textoSel()) : 'Elige una hora') + '</button>' +
       (cambiando && D.reserva ? '<button type="button" class="btn sec" id="volver">Dejarla como estaba</button>' : '') +
       '<p class="nota">Hora de España peninsular. ' + (sel.medio === 'Videollamada' ? 'Te daremos el enlace de la videollamada al reservar.' : 'Jan te llamará al número que pusiste en el test.') + '</p><p class="error" id="err"></p></div>';
@@ -136,6 +143,7 @@ function hecho(r) {
     '<p>Si te surge algo, puedes cambiar la hora aquí mismo.</p>' +
     '<button type="button" class="btn sec" id="cambiar">Cambiar la hora</button></div>';
 }
+document.addEventListener('input', function (e) { if (e.target.id === 'email') sel.email = e.target.value; });
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.dataset.medio) { sel.medio = b.dataset.medio; pintar(); }
@@ -144,8 +152,10 @@ document.addEventListener('click', function (e) {
   else if (b.id === 'cambiar') { cambiando = true; sel.fecha = ''; sel.hora = ''; pintar(); }
   else if (b.id === 'volver') { cambiando = false; hecho(D.reserva); }
   else if (b.id === 'reservar' && sel.hora) {
+    var em = $('#email'); sel.email = em ? em.value.trim() : '';
+    if (!emailOk(sel.email)) { $('#err').textContent = 'Escribe un email válido para enviarte los recordatorios.'; if (em) em.focus(); return; }
     b.disabled = true; b.textContent = 'Reservando…';
-    api('llamadaReservar', [sel.fecha, sel.hora, sel.medio]).then(function (r) {
+    api('llamadaReservar', [sel.fecha, sel.hora, sel.medio, sel.email]).then(function (r) {
       if (r.ok) { D.reserva = r.reserva; cambiando = false; hecho(r.reserva); return; }
       if (r.ocupado) { D.dias = r.dias || []; sel.hora = ''; pintar(); $('#err').textContent = 'Esa hora se acaba de ocupar. Elige otra, por favor.'; }
     }).catch(function (err) {
