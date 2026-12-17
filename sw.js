@@ -1,10 +1,10 @@
 // Método Tesón · guarda la pasarela de la app en el móvil para que abra rápido y también sin conexión.
 // Solo se ocupa de la puerta de la app (index, icono y manifest). La web pública (web/) no pasa por aquí.
 // También recibe los avisos en el móvil (🔔): al llegar uno, pide el texto al servidor y lo muestra.
-var CACHE = 'fp-puerta-v4';
+var CACHE = 'fp-puerta-v5'; // 17/12/2026: icono «La cima» (antes v4)
 // Servidor de la app (para pedir el texto de cada aviso)
 var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxoK5CtWp-VxVcLKB381XKj5cmmEpdNoK5os1zFFQd_FFPTUeZmptooGCfGiAjuO016xg/exec';
-var BASICOS = ['./', './index.html', './manifest.webmanifest', './icons/favicon-32.png', './icons/apple-touch-icon.png'];
+var BASICOS = ['./', './index.html', './manifest.webmanifest', './icons/favicon-32.png', './icons/apple-touch-icon.png', './icons/icono-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASICOS); }).then(function () { return self.skipWaiting(); }));

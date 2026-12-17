@@ -3,20 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#800E13">
+<meta name="theme-color" content="#0A0207">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Método Tesón · Mis entrenos</title>
 <!-- Icono y modo app al añadirla a la pantalla de inicio -->
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Método Tesón">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<!-- Inter Black solo para la «T» (no bloquea la carga; sin conexión se usa la letra del sistema) -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&amp;display=swap&amp;text=T" media="print" onload="this.media='all'">
 <style>
   /* 11/12/2026 · Pantalla de carga del rediseño (Figma «loading screen» 232:87) */
   :root { --rojo: #800E13; --granate: #2D0507; --blanco: #FAF7F7; --negro: #1E1516; }
@@ -24,27 +21,23 @@
   body {
     min-height: 100vh; min-height: 100dvh; box-sizing: border-box;
     display: flex; align-items: center; justify-content: center; text-align: center;
-    background-color: var(--rojo);
-    background-image: linear-gradient(114.70deg, #800E13 0%, #2D0507 173.46%);
+    /* 17/12/2026 · noche del arranque «La cima»: así la animación de la app empieza sin fogonazo rojo */
+    background-color: #07020a;
+    background-image: linear-gradient(180deg, #0A0207 0%, #1E0610 55%, #4A0C17 100%);
     background-attachment: fixed; color: var(--blanco);
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* Inter solo en la «T»: la fuente descargada solo trae esa letra */
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
     -webkit-font-smoothing: antialiased;
   }
   /* Bloque centrado: el logo queda unos 30 px por encima del centro, como en Figma */
   .carga { width: 100%; max-width: 340px; padding-bottom: 7px; display: flex; flex-direction: column; align-items: center; }
-  .logo {
-    width: 86px; height: 86px; border-radius: 16.125px; background: var(--blanco); overflow: hidden;
-    display: grid; place-items: center; flex: none;
-  }
-  .logo span {
-    color: var(--rojo); font-family: Inter, "Arial Black", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 900; font-size: 59.548px; line-height: 1; transform: translateY(1px);
-  }
+  /* 17/12/2026 · icono «La cima» en lugar de la «T» */
+  .logo { width: 96px; height: 96px; border-radius: 22.5%; overflow: hidden; flex: none; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+  .logo img { display: block; width: 100%; height: 100%; }
   /* Barrita blanca 35 × 12 que va y viene mientras carga (el carril no se ve, como en Figma) */
   .carril { position: relative; width: 224px; max-width: 62vw; height: 12px; margin-top: 41px; flex: none; }
   .barra {
-    position: absolute; left: 0; top: 0; width: 35px; height: 12px; border-radius: 999px; background: var(--blanco);
+    position: absolute; left: 0; top: 0; width: 35px; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #E7C66B, #FFE7A3);
     animation: vaiven 1.4s cubic-bezier(.65, 0, .35, 1) infinite alternate;
   }
   @keyframes vaiven { from { left: 0; width: 35px; } 50% { width: 64px; } to { left: calc(100% - 35px); width: 35px; } }
@@ -74,7 +67,7 @@
 </head>
 <body>
 <div class="carga" role="main">
-  <div class="logo" aria-hidden="true"><span>T</span></div>
+  <div class="logo" aria-hidden="true"><img src="icons/icono-192.png?v=5" alt="" width="96" height="96"></div>
   <span class="oculto">Método Tesón · Cargando tu app…</span>
   <div class="carril" id="rueda" role="progressbar" aria-label="Cargando tu app"><div class="barra"></div></div>
   <div class="texto" id="texto" aria-live="polite"></div>
@@ -99,8 +92,8 @@
   // En Android el «archivo de la app» (manifest) da el icono y la pantalla completa.
   // En iPhone no se usa: así el icono abre siempre el enlace personal con el que se añadió.
   if (!IOS) { var lm = document.createElement('link'); lm.rel = 'manifest'; lm.href = 'manifest.webmanifest'; document.head.appendChild(lm); }
-  var CABECERA = '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">' +
-    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">' +
+  var CABECERA = '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=5">' +
+    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">' +
     '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
     '<meta name="apple-mobile-web-app-title" content="Método Tesón"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' +
     (IOS ? '' : '<link rel="manifest" href="manifest.webmanifest">');

@@ -2,46 +2,256 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Página no encontrada · Método Tesón</title>
-<link rel="icon" href="/web/icons/favicon.ico?v=4" sizes="any">
-<meta name="theme-color" content="#1E1516">
+<link rel="icon" href="/web/icons/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/web/icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="/web/icons/apple-touch-icon.png?v=5">
+<meta name="theme-color" content="#0D0708">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1E1516; color: #FAF7F7; font: 16px/1.6 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
-.t { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 16px; background: linear-gradient(135deg, #9C4347, #800E13 45%, #43070A); display: grid; place-items: center; font: 900 34px system-ui, sans-serif; }
-h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
-p { color: #C9B5B6; margin: 0 0 22px; max-width: 440px; }
-.botones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-a { display: inline-block; padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-.uno { background: #FAF7F7; color: #1E1516; }
-.dos { border: 1.5px solid #6E5F65; color: #FAF7F7; }
-small { display: block; margin-top: 26px; color: #8F7C7E; }
+/* 17/12/2026 · 404 «Te has salido del camino» (D-32, web_og_404_v1.html opción 1) */
+:root { --o: #E7C66B; --o2: #FFE7A3; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; background: #0D0708; color: #FAF7F7; font: 16px/1.5 Inter, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+#esc { position: fixed; inset: 0; }
+.full { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.shade-desk { position: absolute; inset: 0; background: linear-gradient(90deg, #0D0708f0 0%, #0D0708b8 30%, #0D070833 50%, #0D070800 58%); }
+.shade-mob { position: absolute; inset: 0; background: linear-gradient(180deg, #0D070800 40%, #0D0708cc 56%, #0D0708 74%); }
+.pg-h { position: fixed; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; padding: env(safe-area-inset-top) 28px 0; z-index: 6; }
+.pg-logo { display: flex; align-items: center; gap: 10px; font: 800 13px Outfit, sans-serif; letter-spacing: 3px; color: #fff; }
+.pg-logo img { border-radius: 6px; box-shadow: 0 2px 8px #0006; display: block; }
+.pg-t { position: fixed; z-index: 5; left: 6vw; top: 24vh; width: min(440px, 40vw); }
+.pg-k { font: 800 12px Outfit, sans-serif; letter-spacing: 3px; color: var(--o); }
+.pg-hl { font: 900 clamp(30px, 4vw, 56px)/1.05 Outfit, sans-serif; color: #fff; margin: 10px 0 0; letter-spacing: -.5px; text-shadow: 0 3px 18px #0008; }
+.pg-sb { font: 500 clamp(14px, 1.3vw, 17px)/1.5 Inter, sans-serif; color: #e3d3d4; margin: 14px 0 0; }
+.pg-bt { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; align-items: center; }
+.btn-o { background: linear-gradient(135deg, #FFE7A3, #E7C66B); color: #2a1a05; font: 800 15px Outfit, sans-serif; padding: 14px 22px; border-radius: 26px; box-shadow: 0 8px 24px #E7C66B44; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.btn-o i { width: 8px; height: 8px; border-radius: 50%; background: #2a1a05; }
+.btn-g { border: 1.5px solid #ffffff45; color: #fff; font: 700 14px Outfit, sans-serif; padding: 13px 20px; border-radius: 26px; white-space: nowrap; }
+.btn-o:focus-visible, .btn-g:focus-visible, .pg-logo:focus-visible { outline: 2px solid #FFE7A3; outline-offset: 3px; }
+.pg-t small { display: block; margin-top: 22px; color: #bfaeb0; font-size: 13px; }
+/* Móvil: el texto abajo y centrado; «Hacer el test» como enlace debajo */
+body.mob .pg-h { height: 52px; padding: env(safe-area-inset-top) 16px 0; }
+body.mob .pg-logo { font-size: 11px; letter-spacing: 2.4px; }
+body.mob .pg-t { left: 16px; right: 16px; top: auto; width: auto; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; }
+body.mob .pg-hl { font-size: clamp(26px, 7.4vw, 34px); }
+body.mob .pg-sb { font-size: 14px; margin-top: 8px; }
+body.mob .pg-bt { margin-top: 16px; gap: 6px; flex-direction: column; }
+body.mob .btn-g { border: 0; padding: 4px; font: 600 14px Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; opacity: .9; }
+body.mob .pg-t small { margin-top: 12px; font-size: 12px; }
+/* ---- animación de la escena (solo transform y opacity, salvo el trazo que se dibuja) ---- */
+.anim .trail { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.7s cubic-bezier(.55,.05,.3,1) .5s forwards; }
+.anim .ms { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .5s cubic-bezier(.3,1.9,.5,1) forwards; }
+.anim .raysIn { opacity: 0; animation: fade 1.4s ease 2.1s forwards; }
+.rays { transform-box: view-box; transform-origin: 640px 262px; animation: spin 40s linear infinite; }
+.tw { animation: tw 2.6s ease-in-out infinite; }
+.mist { animation: mist 14s ease-in-out infinite alternate; }
+.anim .up { transform: translateY(90px); opacity: 0; animation: up 1.3s cubic-bezier(.2,.8,.2,1) forwards; }
+.bird { animation: bird 9s linear infinite; }
+.shim { animation: shim 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim .shoot { opacity: 0; animation: shoot 1.1s ease-in 1s forwards; }
+@keyframes shoot { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-520px,260px); } }
+.anim .z-in { opacity: 0; animation: fade 1s ease 1.5s forwards; }
+.anim .z-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s cubic-bezier(.5,.05,.3,1) 1.7s forwards; }
+.anim .z-halo { transform-box: fill-box; transform-origin: center; animation: halo 3.4s ease-in-out 3s infinite; }
+.anim .back { opacity: 0; animation: fade .8s ease 2.5s forwards, march 1.1s linear infinite; }
+.anim .off { opacity: 0; animation: fade .6s ease 2.1s forwards; }
+.anim .lost { opacity: 0; animation: fade .6s ease 2.2s forwards; }
+.anim .q { transform-box: fill-box; transform-origin: center bottom; animation: qb 1.8s ease-in-out 2.8s infinite; }
+.pg-t > * { animation: entra .7s cubic-bezier(.2,.8,.2,1) both; }
+.pg-t > :nth-child(2) { animation-delay: .08s; } .pg-t > :nth-child(3) { animation-delay: .16s; } .pg-t > :nth-child(4) { animation-delay: .24s; } .pg-t > :nth-child(5) { animation-delay: .32s; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+@keyframes shim { 0%,100% { opacity: .25; transform: scaleX(.7); } 50% { opacity: .9; transform: scaleX(1.15); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { transform: scale(1); } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes halo { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .75; } }
+@keyframes tw { 0%,100% { opacity: .85; } 50% { opacity: .2; } }
+@keyframes mist { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes up { to { transform: none; opacity: 1; } }
+@keyframes bird { 0% { transform: translate(0,0); } 50% { transform: translate(30px,-10px); } 100% { transform: translate(0,0); } }
+@keyframes march { to { stroke-dashoffset: -30; } }
+@keyframes qb { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-12px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
 </style>
 </head>
-<body>
-<main>
-  <div class="t" aria-hidden="true">T</div>
-  <h1 data-t="h">No encontramos esta página</h1>
-  <p data-t="p">Puede que la dirección esté mal escrita o que la página ya no exista.</p>
-  <div class="botones">
-    <a class="uno" href="/web/" data-t="web">Ir a la web</a>
-    <a class="dos" href="/web/test.html" data-t="test">Hacer el test gratis</a>
-  </div>
+<body class="pg desk">
+<div id="esc" aria-hidden="true"></div>
+<header class="pg-h"><a class="pg-logo" href="/web/"><img src="/web/icons/favicon-48.png?v=5" width="24" height="24" alt=""><span>MÉTODO TESÓN</span></a></header>
+<main class="pg-t">
+  <div class="pg-k">ERROR 404</div>
+  <h1 class="pg-hl" data-t="h">Te has salido del camino.</h1>
+  <p class="pg-sb" data-t="p">Esta página no existe, pero tu camino sigue ahí. Vuelve y sigue subiendo.</p>
+  <div class="pg-bt"><a class="btn-o uno" href="/web/"><span data-t="web">Volver al camino</span> <i aria-hidden="true"></i></a><a class="btn-g" href="/web/test.html" data-t="test">Hacer el test gratis</a></div>
   <small data-t="app">¿Eres cliente? Abre tu app con el enlace personal que te envié.</small>
 </main>
 <script>
 (function () {
+  // Idioma: el que eligió en la web (fp_lang) o el del navegador
   var l = ''; try { l = localStorage.getItem('fp_lang') || ''; } catch (e) {}
   if (!l) l = (navigator.language || '').slice(0, 2);
   var T = {
-    ca: { h: 'No trobem aquesta pàgina', p: 'Pot ser que l’adreça estigui mal escrita o que la pàgina ja no existeixi.', web: 'Anar al web', test: 'Fer el test gratuït', app: 'Ets client? Obre la teva app amb l’enllaç personal que et vaig enviar.' },
-    en: { h: 'We can’t find this page', p: 'The address may be mistyped, or the page may no longer exist.', web: 'Go to the website', test: 'Take the free test', app: 'Already a client? Open your app with the personal link I sent you.' }
+    ca: { title: 'Pàgina no trobada · Método Tesón', h: 'T’has sortit del camí.', p: 'Aquesta pàgina no existeix, però el teu camí continua aquí. Torna-hi i continua pujant.', web: 'Tornar al camí', test: 'Fer el test gratuït', app: 'Ets client? Obre la teva app amb l’enllaç personal que et vaig enviar.' },
+    en: { title: 'Page not found · Método Tesón', h: 'You’ve wandered off the path.', p: 'This page doesn’t exist, but your path is still there. Head back and keep climbing.', web: 'Back to the path', test: 'Take the free test', app: 'Already a client? Open your app with the personal link I sent you.' }
   };
   var d = T[l]; if (!d) return;
   document.documentElement.lang = l;
+  document.title = d.title;
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = d[el.getAttribute('data-t')]; });
   var w = document.querySelector('a.uno'); if (l === 'ca') w.href = '/web/ca.html'; if (l === 'en') w.href = '/web/en.html';
+})();
+</script>
+<script>
+// Escena de la montaña «La cima» (misma que el icono), con el «0» como sol y el camino que se desvía.
+(function () {
+let U=0;
+const TINT=(c)=>{const h=c.replace('#','');const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;
+ const row=t=>`${(t*.2126).toFixed(3)} ${(t*.7152).toFixed(3)} ${(t*.0722).toFixed(3)} 0 0`;return `${row(r)} ${row(g)} ${row(b)} 0 0 0 1 0`};
+// pseudo-aleatorio fijo
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const STARS=(()=>{seed=7;const a=[];for(let i=0;i<70;i++)a.push([-300+rnd()*1650,-700+rnd()*980,1.5+rnd()*3.5,rnd()*2.6]);return a})();
+const PC='M150 960C300 940 430 910 392 850C352 790 470 770 516 712C556 662 452 628 506 566C548 520 604 488 570 444C544 410 604 370 640 312';
+const pine=(x,y,h)=>{const w=h*.42;return `M${x} ${y-h}L${x+w*.55} ${y-h*.55}L${x+w*.3} ${y-h*.55}L${x+w*.8} ${y-h*.15}L${x+w*.45} ${y-h*.15}L${x+w} ${y}L${x-w} ${y}L${x-w*.45} ${y-h*.15}L${x-w*.8} ${y-h*.15}L${x-w*.3} ${y-h*.55}L${x-w*.55} ${y-h*.55}Z`};
+const star4=(x,y,s)=>`M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z`;
+
+function scene({mode='light',lite=false,anim=false,splash=false,tint=null,noSun=false,noTrail=false,behind=''}={}){const u='c'+(U++);const dark=mode==='dark';const PCx=noTrail?'M-9999 -9999':PC;
+ const sky=dark?[['0','#030104'],['.35','#12050a'],['.55','#2a0a12'],['.7','#4a1418'],['.8','#6a2a22']]:[['0','#0A0207'],['.25','#1E0610'],['.42','#4A0C17'],['.56','#9A2229'],['.66','#D9552F'],['.75','#F5954A'],['.83','#FFCF84']];
+ const D=`<defs>
+ <linearGradient id="${u}sky" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="820">${sky.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>
+ <radialGradient id="${u}sg" gradientUnits="userSpaceOnUse" cx="640" cy="262" r="470"><stop offset="0" stop-color="#FFFBEA" stop-opacity="${dark?.6:1}"/><stop offset=".12" stop-color="#FFE7A3" stop-opacity="${dark?.45:.85}"/><stop offset=".35" stop-color="#F5B860" stop-opacity="${dark?.18:.4}"/><stop offset="1" stop-color="#E7C66B" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${u}ray" gradientUnits="userSpaceOnUse" cx="640" cy="262" r="760"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".42"/><stop offset=".5" stop-color="#FFE7A3" stop-opacity=".16"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${u}far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?'#3a1418':'#C9625C'}"/><stop offset=".5" stop-color="${dark?'#25090d':'#93303A'}"/></linearGradient>
+ <linearGradient id="${u}mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?'#2a0b10':'#8A1C24'}"/><stop offset=".5" stop-color="${dark?'#16060a':'#4E0A12'}"/></linearGradient>
+ <linearGradient id="${u}ml" gradientUnits="userSpaceOnUse" x1="200" y1="300" x2="700" y2="1000"><stop offset="0" stop-color="${dark?'#3a1216':'#7A1520'}"/><stop offset=".6" stop-color="${dark?'#1f080b':'#4A0911'}"/><stop offset="1" stop-color="${dark?'#12050a':'#2C050B'}"/></linearGradient>
+ <linearGradient id="${u}mr" gradientUnits="userSpaceOnUse" x1="640" y1="300" x2="1000" y2="1000"><stop offset="0" stop-color="${dark?'#7a3034':'#E2695E'}"/><stop offset=".35" stop-color="${dark?'#4a1a1f':'#B83C40'}"/><stop offset="1" stop-color="${dark?'#26090d':'#6E1219'}"/></linearGradient>
+ <linearGradient id="${u}rim" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="560"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${u}tr" gradientUnits="userSpaceOnUse" x1="0" y1="960" x2="0" y2="300"><stop offset="0" stop-color="#FFF8F0"/><stop offset=".55" stop-color="#FFF0D2"/><stop offset="1" stop-color="#FFD983"/></linearGradient>
+ <linearGradient id="${u}mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9B8" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9B8" stop-opacity="${dark?.12:.38}"/><stop offset="1" stop-color="#FFD9B8" stop-opacity="0"/></linearGradient>
+ <radialGradient id="${u}gd" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".3" stop-color="#FFEDB5"/><stop offset=".7" stop-color="#E7C66B"/><stop offset="1" stop-color="#A97E22"/></radialGradient>
+ <radialGradient id="${u}hal"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".3" stop-color="#FFE7A3" stop-opacity=".45"/><stop offset="1" stop-color="#E7C66B" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${u}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+ <linearGradient id="${u}fl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6D8" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${u}lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?'#4a1a1c':'#F7A55A'}"/><stop offset=".35" stop-color="${dark?'#2a0c10':'#C2412E'}"/><stop offset="1" stop-color="${dark?'#12050a':'#4A0A12'}"/></linearGradient>
+ <linearGradient id="${u}col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".95"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${u}sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <filter id="${u}b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="${u}b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="${u}b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+ ${tint?`<filter id="${u}tf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${TINT(tint)}"/></filter>`:''}
+ </defs>`;
+ const A=(c,d)=>anim?` class="${c}"${d==null?'':` style="animation-delay:${d}s"`}`:'';
+ // rayos en cuña
+ const rays=Array.from({length:16},(_,i)=>{const a0=(i*22.5-2.2)*Math.PI/180,a1=(i*22.5+2.2)*Math.PI/180,L=i%2?620:900;
+  return `<path d="M640 262L${(640+Math.cos(a0)*L).toFixed(0)} ${(262+Math.sin(a0)*L).toFixed(0)}L${(640+Math.cos(a1)*L).toFixed(0)} ${(262+Math.sin(a1)*L).toFixed(0)}Z" fill="url(#${u}ray)" opacity="${i%2?.6:1}"/>`}).join('');
+ const stars=lite?'':STARS.filter(s=>splash||s[1]>0&&s[1]<330).map(([x,y,r,d])=>`<g${anim||splash?` class="tw" style="animation-delay:${d.toFixed(2)}s"`:''}><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#FFF6EE"/>${r>4.2?`<path d="${star4(x,y,r*3.2)}" fill="#FFF6EE" opacity=".7"/>`:''}</g>`).join('');
+ const clouds=lite?'':`<g opacity="${dark?.35:1}"><ellipse cx="210" cy="392" rx="240" ry="26" fill="#C8504A" opacity=".55" filter="url(#${u}b14)"/><ellipse cx="230" cy="380" rx="180" ry="10" fill="#FFC98F" opacity=".7" filter="url(#${u}b6)"/>
+  <ellipse cx="900" cy="342" rx="190" ry="22" fill="#C8504A" opacity=".5" filter="url(#${u}b14)"/><ellipse cx="880" cy="331" rx="140" ry="8" fill="#FFD9A0" opacity=".8" filter="url(#${u}b6)"/>
+  <ellipse cx="420" cy="232" rx="120" ry="12" fill="#B0404A" opacity=".45" filter="url(#${u}b6)"/><ellipse cx="426" cy="226" rx="90" ry="5" fill="#FFD9A0" opacity=".6" filter="url(#${u}b6)"/></g>`;
+ const birds=lite?'':`<g fill="none" stroke="#2a080c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g${anim||splash?' class="bird"':''}><path d="M286 196q14-14 28 0q14-14 28 0"/><path d="M350 236q10-10 20 0q10-10 20 0" stroke-width="5"/></g></g>`;
+ const pines=lite?'':`<g fill="#140305">${[[-40,905,80],[10,895,110],[60,905,70],[110,890,95],[880,880,90],[930,890,120],[985,875,85],[1050,885,100],[1110,880,70]].map(p=>`<path d="${pine(...p)}"/>`).join('')}</g>`;
+ const strata=lite?'':`<g stroke="#000" stroke-opacity=".16" stroke-width="5" fill="none" stroke-linecap="round"><path d="M520 450L470 520"/><path d="M560 470L500 560"/><path d="M430 560L380 640"/><path d="M600 520L560 600"/><path d="M330 690L280 740"/></g>
+  <g stroke="#FFE7A3" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"><path d="M700 470L760 560"/><path d="M760 600L820 700"/><path d="M690 620L720 720"/><path d="M880 560L930 640"/></g>`;
+ const spk=anim?Array.from({length:10},(_,i)=>`<circle class="spk" style="animation-delay:${(2.5+i*.22).toFixed(2)}s;--dx:${((i%5)-2)*28}px" cx="${630+(i%3)*10}" cy="262" r="${5+i%3*2}" fill="#FFE7A3"/>`).join(''):'';
+ const tw=lite?46:34, sunR=lite?88:64;
+ const G=`
+ <rect x="-700" y="-1000" width="2424" height="2800" fill="url(#${u}sky)"/>
+ ${stars}
+ <circle cx="640" cy="262" r="470" fill="url(#${u}sg)"/>
+ <g${A('raysIn',null)}><g class="rays">${rays}</g></g>${behind}
+ ${clouds}${birds}
+ <g${A('up',.05)}><path d="M-700 560L100 470L200 500L300 452L450 500L600 466L700 500L780 455L900 500L1050 468L1724 540V1800H-700Z" fill="${dark?'#2a0d12':'#E8857A'}" opacity=".5"/></g>
+ <rect class="mist" x="-700" y="470" width="2424" height="110" fill="url(#${u}mist)" style="animation-duration:18s"/>
+ <g${A('up',.15)}><path d="M-700 650L40 470L120 520L230 440L330 520L420 455L500 520L560 490L760 430L860 500L960 450L1100 520L1724 610V1800H-700Z" fill="url(#${u}far)" opacity=".92"/></g>
+ <rect class="mist" x="-700" y="520" width="2424" height="150" fill="url(#${u}mist)"/>
+ <g${A('up',.3)}><path d="M-700 790L60 600L180 680L300 560L410 660L480 620L560 700L760 600L880 680L1000 590L1724 740V1800H-700Z" fill="url(#${u}mid)"/>
+ <path d="M760 600L880 680M1000 590L1100 640" stroke="#FFE7A3" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ <rect class="mist" x="-700" y="660" width="2424" height="120" fill="url(#${u}mist)" style="animation-direction:alternate-reverse"/>
+ <g${A('up',.45)}>
+ <path d="M-700 1060L120 720L230 610L330 668L470 470L560 380L640 300L720 400L820 520L900 484L1024 600L1724 960V1800H-700Z" fill="url(#${u}ml)"/>
+ <path d="M640 300L720 400L820 520L900 484L1024 600L1724 960V1800H770L700 900L650 620L668 450Z" fill="url(#${u}mr)"/>
+ <path d="M640 300L668 450L650 620L700 900L770 1800" stroke="#1a0306" stroke-opacity=".35" stroke-width="6" fill="none"/>
+ ${strata}
+ <path d="M470 470L560 380L640 300L720 400L820 520" fill="none" stroke="url(#${u}rim)" stroke-width="${lite?10:7}" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M640 300L600 340L586 372L606 362L622 386L640 364L660 390L678 368L702 380L688 350Z" fill="#FFF4EA"/>
+ <path d="M640 300L600 340L586 372L606 362L622 386L640 364Z" fill="#D9B4B4"/>
+ ${lite?'':`<g stroke="#FFF4EA" stroke-linecap="round" fill="none"><path d="M664 392L676 430" stroke-width="7" opacity=".7"/><path d="M690 380L712 420" stroke-width="5" opacity=".55"/><path d="M640 368L646 404" stroke-width="5" opacity=".5"/><path d="M612 388L604 412" stroke-width="4" stroke="#D9B4B4" opacity=".7"/></g>`}
+ </g>
+ <g${A('up',.6)}><path d="M-700 1800V905C0 880 200 832 360 880S700 900 860 852S1200 880 1724 862V1800Z" fill="#2A0709"/>${pines}</g>
+ <g${A('up',.72)}><path d="M-700 1800V968C100 940 300 992 520 966S900 952 1724 992V1800Z" fill="#110204"/>
+ ${lite?'':`<g><path d="M-20 1000Q10 950 60 958Q100 962 110 1000Z" fill="#22060a"/><path d="M10 962Q40 950 62 958" stroke="#FFB070" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 1005Q120 975 160 985Q182 992 180 1010Z" fill="#1c0508"/><path d="M118 980Q140 974 160 985" stroke="#FFB070" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <path d="M420 992C560 975 820 972 1150 985C1230 996 1180 1032 1060 1044C820 1066 560 1060 440 1034C370 1020 372 1000 420 992Z" fill="url(#${u}lake)"/>
+ <path d="M560 986L645 1052L740 986Z" fill="#3a080d" opacity=".35"/>
+ <rect x="618" y="984" width="44" height="74" fill="url(#${u}col)" filter="url(#${u}b6)" opacity=".85"/>
+ ${[[640,994,120,6,0],[630,1008,90,5,.4],[650,1021,70,4,.8],[620,1033,50,4,1.2],[760,1000,60,3,.6],[520,1004,50,3,1],[860,1012,70,3,.2],[460,1018,40,3,1.4]].map(([x,y,w,h,d])=>`<rect class="shim" style="animation-delay:${d}s" x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="#FFE7A3"/>`).join('')}`}
+ </g>
+ <path d="${PCx}" fill="none" stroke="#FFD983" stroke-opacity=".32" stroke-width="${tw+26}" stroke-linecap="round" filter="url(#${u}b14)"${anim?' class="trail" pathLength="1"':''}/>
+ <path d="${PCx}" fill="none" stroke="#1a0306" stroke-opacity=".5" stroke-width="${tw+6}" stroke-linecap="round" transform="translate(0 12)" filter="url(#${u}b6)"${anim?' class="trail" pathLength="1"':''}/>
+ <path d="${PCx}" fill="none" stroke="url(#${u}tr)" stroke-width="${tw}" stroke-linecap="round" stroke-linejoin="round"${anim?' class="trail" pathLength="1"':''}/>
+ ${lite?'':`<path d="${PCx}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" transform="translate(-5 -6)"${anim?' class="trail" pathLength="1"':''}/>`}
+ ${lite?'':[[392,850,1.05],[516,712,1.4],[570,444,1.85]].map(([x,y,d])=>`<g${A('ms',d)}><circle cx="${x}" cy="${y}" r="44" fill="url(#${u}hal)"/><circle cx="${x}" cy="${y}" r="21" fill="#5a1a10"/><circle cx="${x}" cy="${y}" r="17" fill="url(#${u}gd)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/></g>`).join('')}
+ ${lite||noTrail?'':(()=>{const x=508,y=572;return `<g${anim?' class="climb"':''}><g transform="translate(${x} ${y})"><path d="M0 0L-7 -30L-2 -52L8 -52L12 -30L6 0Z" fill="#1a0306"/><path d="M-3 -50L-16 -74M7 -50L18 -76" stroke="#1a0306" stroke-width="7" stroke-linecap="round"/><circle cx="2" cy="-62" r="9" fill="#1a0306"/><rect x="4" y="-50" width="12" height="20" rx="4" fill="#3a0a10"/><path d="M-16 -74L-18 -80M18 -76L20 -82" stroke="#FFE7A3" stroke-width="4" stroke-linecap="round"/><path d="M8 -52L12 -30L6 0" stroke="#FFE7A3" stroke-opacity=".7" stroke-width="3" fill="none"/></g></g>`})()}
+ ${lite?'':[[560,190,22,.3],[742,214,16,1.1],[720,340,12,1.8],[548,322,14,.7]].map(([x,y,r,d])=>`<path class="tw" style="animation-delay:${d}s" d="${star4(x,y,r)}" fill="#FFF6D8"/>`).join('')}
+ ${splash&&anim?`<g class="shoot"><path d="M980 -300L1180 -400" stroke="url(#${u}sh)" stroke-width="5" stroke-linecap="round"/><circle cx="980" cy="-300" r="6" fill="#fff"/></g>`:''}
+ ${noSun?'':anim?`<circle class="burst" cx="640" cy="262" r="120" fill="none" stroke="#FFF3CF" stroke-width="14"/>`:''}
+ ${noSun?'':`<circle${anim?' class="halo"':''} cx="640" cy="262" r="${sunR*3.3}" fill="url(#${u}hal)"/>`}
+ ${noSun?'':`<g${A('sun',null)}><circle cx="640" cy="268" r="${sunR}" fill="#5a3a08" opacity=".4" filter="url(#${u}b6)"/><circle cx="640" cy="262" r="${sunR}" fill="url(#${u}gd)"/><circle cx="640" cy="262" r="${sunR-4}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4"/><ellipse cx="${640-sunR*.3}" cy="${262-sunR*.38}" rx="${sunR*.42}" ry="${sunR*.24}" fill="#fff" opacity=".8"/></g>`}
+ ${lite||noSun?'':`<g${A('flare',null)}><rect x="300" y="258" width="680" height="8" rx="4" fill="url(#${u}fl)"/><path d="${star4(640,262,150)}" fill="#FFF6D8" opacity=".55"/><circle cx="520" cy="420" r="16" fill="#FFE7A3" opacity=".22"/><circle cx="470" cy="490" r="9" fill="#FFE7A3" opacity=".25"/><circle cx="400" cy="590" r="24" fill="#FFE7A3" opacity=".12"/></g>`}
+ ${noSun?'':spk}`;
+ return {u,D,G,tint}}
+
+function iconSVG(size,o={}){const s=scene(o);const u=s.u;const r=1024*.225;
+ return `<svg class="ic ${o.anim?'anim':''}" width="${size}" height="${size}" viewBox="0 0 1024 1024">${s.D}<clipPath id="${u}cl"><rect width="1024" height="1024" rx="${o.square?0:r}"/></clipPath>
+ <g clip-path="url(#${u}cl)">${o.tint?'<rect width="1024" height="1024" fill="#000"/>':''}<g ${o.tint?`filter="url(#${u}tf)"`:''}>${s.G}</g><rect width="1024" height="1024" fill="url(#${u}vig)"/>${o.square?'':`<rect x="3" y="3" width="1018" height="1018" rx="${r}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6"/>`}</g></svg>`}
+let V = 0;
+const P1='M150 960C300 940 430 910 392 850C352 790 470 770 516 712';
+const PW=P1+'C586 640 700 700 772 668';
+const PX='M772 668C826 646 862 694 852 756';
+const PB='M516 712C556 662 452 628 506 566C548 520 604 488 570 444C544 410 604 370 640 312';
+function zero404(){const n='z'+(V++);const cy=212,by=320;
+ return `<defs><linearGradient id="${n}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBEF"/><stop offset=".55" stop-color="#FFE7A3"/><stop offset="1" stop-color="#E7C66B"/></linearGradient>
+ <linearGradient id="${n}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#FFD983"/><stop offset="1" stop-color="#D49A3A"/></linearGradient>
+ <radialGradient id="${n}h"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".9"/><stop offset=".35" stop-color="#FFE7A3" stop-opacity=".32"/><stop offset="1" stop-color="#E7C66B" stop-opacity="0"/></radialGradient>
+ <filter id="${n}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+ <g class="z-in"><circle class="z-halo" cx="640" cy="${cy}" r="330" fill="url(#${n}h)"/>
+ ${[440,840].map(x=>`<text x="${x}" y="${by}" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="310" fill="#2a0306" opacity=".5" filter="url(#${n}b)" transform="translate(0 18)">4</text><text x="${x}" y="${by}" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="310" fill="url(#${n}f)">4</text>`).join('')}
+ <ellipse cx="640" cy="${cy}" rx="70" ry="96" fill="none" stroke="#2a0306" stroke-opacity=".45" stroke-width="50" filter="url(#${n}b)" transform="translate(0 18)"/>
+ <ellipse cx="640" cy="${cy}" rx="44" ry="70" fill="url(#${n}h)"/>
+ <ellipse class="z-ring" pathLength="1" cx="640" cy="${cy}" rx="70" ry="96" fill="none" stroke="url(#${n}r)" stroke-width="48" transform="rotate(-90 640 ${cy})"/>
+ <path d="M596 150A70 96 0 0 1 640 116" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="9" stroke-linecap="round"/></g>`}
+function climberLost(x,y){return `<g transform="translate(${x} ${y})"><path d="M0 0L-7 -30L-2 -52L8 -52L12 -30L6 0Z" fill="#1a0306"/><path d="M-2 -48L-14 -28M8 -50L18 -66L9 -73" stroke="#1a0306" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="2" cy="-62" r="9" fill="#1a0306"/><rect x="-15" y="-50" width="12" height="20" rx="4" fill="#3a0a10"/><path d="M8 -52L12 -30L6 0" stroke="#FFE7A3" stroke-opacity=".7" stroke-width="3" fill="none"/></g>`}
+function trail404(u){return `<g>
+ <path class="back" d="${PB}" fill="none" stroke="#FFE7A3" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 30"/>
+ <path class="trail" pathLength="1" d="${PW}" fill="none" stroke="#FFD983" stroke-opacity=".3" stroke-width="60" stroke-linecap="round" filter="url(#${u}b14)"/>
+ <path class="trail" pathLength="1" d="${PW}" fill="none" stroke="#1a0306" stroke-opacity=".5" stroke-width="40" stroke-linecap="round" transform="translate(0 12)" filter="url(#${u}b6)"/>
+ <path class="trail" pathLength="1" d="${PW}" fill="none" stroke="url(#${u}tr)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+ <path class="trail" pathLength="1" d="${PW}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" transform="translate(-5 -6)"/>
+ <path class="off" d="${PX}" fill="none" stroke="#FFF0D2" stroke-width="20" stroke-linecap="round" stroke-dasharray="1 34" opacity=".9"/>
+ <g class="lost">${climberLost(776,666)}<g class="q"><g transform="translate(826 566)"><circle r="36" fill="#1a0306" stroke="#FFE7A3" stroke-width="5"/><text y="17" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="50" fill="#FFE7A3">?</text></g></g></g></g>`}
+  var quieto = false;
+  try { quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var capa = '';
+  function pintar404(animar) {
+    var desk = innerWidth >= 760 || innerWidth > innerHeight, lay = desk ? 'desk' : 'mob';
+    if (lay === capa) return; capa = lay;
+    var s = scene({ anim: animar, splash: true, noSun: true, noTrail: true, behind: zero404() });
+    var vb = desk ? '-482 -112 1700 995' : '150 -125 980 1838';
+    document.getElementById('esc').innerHTML = '<svg class="full' + (animar ? ' anim' : '') + '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice">' + s.D + s.G + trail404(s.u) + '</svg><div class="shade-' + lay + '"></div>';
+    document.body.className = 'pg ' + lay;
+  }
+  try {
+    pintar404(!quieto);
+    // Al girar el móvil o cambiar el tamaño se recoloca sin repetir la animación
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { pintar404(false); }, 200); });
+  } catch (e) {}
 })();
 </script>
 </body>
