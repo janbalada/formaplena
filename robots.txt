@@ -1,0 +1,6 @@
+# Método Tesón · web pública
+# La app de clientes (raíz y ?k=), el panel, el pago y la llamada llevan noindex en la propia página.
+User-agent: *
+Allow: /
+
+Sitemap: https://metodoteson.com/sitemap.xml
