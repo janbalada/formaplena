@@ -12,9 +12,9 @@
   var CLAVE = 'mt_medicion2'; // clave nueva: desde el 8/12 el aviso también nombra a Google Analytics
   var SOLO_AVISO = window.MT_SOLO_AVISO === true;
   var TXT = {
-    es: { meta: 'Usamos cookies de Google Analytics y de Meta solo para contar las visitas y saber si nuestros anuncios funcionan. ¿Las aceptas?', ga: 'Usamos cookies de Google Analytics solo para contar las visitas. ¿Las aceptas?', si: 'Aceptar', no: 'Rechazar', mas: 'Más información' },
-    ca: { meta: 'Fem servir galetes de Google Analytics i de Meta només per comptar les visites i saber si els nostres anuncis funcionen. Les acceptes?', ga: 'Fem servir galetes de Google Analytics només per comptar les visites. Les acceptes?', si: 'Acceptar', no: 'Rebutjar', mas: 'Més informació' },
-    en: { meta: 'We use Google Analytics and Meta cookies only to count visits and to know whether our ads work. Do you accept them?', ga: 'We use Google Analytics cookies only to count visits. Do you accept them?', si: 'Accept', no: 'Decline', mas: 'More information' }
+    es: { meta: 'Usamos cookies de Google Analytics y de Meta solo para contar las visitas y saber si nuestros anuncios funcionan. ¿Las aceptas?', ga: 'Usamos cookies de Google Analytics solo para contar las visitas. ¿Las aceptas?', si: 'Aceptar', no: 'Rechazar', mas: 'Política de privacidad' },
+    ca: { meta: 'Fem servir galetes de Google Analytics i de Meta només per comptar les visites i saber si els nostres anuncis funcionen. Les acceptes?', ga: 'Fem servir galetes de Google Analytics només per comptar les visites. Les acceptes?', si: 'Acceptar', no: 'Rebutjar', mas: 'Política de privacitat' },
+    en: { meta: 'We use Google Analytics and Meta cookies only to count visits and to know whether our ads work. Do you accept them?', ga: 'We use Google Analytics cookies only to count visits. Do you accept them?', si: 'Accept', no: 'Decline', mas: 'Privacy policy' }
   };
   var cargado = false, retirado = false;
 
@@ -50,6 +50,14 @@
       });
     }
   }
+
+  // 17/12/2026 (SEO, fase 5): clics a WhatsApp, al test y al formulario como eventos de Analytics (solo con permiso de cookies)
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a || !a.href) return;
+    var ev2 = /wa\.me\//.test(a.href) ? 'clic_whatsapp' : (/docs\.google\.com\/forms|forms\.gle\//.test(a.href) ? 'clic_formulario' : (/test\.html/.test(a.href) && !/test\.html/.test(location.pathname) ? 'clic_test' : ''));
+    if (ev2) window.MT_EVENTO(ev2, { pagina: location.pathname });
+  });
 
   window.MT_EVENTO = function (nombre, datos) {
     try { if (cargado && !retirado && window.gtag) window.gtag('event', nombre, datos || {}); } catch (e) {}
