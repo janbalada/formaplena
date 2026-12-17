@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de calorías y proteína gratis · Método Tesón</title>
+<meta name="description" content="Calcula gratis en 2 minutos tus calorías orientativas y tu proteína diaria según tu objetivo: perder grasa, ganar músculo o las dos cosas. Sin dejar tus datos.">
+<link rel="canonical" href="https://metodoteson.com/web/calculadora-calorias.html">
+<meta name="theme-color" content="#1E1516">
+<meta property="og:title" content="Calculadora de calorías y proteína gratis · Método Tesón">
+<meta property="og:description" content="En 2 minutos: tus calorías orientativas y tu proteína diaria según tu objetivo. Gratis y sin dejar tus datos.">
+<meta property="og:image" content="https://metodoteson.com/web/icons/icono-512.png">
+<link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --rojo: #800E13; --oro: #E7C66B; --rosa: #9C4347;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  --f-disp: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-text); }
+a { color: var(--oro); }
+.caja { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { padding: 18px 0; border-bottom: 1px solid var(--line); }
+header .caja { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 18px var(--f-disp); }
+.marca span.t { width: 32px; height: 32px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; font-weight: 900; }
+.etiqueta { display: inline-block; margin: 36px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--rojo); font: 700 13px var(--f-disp); text-transform: uppercase; letter-spacing: .04em; }
+h1 { font: 900 clamp(34px, 7vw, 54px)/1.05 var(--f-disp); margin: 14px 0 16px; }
+h2 { font: 800 26px/1.2 var(--f-disp); margin: 44px 0 12px; }
+h3 { font: 700 18px/1.3 var(--f-disp); margin: 22px 0 6px; }
+p, li { color: var(--muted); }
+p b, li b { color: var(--ink); }
+.boton { display: inline-block; margin: 8px 0; padding: 15px 26px; border-radius: 999px; background: var(--ink); color: #1E1516; font: 800 17px var(--f-disp); text-decoration: none; }
+.boton:hover { background: var(--oro); }
+.nota { font-size: 14px; }
+.tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 14px 0; }
+.formula { font-family: ui-monospace, Consolas, monospace; color: var(--ink); background: #1A1112; border-radius: 10px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); color: var(--muted); }
+th { color: var(--ink); font-weight: 600; }
+td:last-child, th:last-child { text-align: right; color: var(--ink); white-space: nowrap; }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.final { text-align: center; margin: 48px 0; padding: 30px 20px; border-radius: 22px; background: var(--grad); }
+.final p { color: #F3E3E3; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 14px; color: var(--muted); }
+footer .caja { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="caja">
+    <a class="marca" href="./"><span class="t">T</span>Método Tesón</a>
+    <a href="./">Ver cómo trabajo</a>
+  </div>
+</header>
+
+<main class="caja">
+  <p class="etiqueta">Gratis · 2 minutos</p>
+  <h1>Calculadora de calorías y proteína</h1>
+  <p>Descubre cuántas <b>calorías</b> y cuánta <b>proteína</b> te orientan cada día según tu objetivo: <b>perder grasa</b>, <b>ganar músculo</b> o las dos cosas a la vez. Respondes unas preguntas cortas (edad, altura, peso, días que entrenas y objetivo) y ves el resultado al momento. <b>No tienes que dejar tus datos</b> para verlo.</p>
+  <a class="boton" href="test.html?lang=es">Calcular mis calorías →</a>
+  <p class="nota">Es una estimación orientativa para empezar, no una pauta médica.</p>
+
+  <h2>Cómo lo calculo</h2>
+  <p>Soy Jan, entrenador personal de Método Tesón. La calculadora hace cuatro pasos, siempre los mismos:</p>
+
+  <h3>1. Lo que gastas en reposo (metabolismo basal)</h3>
+  <p>Uso la fórmula de <b>Mifflin-St Jeor</b>, la que mejor acertó en adultos en la revisión de la Academia de Nutrición y Dietética de EE. UU. (Frankenfield y otros, 2005):</p>
+  <p class="formula">Hombre: 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad + 5</p>
+  <p class="formula">Mujer: 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad − 161</p>
+
+  <h3>2. Lo que gastas en un día normal</h3>
+  <p>Multiplico el basal por un factor de actividad que sube con los días que entrenas: de <b>1,33</b> si entrenas 1 día a la semana a <b>1,51</b> si entrenas 7.</p>
+
+  <h3>3. El ajuste según tu objetivo</h3>
+  <table>
+    <tr><th>Objetivo</th><th>Calorías</th></tr>
+    <tr><td>Perder grasa</td><td>−18 %</td></tr>
+    <tr><td>Perder grasa y ganar músculo a la vez</td><td>−10 %</td></tr>
+    <tr><td>Mejorar la salud y los hábitos</td><td>−5 %</td></tr>
+    <tr><td>Rendir más en tu deporte</td><td>sin cambio</td></tr>
+    <tr><td>Ganar músculo</td><td>+10 %</td></tr>
+  </table>
+
+  <h3>4. La proteína</h3>
+  <p><b>1,8 g por kilo de peso</b> al día (1,6 g si tu objetivo es la salud y los hábitos). Está dentro del rango de 1,4 a 2,0 g por kilo que recomienda la Sociedad Internacional de Nutrición Deportiva para quien entrena (Jäger y otros, 2017).</p>
+
+  <div class="tarjeta">
+    <p><b>Límites de seguridad.</b> El resultado nunca baja de <b>1.200 kcal</b> en mujeres ni de <b>1.500 kcal</b> en hombres, ni de tu metabolismo basal. Y si tu índice de masa corporal está por debajo de 18,5 (bajo peso, según la OMS), la calculadora no te propone comer menos.</p>
+  </div>
+
+  <h2>Un ejemplo</h2>
+  <div class="tarjeta">
+    <p>Mujer de 30 años, 165 cm y 65 kg, que entrena 3 días a la semana y quiere perder grasa:</p>
+    <table>
+      <tr><td>Metabolismo basal</td><td>≈ 1.370 kcal</td></tr>
+      <tr><td>Gasto diario (× 1,39)</td><td>≈ 1.905 kcal</td></tr>
+      <tr><td>Con el ajuste de −18 %</td><td><b>≈ 1.550 kcal al día</b></td></tr>
+      <tr><td>Proteína (65 kg × 1,8)</td><td><b>≈ 117 g al día</b></td></tr>
+    </table>
+  </div>
+  <a class="boton" href="test.html?lang=es">Calcular las mías →</a>
+
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Es exacto?</summary><p>Es un punto de partida. Dos personas con los mismos datos pueden gastar distinto, así que lo útil es empezar con esta cifra, ver cómo evolucionas unas semanas y ajustar. Eso es justo lo que hacemos con los clientes en las revisiones.</p></details>
+  <details><summary>¿Tengo que dejar mi nombre o mi teléfono?</summary><p>No. Las calorías y la proteína salen sin dejar ningún dato. Al final puedes pedir, si quieres, un ejemplo de tu primer entreno y el plan que mejor te encaja.</p></details>
+  <details><summary>¿Esto es una dieta?</summary><p>No. Son cifras orientativas para personas adultas y sanas. Si tienes una enfermedad, estás embarazada o has tenido problemas con la comida, consulta antes con tu médico o con un dietista-nutricionista.</p></details>
+  <details><summary>¿Y después qué?</summary><p>Si quieres, preparo tu rutina y tus pautas de alimentación a tu medida, en una app, y las ajustamos según cómo vas. Lo ves todo en la <a href="./">web de Método Tesón</a>.</p></details>
+
+  <div class="final">
+    <h2 style="margin-top:0">¿Cuántas calorías te tocan?</h2>
+    <p>2 minutos, gratis y sin dejar tus datos.</p>
+    <a class="boton" href="test.html?lang=es">Hacer el cálculo →</a>
+  </div>
+
+  <p class="nota">Fuentes: Frankenfield D, Roth-Yousey L, Compher C. «Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review». <i>J Am Diet Assoc.</i> 2005;105(5):775-89. · Jäger R y otros. «International Society of Sports Nutrition Position Stand: protein and exercise». <i>J Int Soc Sports Nutr.</i> 2017;14:20.</p>
+</main>
+
+<footer>
+  <div class="caja">
+    <span>© 2026 Método Tesón</span>
+    <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></span>
+  </div>
+</footer>
+<script>window.WEB = { metaPixel: '2199520344250651' };</script>
+<script src="medicion.js"></script>
+</body>
+</html>
