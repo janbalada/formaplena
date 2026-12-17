@@ -622,7 +622,7 @@ var PLANES_WEB = [
   { nombre: 'Completo', precio: 49, detalle: 'Entreno y nutrición, revisados contigo cada semana.', destacado: true, sello: 'El más elegido',
     incluye: ['Rutina y pautas de alimentación a medida', 'Revisión cada domingo y ajustes', 'Chat con tu entrenador, respuesta en menos de 24 h', 'Videollamada de bienvenida', 'Informe mensual de tu progreso', 'Calentamiento guiado, liga y retos del mes'] },
   { nombre: 'Premium', precio: 89, detalle: 'El trato más cercano: hablamos cara a cara cada dos semanas.',
-    incluye: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día', 'Informe mensual comentado contigo', 'Plazas limitadas'] }
+    incluye: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día', 'Informe mensual comentado contigo'] }
 ];
 function precioT(n) { return LANG === 'en' ? '€' + n + '<small> /month</small>' : n + ' €<small> /mes</small>'; }
 function nombrePlanT(p) { var v = p.variantes ? p.variantes[p.vSel || 0] : p; return t(v.nombre) + (v.partes ? ' · ' + t(v.partes[v.pSel || 0].nombre) : ''); }
