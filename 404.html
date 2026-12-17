@@ -100,7 +100,7 @@ body.mob .pg-t small { margin-top: 12px; font-size: 12px; }
   var l = ''; try { l = localStorage.getItem('fp_lang') || ''; } catch (e) {}
   if (!l) l = (navigator.language || '').slice(0, 2);
   var T = {
-    ca: { title: 'Pàgina no trobada · Método Tesón', h: 'T’has sortit del camí.', p: 'Aquesta pàgina no existeix, però el teu camí continua aquí. Torna-hi i continua pujant.', web: 'Tornar al camí', test: 'Fer el test gratuït', app: 'Ets client? Obre la teva app amb l’enllaç personal que et vaig enviar.' },
+    ca: { title: 'Pàgina no trobada · Método Tesón', h: 'T’has sortit del camí.', p: 'Aquesta pàgina no existeix, però el teu camí encara hi és. Torna-hi i continua pujant.', web: 'Tornar al camí', test: 'Fer el test gratuït', app: 'Ets client? Obre la teva app amb l’enllaç personal que et vaig enviar.' },
     en: { title: 'Page not found · Método Tesón', h: 'You’ve wandered off the path.', p: 'This page doesn’t exist, but your path is still there. Head back and keep climbing.', web: 'Back to the path', test: 'Take the free test', app: 'Already a client? Open your app with the personal link I sent you.' }
   };
   var d = T[l]; if (!d) return;
