@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-pagina="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Online personal trainer with an app: a routine and eating guidelines made for you, chat with me and adjustments as you progress. Free 2-minute test.">
+<meta name="theme-color" content="#1E1516">
+<meta property="og:title" content="Online personal trainer with an app · Método Tesón">
+<meta property="og:description" content="Entrena con un plan hecho para ti. Rutina, pautas de alimentación, app y chat con tu entrenador. Planes desde 15 € al mes.">
+<meta property="og:image" content="https://metodoteson.com/web/icons/icono-512.png">
+<link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icono-192.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<title>Online personal trainer with an app · Método Tesón</title>
+<link rel="canonical" href="https://metodoteson.com/web/en.html">
+<link rel="alternate" hreflang="es" href="https://metodoteson.com/web/">
+<link rel="alternate" hreflang="ca" href="https://metodoteson.com/web/ca.html">
+<link rel="alternate" hreflang="en" href="https://metodoteson.com/web/en.html">
+<link rel="alternate" hreflang="x-default" href="https://metodoteson.com/web/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Layout: una sola columna editorial con un teléfono de la app como pieza central; secciones con mucho aire y una franja de color de marca */
+:root {
+  /* Paleta «Crimson, in balance» (base #800E13), web siempre en modo oscuro */
+  --bg: #1E1516; --surface: #281C1D; --ink: #FAF7F7; --muted: #C9B5B6; --line: #3E2C2D;
+  --violeta: #D3ABAC; --rosa: #9C4347; --naranja: #E7C66B; --soft: #33191B; --ok: #BFE7E3;
+  --rojo: #800E13; --rojo-osc: #6D0C10; --oro: #E7C66B; --teal: #0E807B;
+  --grad: linear-gradient(135deg, #9C4347 0%, #800E13 45%, #43070A 100%);
+  --grad-txt: linear-gradient(135deg, #FAF7F7 0%, #D3ABAC 100%);
+  --f-disp: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 20px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.envoltura { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-disp); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+.etiqueta { font-family: var(--f-disp); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--violeta); }
+.boton { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-family: var(--f-disp); font-weight: 800; font-size: 17px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.boton.principal { background: var(--rojo); color: #FAF7F7; box-shadow: 0 4px 12px rgba(128, 14, 19, .35); }
+.boton.principal:hover { background: #5A0A0D; box-shadow: 0 2px 8px rgba(90, 10, 13, .4); }
+.boton.secundario { border: 2px solid var(--line); color: var(--ink); background: var(--surface); }
+.boton:hover { transform: translateY(-2px); }
+/* Ventana «Empezar un plan» */
+.pop { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); }
+.pop::backdrop { background: rgba(10, 5, 6, .72); backdrop-filter: blur(3px); }
+.pop[open] { animation: popEntra .22s ease; }
+@keyframes popEntra { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .pop[open] { animation: none; } }
+.pop-caja { background: var(--bg); border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 22px 22px; display: grid; gap: 14px; position: relative; }
+.pop h3 { margin: 0; font-family: var(--f-disp); font-size: 24px; line-height: 1.15; padding-right: 34px; text-wrap: balance; }
+.pop .pop-plan { display: inline-block; justify-self: start; background: var(--rojo); color: #FAF7F7; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 4px 12px; }
+.pop p { margin: 0; color: var(--muted); font-size: 15px; }
+.pop-cerrar { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+.pop-campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.pop-campo input[type=text], .pop-tel input { font: inherit; font-size: 17px; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; min-width: 0; box-sizing: border-box; }
+.pop-tel { display: flex; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; min-width: 0; }
+.pop-tel:focus-within, .pop-campo input[type=text]:focus { border-color: #B97A7D; outline: none; }
+.pop-pref { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-right: 2px solid var(--line); flex: none; font-size: 17px; font-weight: 700; color: var(--ink); }
+.pop-pref svg { width: 12px; height: 12px; }
+.pop-pref select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.pop-tel input { border: 0; background: transparent; flex: 1; outline: none; }
+.pop-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.pop-ok input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #800E13; }
+.pop-error { color: #FFB4B4; font-size: 14px; font-weight: 600; min-height: 1em; }
+.pop .boton.principal { justify-content: center; width: 100%; box-sizing: border-box; }
+.boton:focus-visible, summary:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .boton { transition: none; } .boton:hover { transform: none; } }
+
+/* Cabecera */
+.cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 20px; }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 900; font-size: 19px; letter-spacing: -0.01em; text-decoration: none; }
+.marca i { width: 34px; height: 34px; border-radius: 11px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 17px; }
+.cab nav { display: flex; align-items: center; gap: 22px; font-weight: 600; font-size: 15px; }
+.cab nav a { text-decoration: none; color: var(--muted); }
+.cab nav a:hover { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.idioma select { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; min-height: 36px; cursor: pointer; }
+.idioma select:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+/* Botones de la barra (28/11/2026): Prueba (test gratis) y Contáctame (WhatsApp de Jan) */
+.cab-btns { display: flex; gap: 8px; flex: none; }
+.cab-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; font-family: var(--f-disp); font-weight: 800; font-size: 14px; text-decoration: none; transition: background .15s ease; }
+.cab-btn.blanco { background: #FAF7F7; color: #1E1516; }
+.cab-btn.blanco:hover { background: #E6CFD0; }
+.cab-btn.rojo { background: var(--rojo); color: #FAF7F7; }
+.cab-btn.rojo:hover { background: #5A0A0D; }
+/* Menú anclado arriba al hacer scroll (28/11/2026) */
+html, body { overflow-x: clip; }
+/* 28/11/2026: menú flotante, translúcido y con un ligero brillo abajo para separarlo del fondo */
+.cab { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 30; margin: 12px -28px 8px; padding: 14px 28px; border-radius: 18px;
+  background: rgba(37, 27, 28, .92); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(250, 247, 247, .05);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7), 0 6px 34px -6px rgba(211, 171, 172, .14), 0 0 22px rgba(211, 171, 172, .05), inset 0 1px 0 rgba(250, 247, 247, .05); }
+/* Franja de arriba para que el contenido no se vea por encima del menú flotante */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--bg); z-index: 29; pointer-events: none; }
+@media (max-width: 1180px) { .cab { margin-inline: -12px; padding-inline: 14px; } }
+section[id], main[id] { scroll-margin-top: 84px; }
+/* 08/12/2026 (28): en tablet (hasta 900 px) el menú también pasa a dos filas; antes se partían «Método Tesón» y «Qué incluye» */
+@media (max-width: 900px) {
+  .cab { flex-wrap: wrap; row-gap: 8px; padding-block: 12px 10px; margin-top: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); border-radius: 16px; }
+  .cab-btns { gap: 6px; }
+  .cab-btn { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .marca { font-size: 17px; gap: 8px; }
+  .marca i { width: 30px; height: 30px; font-size: 15px; }
+  .cab nav { order: 3; width: 100%; gap: 18px; font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .cab nav::-webkit-scrollbar { display: none; }
+  .cab nav { align-items: center; gap: 12px; font-size: 13.5px; }
+  .cab nav .idioma { margin-left: auto; }
+  .idioma select { min-height: 30px; padding: 3px 6px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .cab nav { gap: 9px; font-size: 13px; }
+  section[id], main[id] { scroll-margin-top: 104px; }
+}
+/* 08/12/2026 (28): en móviles muy estrechos (320–370 px) el selector de idioma quedaba fuera de la pantalla */
+@media (max-width: 370px) { .cab nav a[href="#metodo"] { display: none; } }
+
+/* Portada */
+.portada { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 40px 72px; }
+.portada h1 { font-size: clamp(44px, 7.4vw, 84px); font-weight: 900; letter-spacing: -0.035em; }
+.portada h1 em { font-style: normal; background: var(--grad-txt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.portada .entrada { font-size: 19px; color: var(--muted); max-width: 33em; margin-top: 22px; }
+.portada .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.portada .datos { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
+.portada .datos div { font-size: 14px; color: var(--muted); }
+.portada .datos b { display: block; font-family: var(--f-disp); font-size: 26px; color: var(--ink); font-weight: 800; }
+@media (max-width: 860px) { .portada { grid-template-columns: 1fr; gap: 40px; padding-block: 24px 56px; } }
+
+/* Teléfono con la app */
+.telefono { justify-self: center; width: min(320px, 100%); border-radius: 44px; padding: 12px; background: #120B0C; box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 0 0 2px #2E2647; }
+.pantalla { border-radius: 34px; overflow: hidden; background: #FAF7F7; color: #1E1516; font-family: var(--f-text); }
+.p-hero { background: var(--grad); color: #fff; padding: 22px 18px 18px; }
+.p-hero small { opacity: .85; font-size: 12px; }
+.p-hero b { display: block; font-family: var(--f-disp); font-size: 22px; font-weight: 800; margin: 2px 0 12px; }
+.p-semana { display: flex; gap: 6px; }
+.p-semana span { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.35); }
+.p-semana span.ok { background: #fff; }
+.p-cuerpo { padding: 14px; display: grid; gap: 10px; }
+.p-ej { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(45,5,7,.08); }
+.p-ej h4 { margin: 0; font-family: var(--f-disp); font-size: 15px; }
+.p-ej .meta { font-size: 12px; color: #6E5F65; margin: 2px 0 8px; }
+.p-series { display: grid; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.p-series div { display: grid; grid-template-columns: 22px 1fr 1fr 24px; align-items: center; gap: 6px; background: #F2E7E7; border-radius: 9px; padding: 5px 8px; }
+.p-series div.hecha { background: #BFE7E3; }
+.p-series i { font-style: normal; text-align: right; color: #0C746F; font-weight: 800; }
+.p-subir { font-size: 12px; font-weight: 700; color: #800E13; margin-top: 8px; }
+.p-mini { display: flex; gap: 8px; }
+.p-mini div { flex: 1; background: #fff; border-radius: 14px; padding: 10px; font-size: 11px; color: #6E5F65; box-shadow: 0 2px 8px rgba(45,5,7,.08); }
+.p-mini b { display: block; font-family: var(--f-disp); font-size: 18px; color: #1E1516; }
+
+/* Escena del teléfono con avisos flotantes */
+.escena { position: relative; justify-self: center; width: min(400px, 100%); display: grid; justify-items: center; padding-block: 24px; }
+.escena::before { content: ""; position: absolute; inset: 8% 4%; background: var(--grad); filter: blur(70px); opacity: .28; border-radius: 50%; z-index: 0; }
+.escena .telefono { position: relative; z-index: 1; }
+/* 09/12/2026 (auditoría, C14): la maqueta del móvil dice que es un ejemplo */
+.telefono .ejemplo-tel { top: 32px; right: 30px; z-index: 3; color: #800E13; background: #FAF7F7; padding: 3px 9px; border-radius: 999px; }
+.burbuja { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, .4); font-size: 13px; line-height: 1.3; max-width: 230px; animation: flota 6s ease-in-out infinite; }
+.burbuja b { display: block; font-family: var(--f-disp); font-size: 14px; }
+.burbuja small { color: var(--muted); }
+.burbuja .ico { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #fff; }
+.burbuja .ico svg { width: 18px; height: 18px; }
+.b1 { top: -1%; left: -8%; } .b1 .ico { background: var(--rojo); }
+.b2 { top: 44%; right: -10%; animation-delay: -2s; } .b2 .ico { background: var(--teal); }
+.b3 { bottom: 6%; left: -8%; animation-delay: -4s; } .b3 .ico { background: var(--oro); color: #5A0A0D; }
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .burbuja { animation: none; } }
+@media (max-width: 1120px) { .b2 { right: -2%; } }
+@media (max-width: 520px) { .b1 { left: 0; top: 0; } .b2 { right: 0; } .b3 { left: 0; bottom: 0; } .burbuja { max-width: 200px; padding: 8px 12px; } }
+
+/* Qué incluye: cada función con una mini vista de la app */
+.funciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.funcion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.funcion .vista { height: 150px; background: var(--soft); display: grid; place-items: center; padding: 18px; position: relative; }
+.funcion .texto { padding: 20px 22px 22px; display: grid; gap: 6px; align-content: start; }
+.funcion b { font-family: var(--f-disp); font-size: 18px; }
+.funcion span.t { color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) { .funciones { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .funciones { grid-template-columns: 1fr; } }
+.v-video { width: 100%; max-width: 230px; aspect-ratio: 16 / 9; border-radius: 14px; background: linear-gradient(135deg, #43070A, #120B0C); display: grid; place-items: center; position: relative; box-shadow: 0 8px 20px rgba(23, 18, 43, .2); }
+.v-video::after { content: "Hip thrust · técnica"; position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.8); font-weight: 600; }
+.v-video i { width: 46px; height: 46px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; }
+.v-video i::before { content: ""; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.v-barras { display: flex; align-items: end; gap: 10px; height: 100px; }
+.v-barras div { width: 26px; border-radius: 8px 8px 4px 4px; background: color-mix(in srgb, var(--violeta) 35%, transparent); position: relative; }
+.v-barras div:last-child { background: var(--grad); }
+.v-barras div:last-child::after { content: "+2,5 kg"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 800; color: var(--violeta); }
+.v-chips { display: grid; gap: 8px; justify-items: center; }
+.v-chips .fila { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.v-chips span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.v-chips span.on { border-color: var(--violeta); color: var(--violeta); }
+.v-chips em { font-style: normal; color: var(--muted); font-weight: 800; }
+.v-chat { width: 100%; max-width: 240px; display: grid; gap: 8px; font-size: 13px; }
+.v-chat p { padding: 8px 12px; border-radius: 14px; max-width: 85%; line-height: 1.35; }
+.v-chat .yo { background: var(--surface); border: 1px solid var(--line); justify-self: start; border-bottom-left-radius: 4px; }
+.v-chat .el { background: var(--grad); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+.v-caras { display: grid; gap: 10px; justify-items: center; }
+.v-caras small { font-weight: 700; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.v-caras .fila { display: flex; gap: 8px; }
+.v-caras span { width: 38px; height: 38px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; }
+.v-caras span.on { border: 2px solid var(--violeta); transform: scale(1.12); }
+.v-informe { width: 100%; max-width: 240px; }
+.v-informe svg { width: 100%; height: auto; display: block; }
+.v-informe .cifras { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.v-informe .cifras b { display: block; font-family: var(--f-disp); font-size: 18px; color: var(--ink); }
+.v-calent { display: flex; align-items: center; gap: 16px; }
+.v-calent .reloj { width: 84px; height: 84px; border-radius: 50%; background: conic-gradient(var(--violeta) 0 62%, var(--line) 62% 100%); display: grid; place-items: center; }
+.v-calent .reloj span { width: 66px; height: 66px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-family: var(--f-disp); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.v-calent .lista { display: grid; gap: 6px; font-size: 13px; }
+.v-calent .lista div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; }
+.v-calent .lista div.hecho { color: var(--muted); text-decoration: line-through; }
+.v-calent .lista div.ahora { border-color: var(--violeta); font-weight: 700; }
+.v-busca { width: 100%; max-width: 240px; display: grid; gap: 6px; font-size: 13px; }
+.v-busca .caja { background: var(--surface); border: 2px solid var(--violeta); border-radius: 12px; padding: 7px 12px; font-weight: 600; }
+.v-busca .caja::after { content: "|"; color: var(--violeta); margin-left: 1px; }
+.v-busca .res { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; display: flex; justify-content: space-between; gap: 8px; }
+.v-busca .res em { font-style: normal; font-weight: 800; color: var(--violeta); }
+.v-liga { width: 100%; max-width: 220px; display: grid; gap: 5px; margin-top: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.v-liga div { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px 10px; }
+.v-liga div.yo { border: 1.5px solid var(--violeta); font-weight: 700; }
+.v-liga b { font-family: var(--f-disp); }
+.v-liga small { color: var(--muted); font-weight: 700; }
+.ejemplo { position: absolute; top: 10px; right: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.aviso-amigo { background: var(--grad); color: #fff; text-align: center; font-weight: 700; font-size: 14px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Secciones */
+section.bloque { padding-block: 72px; border-top: 1px solid var(--line); }
+.bloque .cab-sec { display: grid; gap: 12px; max-width: 640px; margin-bottom: 40px; }
+.bloque .cab-sec p { color: var(--muted); font-size: 18px; }
+/* Etiqueta de sección en pastilla roja (diseño 28/11/2026) */
+.bloque .cab-sec .etiqueta, .portada .etiqueta { display: inline-block; justify-self: start; font-weight: 800; background: var(--rojo); color: #FAF7F7; font-size: 15px; letter-spacing: .02em; padding: 7px 18px; border-radius: 999px; line-height: 1.2; }
+
+/* Método: es un proceso real, por eso va numerado */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: paso; }
+.pasos li { counter-increment: paso; display: grid; gap: 10px; align-content: start; padding-top: 30px; background-repeat: no-repeat; background-size: 100% 4px; background-position: 0 0; }
+.pasos li:nth-child(1) { background-image: linear-gradient(90deg, #FAF7F7 0% 22.75%, transparent 22.75% 25.75%, #4A3B3C 25.75% 48.5%, transparent 48.5% 51.5%, #4A3B3C 51.5% 74.25%, transparent 74.25% 77.25%, #4A3B3C 77.25% 100%); }
+.pasos li:nth-child(2) { background-image: linear-gradient(90deg, #4A3B3C 0% 22.75%, transparent 22.75% 25.75%, #FAF7F7 25.75% 48.5%, transparent 48.5% 51.5%, #4A3B3C 51.5% 74.25%, transparent 74.25% 77.25%, #4A3B3C 77.25% 100%); }
+.pasos li:nth-child(3) { background-image: linear-gradient(90deg, #4A3B3C 0% 22.75%, transparent 22.75% 25.75%, #4A3B3C 25.75% 48.5%, transparent 48.5% 51.5%, #FAF7F7 51.5% 74.25%, transparent 74.25% 77.25%, #4A3B3C 77.25% 100%); }
+.pasos li:nth-child(4) { background-image: linear-gradient(90deg, #4A3B3C 0% 22.75%, transparent 22.75% 25.75%, #4A3B3C 25.75% 48.5%, transparent 48.5% 51.5%, #4A3B3C 51.5% 74.25%, transparent 74.25% 77.25%, #FAF7F7 77.25% 100%); }
+.pasos li::before { content: counter(paso); font-family: var(--f-disp); font-weight: 900; font-size: 40px; line-height: 1; color: var(--ink); }
+.pasos li p { color: var(--muted); font-size: 15px; }
+.pasos .cuando { font-size: 13px; font-weight: 700; color: var(--ink); justify-self: start; }
+.pasos .cuando { background: var(--rojo); color: #FAF7F7; padding: 3px 14px; border-radius: 999px; }
+@media (max-width: 860px) { .pasos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .pasos { grid-template-columns: 1fr; } }
+
+/* Qué incluye */
+.incluye { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.incluye div { background: var(--surface); padding: 22px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.incluye b { font-family: var(--f-disp); font-size: 17px; }
+.incluye span { color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) { .incluye { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .incluye { grid-template-columns: 1fr; } }
+
+/* Precios */
+.planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; max-width: 1080px; }
+.plan.extra { background: var(--soft); border-style: dashed; }
+.contacto-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.contacto-links a { color: inherit; font-weight: 700; text-decoration: none; }
+.contacto-links a:hover { color: var(--violeta); }
+.pie-priv { color: inherit; font-weight: 700; text-decoration: none; } .pie-priv:hover { color: var(--violeta); }
+/* 09/12/2026 (auditoría): enlace «Cookies» para cambiar de opinión (C2) y enlaces del menú y del pie de al menos 24 px de alto (C16) */
+.pie-legal { display: flex; gap: 14px; flex-wrap: wrap; }
+.pie-cookies { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.cab nav a, .contacto-links a, .pie-priv { display: inline-flex; align-items: center; min-height: 24px; }
+.plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 14px; align-content: start; }
+.plan.destacado { border: 2px solid #B97A7D; box-shadow: 0 16px 40px rgba(128, 14, 19, .35); position: relative; }
+.plan .sello { position: absolute; top: -13px; left: 24px; background: var(--oro); color: #5A0A0D; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.plan .precio { font-family: var(--f-disp); font-weight: 900; font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .precio small { font-size: 16px; font-weight: 600; color: var(--muted); }
+.plan .precio-mes { margin: -4px 0 0; font-weight: 700; font-size: 14px; color: var(--violeta); }
+.pago-tog { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; width: max-content; max-width: 100%; margin: 0 0 18px; }
+.pago-tog button { font: inherit; font-weight: 700; font-size: 14px; padding: 8px 14px; min-height: 40px; border: 0; border-radius: 12px; background: none; color: var(--muted); cursor: pointer; }
+.pago-tog button.on { background: var(--rojo); color: #FAF7F7; }
+.pago-tog button:not(.on):hover { color: var(--ink); }
+.plan .precio.hueco { color: var(--muted); font-size: 30px; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+.plan li::before { content: "✓"; color: var(--ok); font-weight: 900; margin-right: 8px; }
+.plan .boton { justify-content: center; margin-top: 6px; }
+/* Esencial ↔ Basic dentro de la misma tarjeta (28/11/2026) */
+.plan-tog { display: flex; align-items: center; gap: 10px; }
+.plan-tog button { font: inherit; font-family: var(--f-disp); font-weight: 800; font-size: 17px; padding: 5px 14px; min-height: 36px; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.plan-tog button.on { background: var(--rojo); color: #FAF7F7; }
+.plan-tog button:not(.on):hover { color: var(--ink); }
+.plan-tog-sep { width: 2px; height: 24px; background: var(--ink); border-radius: 2px; }
+.plan-partes { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-partes button { font: inherit; font-size: 14px; font-weight: 700; padding: 7px 14px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.plan-partes button.on { border-color: #B97A7D; background: var(--soft); }
+@media (max-width: 900px) { .planes { grid-template-columns: 1fr; max-width: 460px; } }
+.nota-borrador { margin-top: 18px; font-size: 14px; color: var(--muted); background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+
+/* Resultados (solo con permiso) */
+.resultados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.resultado { border: 2px dashed var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; min-height: 160px; align-content: center; text-align: center; }
+.resultado b { color: var(--ink); font-family: var(--f-disp); }
+@media (max-width: 860px) { .resultados { grid-template-columns: 1fr; } }
+
+/* Preguntas */
+.preguntas { display: grid; gap: 10px; max-width: 760px; }
+.preguntas details { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 0 20px; }
+.preguntas summary { cursor: pointer; list-style: none; padding-block: 18px; font-family: var(--f-disp); font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 12px; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after { content: "+"; color: var(--violeta); font-size: 24px; line-height: 1; }
+.preguntas details[open] summary::after { content: "−"; }
+.preguntas details p { color: var(--muted); padding-bottom: 18px; max-width: 62ch; }
+.preguntas details p { box-sizing: border-box; overflow: hidden; }
+
+/* Cierre */
+.cierre { margin-block: 72px; border-radius: 28px; background: var(--grad); color: #fff; padding: clamp(32px, 6vw, 64px); display: grid; gap: 18px; justify-items: start; }
+.cierre h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; max-width: 15em; }
+.cierre p { font-size: 18px; opacity: .92; max-width: 34em; }
+.cierre .boton { background: #FAF7F7; color: #800E13; box-shadow: none; }
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<div class="envoltura">
+  <header class="cab">
+    <a class="marca" href="#inicio"><i>T</i>Método Tesón</a>
+    <nav aria-label="Sections">
+      <a href="#metodo">Method</a><a href="#incluye">What's included</a><a href="#precios">Pricing</a><a href="#preguntas">FAQ</a>
+      <label class="idioma" data-no-tr=""><span class="sr">Idioma</span><select class="js-idioma" aria-label="Language"><option value="es">ES</option><option value="ca">CA</option><option value="en" selected="">EN</option></select></label>
+    </nav>
+    <div class="cab-btns">
+      <a class="cab-btn blanco js-test" href="https://metodoteson.com/web/test.html" target="_blank" rel="noopener">Try it</a>
+      <a class="cab-btn rojo js-wa" href="https://wa.me/34681193409" target="_blank" rel="noopener">Contact me</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <div>
+        <p class="etiqueta">Online personal trainer · training and nutrition</p>
+        <h1 style="margin-top:14px">Train with a plan made <em>for you</em>.</h1>
+        <p class="entrada">A workout routine and nutrition guidelines designed by your coach around your body, your schedule and your goal. It's all in your app: what to do today, how much weight to lift and what to eat. And we adjust it based on your progress: every week on Complete and Premium, every 4 weeks on Essential and Basic.</p>
+        <div class="acciones">
+          <a class="boton principal js-test" href="https://metodoteson.com/web/test.html" target="_blank" rel="noopener">I want to start →</a>
+          <a class="boton secundario js-test" href="https://metodoteson.com/web/test.html" target="_blank" rel="noopener">Free test · 2 min</a>
+        </div>
+        <div class="datos">
+          <div><b>2 min</b>Test to get started</div>
+          <div><b>Every week</b>Check-in and adjustments on Complete and Premium</div>
+          <div><b>3 languages</b>Català · Castellano · English</div>
+        </div>
+      </div>
+
+      <div class="escena">
+        <div class="burbuja b1" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><b>Jan sent you a message</b><small>“How did leg day go?”</small></span></div>
+        <div class="burbuja b2" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg></span><span><b>New record!</b><small>Hip thrust · 42,5 kg</small></span></div>
+        <div class="burbuja b3" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><span><b>Monthly league 🏆</b><small>You're up to 2nd place</small></span></div>
+        <div class="telefono" role="img" aria-label="Example of a Método Tesón app screen showing today's workout"><span class="ejemplo ejemplo-tel">Example</span>
+        <div class="pantalla">
+          <div class="p-hero"><small>Monday · Glutes and legs</small><b>Hi, Laura 👋</b>
+            <div class="p-semana" aria-hidden="true"><span class="ok"></span><span class="ok"></span><span></span><span></span></div>
+          </div>
+          <div class="p-cuerpo">
+            <div class="p-ej">
+              <h4>Machine hip thrust</h4>
+              <p class="meta">3 × 8–12 · rest 2 min · RIR 2</p>
+              <div class="p-series">
+                <div class="hecha"><span>1</span><span>40 kg</span><span>12 reps</span><i>✓</i></div>
+                <div class="hecha"><span>2</span><span>40 kg</span><span>12 reps</span><i>✓</i></div>
+                <div><span>3</span><span>40 kg</span><span>— reps</span><i></i></div>
+              </div>
+              <p class="p-subir">↑ Today: go up to 42.5 kg</p>
+            </div>
+            <div class="p-mini"><div><b>2/4</b>workouts this week</div><div><b>5</b>records this month</div></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="metodo">
+      <div class="cab-sec">
+        <p class="etiqueta">The method</p>
+        <h2>From a 2-minute test to your plan, in four steps.</h2>
+        <p>No generic templates: every plan is built from your answers and checked by your coach before it reaches you.</p>
+      </div>
+      <ol class="pasos">
+        <li><h3>Tell us about you</h3><p>You take the 2-minute test and we talk on WhatsApp or by phone: your goal, your level, any injuries and the days you have.</p><span class="cuando">2 minutes</span></li>
+        <li><h3>We design your plan</h3><p>We estimate your calories and prepare your routine and nutrition guidelines with options. Your coach checks everything.</p><span class="cuando">In 1–2 days</span></li>
+        <li><h3>You train with the app</h3><p>You warm up with the guide, log weights and reps, watch the video and technique for every exercise, and the app tells you when to go up in weight.</p><span class="cuando">From day one</span></li>
+        <li><h3>We review and adjust</h3><p>Every Sunday you do a 2-minute check-in. With that, plus your weight and workouts, we adjust the plan.</p><span class="cuando">Every week</span></li>
+      </ol>
+    </section>
+
+    <section class="bloque" id="incluye">
+      <div class="cab-sec">
+        <p class="etiqueta">What's included</p>
+        <h2>Your whole plan on your phone.</h2>
+        <p>Our own app, no download needed: add it to your home screen and it works like any other app.</p>
+      </div>
+      <div class="funciones">
+        <div class="funcion"><div class="vista"><div class="v-video" role="img" aria-label="Exercise video"><i></i></div></div>
+          <div class="texto"><b>Routine with videos</b><span class="t">Every exercise with its video and technique explained: how to set up, how to move and what to avoid.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-barras" role="img" aria-label="Weight bars rising week by week"><div style="height:42%"></div><div style="height:55%"></div><div style="height:63%"></div><div style="height:80%"></div></div></div>
+          <div class="texto"><b>Automatic progression</b><span class="t">The app remembers your weights, tells you when to go up and celebrates every record.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-chips" role="img" aria-label="Food swaps"><div class="fila"><span class="on">Chicken 150 g</span><em>⇄</em><span>Turkey 150 g</span></div><div class="fila"><span>Tuna 140 g</span><em>⇄</em><span>Tofu 220 g</span></div></div></div>
+          <div class="texto"><b>Flexible eating</b><span class="t">Several options per meal and food swaps that give you the same nutrients.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-chat" role="img" aria-label="Chat conversation"><p class="yo">The leg press is taken 😅</p><p class="el">Swap it for Bulgarian split squats, 3×10. Go!</p></div></div>
+          <div class="texto"><b>Chat and calls with your coach</b><span class="t">Message them, send voice notes or book a call from the app.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-caras" role="img" aria-label="Energy scale in the weekly check-in"><small>How's your energy?</small><div class="fila"><span>😫</span><span>😕</span><span>😐</span><span class="on">🙂</span><span>💪</span></div></div></div>
+          <div class="texto"><b>Weekly check-in</b><span class="t">After each workout you note how you felt, and on Sunday your energy, sleep and hunger. Your coach sees it and adjusts your plan.</span></div></div>
+        <div class="funcion"><div class="vista"><span class="ejemplo">Example</span><div class="v-informe" role="img" aria-label="Sample monthly report with the waist going down">
+            <svg viewBox="0 0 240 80" aria-hidden="true"><defs><linearGradient id="gInf" x1="0" x2="1"><stop offset="0" stop-color="#D3ABAC"></stop><stop offset=".55" stop-color="#B97A7D"></stop><stop offset="1" stop-color="#E7C66B"></stop></linearGradient></defs>
+              <path d="M6 18 L60 26 L114 34 L168 46 L222 58" fill="none" stroke="url(#gInf)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="222" cy="58" r="6" fill="#E7C66B"></circle></svg>
+            <div class="cifras"><span><b>14</b>workouts</span><span><b>6</b>records</span><span><b>−3 cm</b>waist</span></div></div></div>
+          <div class="texto"><b>Monthly report</b><span class="t">Workouts, total kilos lifted, records and how your weight and waist are changing.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-calent" role="img" aria-label="Guided warm-up with a timer"><div class="reloj"><span>1:52</span></div><div class="lista"><div class="hecho">Hip mobility</div><div class="ahora">Glute bridge</div><div>Bodyweight squat</div></div></div></div>
+          <div class="texto"><b>Guided warm-up</b><span class="t">5 minutes based on today's session (legs, push or pull), with a timer and videos.</span></div></div>
+        <div class="funcion"><div class="vista"><div class="v-busca" role="img" aria-label="Search to swap an exercise"><div class="caja">curl</div><div class="res"><span>Preacher curl</span><em>Choose</em></div><div class="res"><span>Bayesian cable curl</span><em>Choose</em></div></div></div>
+          <div class="texto"><b>Swap exercises yourself</b><span class="t">Machine taken or an exercise that doesn't suit you? Type the one you want and swap it just for today or for good. Your coach gets a notification.</span></div></div>
+        <div class="funcion"><div class="vista"><span class="ejemplo">Example</span><div class="v-liga" role="img" aria-label="Monthly league standings"><div><small>1st</small><span>Marta</span><b>1.240</b></div><div class="yo"><small>2nd</small><span>You</span><b>1.180</b></div><div><small>3rd</small><span>Àlex</span><b>960</b></div></div></div>
+          <div class="texto"><b>Monthly league and challenges</b><span class="t">Earn points with every workout, cheer others on and win medals for your personal challenges. Only if you want: it's optional.</span></div></div>
+      </div>
+    </section>
+
+    <section class="bloque" id="precios">
+      <div class="cab-sec">
+        <p class="etiqueta">Pricing</p>
+        <h2>Choose how you want me to support you.</h2>
+        <p>VAT included. Pay monthly, every 3 months (−10%) or yearly (−15%); monthly payment has no commitment. Not sure which one? Take the <a class="js-test" href="test.html" target="_blank" rel="noopener">free 2-minute test</a> and I'll recommend yours.</p>
+      </div>
+      <div class="pago-tog" id="pago-tog" role="group" aria-label="Payment option"><button type="button" class="on" data-pago="mes" aria-pressed="true">Monthly</button><button type="button" data-pago="tri" aria-pressed="false">Quarterly · −10%</button><button type="button" data-pago="anual" aria-pressed="false">Yearly · −15%</button></div>
+      <div class="planes" id="planes"><div class="plan" data-plan="0"><div class="plan-tog" role="group" aria-label="Plan version"><button type="button" class="on" data-pv="0" aria-pressed="true">Essential</button><span class="plan-tog-sep" aria-hidden="true"></span><button type="button" class="" data-pv="1" aria-pressed="false">Basic</button></div><p class="precio">€29<small> /month</small></p><p style="color:var(--muted)">Your custom plan and the app, with one check-in a month.</p><ul><li>Custom routine and nutrition guidelines</li><li>App with videos and progression</li><li>Plan review every 4 weeks</li><li>Chat for questions, reply within 72 h at most</li></ul><button type="button" class="boton principal js-plan">Get started</button></div><div class="plan destacado" data-plan="1"><span class="sello">Most popular</span><h3>Complete</h3><p class="precio">€49<small> /month</small></p><p style="color:var(--muted)">Training and nutrition, reviewed with you every week.</p><ul><li>Custom routine and nutrition guidelines</li><li>Sunday check-in and adjustments</li><li>Chat with your coach, reply within 24 h</li><li>Welcome video call</li><li>Monthly progress report</li><li>Guided warm-up, league and monthly challenges</li></ul><button type="button" class="boton principal js-plan">Get started</button></div><div class="plan" data-plan="2"><h3>Premium</h3><p class="precio">€89<small> /month</small></p><p style="color:var(--muted)">The closest support: we talk face to face every two weeks.</p><ul><li>Everything in the Complete plan</li><li>Video call with you every 15 days</li><li>Priority chat: same-day reply</li><li>Technique check: send me your videos and I'll tell you what to improve (up to 2 a week)</li><li>Plan for eating out, travel and events</li><li>Monthly report reviewed with you</li></ul><button type="button" class="boton principal js-plan">Get started</button></div></div>
+      <p class="nota-borrador" id="nota-precios" hidden="">Draft: prices missing.</p>
+    </section>
+
+    <section class="bloque" id="resultados" hidden="">
+      <div class="cab-sec">
+        <p class="etiqueta">Results</p>
+        <h2>Real people, with their permission.</h2>
+        <p>We only publish results from clients who have given us their explicit permission.</p>
+      </div>
+      <div class="resultados" id="lista-resultados"></div>
+    </section>
+
+    <section class="bloque" id="preguntas">
+      <div class="cab-sec">
+        <p class="etiqueta">Frequently asked questions</p>
+        <h2>What people ask us most.</h2>
+      </div>
+      <div class="preguntas">
+        <details><summary>Do I need to go to a gym?</summary><p>No. We design the routine with whatever equipment you have: a full gym, a basic gym, or training at home with dumbbells or bands.</p></details>
+        <details><summary>How many days do I need to train?</summary><p>As many as you really can. We fit the routine to your available days, from 2 to 6 a week, and to how much time you have per session.</p></details>
+        <details><summary>What if I have an injury or some pain?</summary><p>Tell us in the form and we take it into account from day one. If something bothers you during a workout, you swap the exercise in the app and your coach reviews it.</p></details>
+        <details><summary>What if I don't like an exercise or the machine is taken?</summary><p>You swap it yourself in the app: type the exercise you want and pick from the ones with a video. You can change it just for today or in your routine from now on, and your coach gets a notification to review it.</p></details>
+        <details><summary>Are the nutrition guidelines very strict?</summary><p>You have several options for each meal and can swap foods for equivalent ones. If you'd rather not see calories, the app won't show them.</p></details>
+        <details><summary>Is there a minimum commitment?</summary><p id="faq-permanencia">No, with monthly payment you can stop whenever you like, with no penalties. If you pay 3 months or a year in advance, you save 10% or 15%.</p></details>
+        <details><summary>Can I train with you in person?</summary><p>For now, coaching is online: chat, plan reviews and video calls depending on the plan you choose. If we open in-person sessions later on, you'll see it here.</p></details>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <h2>Your first workout could be this week.</h2>
+      <p>Take the 2-minute test, we talk, and in 1–2 days your routine, nutrition guidelines and app will be ready.</p>
+      <a class="boton js-test" href="https://metodoteson.com/web/test.html" target="_blank" rel="noopener">Take the free test →</a>
+      <p style="margin-top:4px"><a class="js-wa" href="https://wa.me/34681193409" target="_blank" rel="noopener" style="font-weight:700">Rather talk first? Message me on WhatsApp</a></p>
+    </section>
+  </main>
+
+
+  <dialog class="pop" id="pop-plan" aria-labelledby="pop-tit">
+    <form class="pop-caja" id="pop-form" novalidate="">
+      <button type="button" class="pop-cerrar" id="pop-cerrar" aria-label="Close">×</button>
+      <span class="pop-plan" id="pop-nombre-plan" data-no-tr=""></span>
+      <h3 id="pop-tit">Let's talk about your plan</h3>
+      <p>Leave your name and phone number and I'll open WhatsApp with the message ready.</p>
+      <label class="pop-campo">Tu nombre<input type="text" id="pop-nombre" autocomplete="given-name" maxlength="60"></label>
+      <div class="pop-campo"><label for="pop-tel">Contact phone</label>
+        <div class="pop-tel"><div class="pop-pref" data-no-tr=""><span id="pop-pref-ver">+34</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5h9L6 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg><select id="pop-pref" aria-label="Country code"><option value="34" selected="">🇪🇸 España +34</option><option value="376">🇦🇩 Andorra +376</option><option value="33">🇫🇷 Francia +33</option><option value="351">🇵🇹 Portugal +351</option><option value="39">🇮🇹 Italia +39</option><option value="49">🇩🇪 Alemania +49</option><option value="44">🇬🇧 Reino Unido +44</option><option value="353">🇮🇪 Irlanda +353</option><option value="31">🇳🇱 Países Bajos +31</option><option value="32">🇧🇪 Bélgica +32</option><option value="41">🇨🇭 Suiza +41</option><option value="43">🇦🇹 Austria +43</option><option value="46">🇸🇪 Suecia +46</option><option value="47">🇳🇴 Noruega +47</option><option value="45">🇩🇰 Dinamarca +45</option><option value="358">🇫🇮 Finlandia +358</option><option value="48">🇵🇱 Polonia +48</option><option value="40">🇷🇴 Rumanía +40</option><option value="359">🇧🇬 Bulgaria +359</option><option value="380">🇺🇦 Ucrania +380</option><option value="7">🇷🇺 Rusia +7</option><option value="212">🇲🇦 Marruecos +212</option><option value="213">🇩🇿 Argelia +213</option><option value="1">🇺🇸 Estados Unidos +1</option><option value="1">🇨🇦 Canadá +1</option><option value="52">🇲🇽 México +52</option><option value="54">🇦🇷 Argentina +54</option><option value="57">🇨🇴 Colombia +57</option><option value="56">🇨🇱 Chile +56</option><option value="51">🇵🇪 Perú +51</option><option value="58">🇻🇪 Venezuela +58</option><option value="593">🇪🇨 Ecuador +593</option><option value="591">🇧🇴 Bolivia +591</option><option value="598">🇺🇾 Uruguay +598</option><option value="595">🇵🇾 Paraguay +595</option><option value="53">🇨🇺 Cuba +53</option><option value="1">🇩🇴 República Dominicana +1</option><option value="55">🇧🇷 Brasil +55</option><option value="86">🇨🇳 China +86</option><option value="91">🇮🇳 India +91</option><option value="92">🇵🇰 Pakistán +92</option></select></div>
+        <input type="tel" id="pop-tel" autocomplete="tel-national" inputmode="tel" maxlength="18" placeholder="6xx xxx xxx"></div></div>
+      <label class="pop-ok"><input type="checkbox" id="pop-acepto"><span>I agree that Jan, from Método Tesón, may keep these answers and message me on WhatsApp about this plan. I can ask for them to be deleted at any time.</span></label>
+      <p class="pop-error" id="pop-error" role="alert"></p>
+      <a class="boton principal" id="pop-ir" href="https://wa.me/34681193409" target="_blank" rel="noopener">Go to WhatsApp →</a>
+    </form>
+  </dialog>
+  <footer>
+    <span>© <span id="anio"></span> Método Tesón</span>
+    <span id="contacto" class="contacto-links"></span>
+    <span class="pie-legal"><a href="aviso-legal.html" class="pie-priv">Legal notice</a><a href="privacidad.html" class="pie-priv">Privacy</a><button type="button" class="pie-priv pie-cookies js-cookies">Cookies</button></span>
+  </footer>
+</div>
+
+<script>
+window.FP_TR = {"Cookies": {"ca": "Galetes", "en": "Cookies"}, "Aviso legal": {"ca": "Avís legal", "en": "Legal notice"}, "Privacidad": {"ca": "Privacitat", "en": "Privacy"},"<b>2 min</b>Test para empezar": {"ca": "<b>2 min</b>Test per començar", "en": "<b>2 min</b>Test to get started"}, "De un test de 2 minutos a tu plan, en cuatro pasos.": {"ca": "D'un test de 2 minuts al teu pla, en quatre passos.", "en": "From a 2-minute test to your plan, in four steps."}, "Haces el test de 2 minutos y hablamos por WhatsApp o por teléfono: tu objetivo, tu nivel, tus lesiones y los días que tienes.": {"ca": "Fas el test de 2 minuts i en parlem per WhatsApp o per telèfon: el teu objectiu, el teu nivell, les teves lesions i els dies que tens.", "en": "You take the 2-minute test and we talk on WhatsApp or by phone: your goal, your level, any injuries and the days you have."}, "2 minutos": {"ca": "2 minuts", "en": "2 minutes"}, "Haz el test de 2 minutos, hablamos y en 1–2 días tendrás tu rutina, tus pautas de alimentación y tu app listas.": {"ca": "Fes el test de 2 minuts, en parlem i en 1–2 dies tindràs la teva rutina, les teves pautes d'alimentació i la teva app a punt.", "en": "Take the 2-minute test, we talk, and in 1–2 days your routine, nutrition guidelines and app will be ready."}, "Hacer el test gratis →": {"ca": "Fer el test gratuït →", "en": "Take the free test →"}, "¿Prefieres hablar antes? Escríbeme por WhatsApp": {"ca": "Prefereixes parlar abans? Escriu-me per WhatsApp", "en": "Rather talk first? Message me on WhatsApp"}, "🎁 Vienes recomendado por un amigo: cuando te apuntes, ya saldrá su código en el formulario.": {"ca": "🎁 Véns recomanat per un amic: quan t'apuntis, ja sortirà el seu codi al formulari.", "en": "🎁 A friend recommended you: when you sign up, their code will already be in the form."}, "Método": {"ca": "Mètode", "en": "Method"}, "Qué incluye": {"ca": "Què inclou", "en": "What's included"}, "Precios": {"ca": "Preus", "en": "Pricing"}, "Preguntas": {"ca": "Preguntes", "en": "FAQ"}, "Prueba": {"ca": "Prova", "en": "Try it"}, "Contáctame": {"ca": "Contacta'm", "en": "Contact me"}, "Coaching online de entreno y nutrición": {"ca": "Coaching en línia d'entrenament i nutrició", "en": "Online training and nutrition coaching"}, "Entrenador personal online con app · Método Tesón": {"ca": "Entrenador personal en línia amb app · Método Tesón", "en": "Online personal trainer with an app · Método Tesón"}, "Entrenador personal online con app: rutina y pautas de alimentación a tu medida, chat conmigo y ajustes según cómo vas. Test gratis de 2 minutos.": {"ca": "Entrenador personal en línia amb app: rutina i pautes d'alimentació a la teva mida, xat amb mi i ajustos segons com vas. Test gratuït de 2 minuts.", "en": "Online personal trainer with an app: a routine and eating guidelines made for you, chat with me and adjustments as you progress. Free 2-minute test."}, "Entrenador personal online · entreno y nutrición": {"ca": "Entrenador personal en línia · entrenament i nutrició", "en": "Online personal trainer · training and nutrition"}, "Entrena con un plan hecho <em>para ti</em>.": {"ca": "Entrena amb un pla fet <em>per a tu</em>.", "en": "Train with a plan made <em>for you</em>."}, "Rutina y pautas de alimentación diseñadas por tu entrenador a partir de tu cuerpo, tu horario y tu objetivo. Lo llevas todo en tu app: qué toca hoy, con cuánto peso y qué comer. Y lo ajustamos según cómo vas: cada semana en Completo y Premium, cada 4 semanas en Esencial y Basic.": {"ca": "Rutina i pautes d'alimentació dissenyades pel teu entrenador a partir del teu cos, el teu horari i el teu objectiu. Ho tens tot a la teva app: què toca avui, amb quant de pes i què menjar. I ho ajustem segons com vas: cada setmana a Complet i Premium, cada 4 setmanes a Essencial i Basic.", "en": "A workout routine and nutrition guidelines designed by your coach around your body, your schedule and your goal. It's all in your app: what to do today, how much weight to lift and what to eat. And we adjust it based on your progress: every week on Complete and Premium, every 4 weeks on Essential and Basic."}, "Quiero empezar →": {"ca": "Vull començar →", "en": "I want to start →"}, "Test gratis · 2 min": {"ca": "Test gratuït · 2 min", "en": "Free test · 2 min"}, "<b>10 min</b>Formulario inicial": {"ca": "<b>10 min</b>Formulari inicial", "en": "<b>10 min</b>Starting form"}, "<b>Cada semana</b>Revisión y ajustes en Completo y Premium": {"ca": "<b>Cada setmana</b>Revisió i ajustos a Complet i Premium", "en": "<b>Every week</b>Check-in and adjustments on Complete and Premium"}, "<b>3 idiomas</b>Català · Castellano · English": {"ca": "<b>3 idiomes</b>Català · Castellano · English", "en": "<b>3 languages</b>Català · Castellano · English"}, "Jan te ha escrito": {"ca": "En Jan t'ha escrit", "en": "Jan sent you a message"}, "«¿Qué tal ha ido la pierna hoy?»": {"ca": "«Què tal ha anat la cama avui?»", "en": "“How did leg day go?”"}, "¡Nuevo récord!": {"ca": "Nou rècord!", "en": "New record!"}, "Liga del mes 🏆": {"ca": "Lliga del mes 🏆", "en": "Monthly league 🏆"}, "Subes al 2.º puesto": {"ca": "Puges al 2n lloc", "en": "You're up to 2nd place"}, "Lunes · Glúteo y pierna": {"ca": "Dilluns · Glutis i cama", "en": "Monday · Glutes and legs"}, "Hola, Laura 👋": {"ca": "Hola, Laura 👋", "en": "Hi, Laura 👋"}, "Hip thrust en máquina": {"ca": "Hip thrust a màquina", "en": "Machine hip thrust"}, "3 × 8–12 · descanso 2 min · RIR 2": {"ca": "3 × 8–12 · descans 2 min · RIR 2", "en": "3 × 8–12 · rest 2 min · RIR 2"}, "↑ Hoy toca subir a 42,5 kg": {"ca": "↑ Avui toca pujar a 42,5 kg", "en": "↑ Today: go up to 42.5 kg"}, "<b>2/4</b>entrenos esta semana": {"ca": "<b>2/4</b>entrenaments aquesta setmana", "en": "<b>2/4</b>workouts this week"}, "<b>5</b>récords este mes": {"ca": "<b>5</b>rècords aquest mes", "en": "<b>5</b>records this month"}, "El método": {"ca": "El mètode", "en": "The method"}, "De un formulario a tu plan, en cuatro pasos.": {"ca": "D'un formulari al teu pla, en quatre passos.", "en": "From a form to your plan, in four steps."}, "Nada de plantillas genéricas: cada plan sale de tus respuestas y lo revisa tu entrenador antes de que te llegue.": {"ca": "Res de plantilles genèriques: cada pla surt de les teves respostes i el revisa el teu entrenador abans que et arribi.", "en": "No generic templates: every plan is built from your answers and checked by your coach before it reaches you."}, "Cuéntanos de ti": {"ca": "Explica'ns qui ets", "en": "Tell us about you"}, "Rellenas un formulario: objetivo, nivel, lesiones, días disponibles, lo que comes y lo que no.": {"ca": "Omples un formulari: objectiu, nivell, lesions, dies disponibles, el que menges i el que no.", "en": "You fill in a form: goal, level, injuries, available days, what you eat and what you don't."}, "10 minutos": {"ca": "10 minuts", "en": "10 minutes"}, "Diseñamos tu plan": {"ca": "Dissenyem el teu pla", "en": "We design your plan"}, "Calculamos tu estimación de calorías y preparamos tu rutina y tus pautas de alimentación con opciones. Tu entrenador lo revisa todo.": {"ca": "Calculem la teva estimació de calories i preparem la teva rutina i les teves pautes d'alimentació amb opcions. El teu entrenador ho revisa tot.", "en": "We estimate your calories and prepare your routine and nutrition guidelines with options. Your coach checks everything."}, "En 1–2 días": {"ca": "En 1–2 dies", "en": "In 1–2 days"}, "Entrenas con la app": {"ca": "Entrenes amb l'app", "en": "You train with the app"}, "Calientas con la guía, apuntas pesos y repeticiones, ves el vídeo y la técnica de cada ejercicio y la app te dice cuándo subir peso.": {"ca": "Escalfes amb la guia, apuntes pesos i repeticions, veus el vídeo i la tècnica de cada exercici i l'app et diu quan has de pujar pes.", "en": "You warm up with the guide, log weights and reps, watch the video and technique for every exercise, and the app tells you when to go up in weight."}, "Desde el primer día": {"ca": "Des del primer dia", "en": "From day one"}, "Revisamos y ajustamos": {"ca": "Revisem i ajustem", "en": "We review and adjust"}, "Cada domingo haces una revisión de 2 minutos. Con eso, y con tu peso y tus entrenos, ajustamos el plan.": {"ca": "Cada diumenge fas una revisió de 2 minuts. Amb això, i amb el teu pes i els teus entrenaments, ajustem el pla.", "en": "Every Sunday you do a 2-minute check-in. With that, plus your weight and workouts, we adjust the plan."}, "Cada semana": {"ca": "Cada setmana", "en": "Every week"}, "Todo tu plan en el móvil.": {"ca": "Tot el teu pla al mòbil.", "en": "Your whole plan on your phone."}, "Una app propia, sin descargas: la añades a tu pantalla de inicio y funciona como una app más.": {"ca": "Una app pròpia, sense descàrregues: l'afegeixes a la pantalla d'inici i funciona com qualsevol altra app.", "en": "Our own app, no download needed: add it to your home screen and it works like any other app."}, "Rutina con vídeos": {"ca": "Rutina amb vídeos", "en": "Routine with videos"}, "Cada ejercicio con su vídeo y la técnica explicada: cómo colocarte, cómo moverte y qué evitar.": {"ca": "Cada exercici amb el seu vídeo i la tècnica explicada: com col·locar-te, com moure't i què evitar.", "en": "Every exercise with its video and technique explained: how to set up, how to move and what to avoid."}, "Progresión automática": {"ca": "Progressió automàtica", "en": "Automatic progression"}, "La app recuerda tus pesos, te avisa cuándo toca subir y celebra cada récord.": {"ca": "L'app recorda els teus pesos, t'avisa quan toca pujar i celebra cada rècord.", "en": "The app remembers your weights, tells you when to go up and celebrates every record."}, "Pollo 150 g": {"ca": "Pollastre 150 g", "en": "Chicken 150 g"}, "Pavo 150 g": {"ca": "Gall dindi 150 g", "en": "Turkey 150 g"}, "Atún 140 g": {"ca": "Tonyina 140 g", "en": "Tuna 140 g"}, "Alimentación flexible": {"ca": "Alimentació flexible", "en": "Flexible eating"}, "Varias opciones por comida e intercambios de alimentos que aportan lo mismo.": {"ca": "Diverses opcions per àpat i intercanvis d'aliments que aporten el mateix.", "en": "Several options per meal and food swaps that give you the same nutrients."}, "La máquina de prensa está ocupada 😅": {"ca": "La màquina de premsa està ocupada 😅", "en": "The leg press is taken 😅"}, "Cámbiala por sentadilla búlgara, 3×10. ¡Dale!": {"ca": "Canvia-la per esquat búlgar, 3×10. Som-hi!", "en": "Swap it for Bulgarian split squats, 3×10. Go!"}, "Chat y llamadas con tu entrenador": {"ca": "Xat i trucades amb el teu entrenador", "en": "Chat and calls with your coach"}, "Escríbele, mándale notas de voz o reserva una llamada desde la app.": {"ca": "Escriu-li, envia-li notes de veu o reserva una trucada des de l'app.", "en": "Message them, send voice notes or book a call from the app."}, "¿Qué tal tu energía?": {"ca": "Com està la teva energia?", "en": "How's your energy?"}, "Revisión semanal": {"ca": "Revisió setmanal", "en": "Weekly check-in"}, "Al acabar cada entreno apuntas cómo te has sentido, y el domingo energía, sueño y hambre. Tu entrenador lo ve y ajusta tu plan.": {"ca": "En acabar cada entrenament apuntes com t'has sentit, i el diumenge energia, son i gana. El teu entrenador ho veu i ajusta el teu pla.", "en": "After each workout you note how you felt, and on Sunday your energy, sleep and hunger. Your coach sees it and adjusts your plan."}, "Ejemplo": {"ca": "Exemple", "en": "Example"}, "<b>14</b>entrenos": {"ca": "<b>14</b>entrenaments", "en": "<b>14</b>workouts"}, "<b>6</b>récords": {"ca": "<b>6</b>rècords", "en": "<b>6</b>records"}, "<b>−3 cm</b>cintura": {"ca": "<b>−3 cm</b>cintura", "en": "<b>−3 cm</b>waist"}, "Informe mensual": {"ca": "Informe mensual", "en": "Monthly report"}, "Entrenos, kilos movidos, récords y la evolución de tu peso y tu cintura.": {"ca": "Entrenaments, quilos moguts, rècords i l'evolució del teu pes i la teva cintura.", "en": "Workouts, total kilos lifted, records and how your weight and waist are changing."}, "Movilidad de cadera": {"ca": "Mobilitat de maluc", "en": "Hip mobility"}, "Puente de glúteo": {"ca": "Pont de glutis", "en": "Glute bridge"}, "Sentadilla sin peso": {"ca": "Esquat sense pes", "en": "Bodyweight squat"}, "Calentamiento guiado": {"ca": "Escalfament guiat", "en": "Guided warm-up"}, "5 minutos según lo que toca hoy (pierna, empuje o tirón), con temporizador y vídeos.": {"ca": "5 minuts segons el que toca avui (cama, empenta o estirada), amb temporitzador i vídeos.", "en": "5 minutes based on today's session (legs, push or pull), with a timer and videos."}, "Curl predicador": {"ca": "Curl predicador", "en": "Preacher curl"}, "Elegir": {"ca": "Triar", "en": "Choose"}, "Bayesian curl en polea": {"ca": "Bayesian curl a politja", "en": "Bayesian cable curl"}, "Cambia ejercicios tú mismo": {"ca": "Canvia exercicis tu mateix", "en": "Swap exercises yourself"}, "¿Máquina ocupada o un ejercicio que no te va? Escribe cuál quieres y cámbialo solo hoy o para siempre. Tu entrenador recibe el aviso.": {"ca": "Màquina ocupada o un exercici que no et va bé? Escriu quin vols i canvia'l només avui o per sempre. El teu entrenador rep l'avís.", "en": "Machine taken or an exercise that doesn't suit you? Type the one you want and swap it just for today or for good. Your coach gets a notification."}, "1.º": {"ca": "1r", "en": "1st"}, "2.º": {"ca": "2n", "en": "2nd"}, "3.º": {"ca": "3r", "en": "3rd"}, "Tú": {"ca": "Tu", "en": "You"}, "Liga y retos del mes": {"ca": "Lliga i reptes del mes", "en": "Monthly league and challenges"}, "Suma puntos con cada entreno, anima a los demás y gana medallas con tus retos personales. Si te apetece: es opcional.": {"ca": "Suma punts amb cada entrenament, anima els altres i guanya medalles amb els teus reptes personals. Si et ve de gust: és opcional.", "en": "Earn points with every workout, cheer others on and win medals for your personal challenges. Only if you want: it's optional."}, "Elige cómo quieres que te acompañe.": {"ca": "Tria com vols que t'acompanyi.", "en": "Choose how you want me to support you."}, "IVA incluido. Paga cada mes, cada 3 meses (−10 %) o cada año (−15 %); con el pago mensual no hay permanencia. ¿No sabes cuál elegir? Haz el": {"ca": "IVA inclòs. Paga cada mes, cada 3 mesos (−10 %) o cada any (−15 %); amb el pagament mensual no hi ha permanència. No saps quin triar? Fes el", "en": "VAT included. Pay monthly, every 3 months (−10%) or yearly (−15%); monthly payment has no commitment. Not sure which one? Take the"}, "test gratis de 2 minutos": {"ca": "test gratuït de 2 minuts", "en": "free 2-minute test"}, "y te recomiendo el tuyo.": {"ca": "i et recomano el teu.", "en": "and I'll recommend yours."}, "Esencial": {"ca": "Essencial", "en": "Essential"}, "Basic": {"ca": "Basic", "en": "Basic"}, "Completo": {"ca": "Complet", "en": "Complete"}, "Premium": {"ca": "Premium", "en": "Premium"}, "29 €<small> /mes</small>": {"ca": "29 €<small> /mes</small>", "en": "€29<small> /month</small>"}, "49 €<small> /mes</small>": {"ca": "49 €<small> /mes</small>", "en": "€49<small> /month</small>"}, "89 €<small> /mes</small>": {"ca": "89 €<small> /mes</small>", "en": "€89<small> /month</small>"}, "15 €<small> /mes</small>": {"ca": "15 €<small> /mes</small>", "en": "€15<small> /month</small>"}, "Tu plan a medida y la app, con una revisión al mes.": {"ca": "El teu pla a mida i l'app, amb una revisió al mes.", "en": "Your custom plan and the app, with one check-in a month."}, "Rutina y pautas de alimentación a medida": {"ca": "Rutina i pautes d'alimentació a mida", "en": "Custom routine and nutrition guidelines"}, "App con vídeos y progresión": {"ca": "App amb vídeos i progressió", "en": "App with videos and progression"}, "Revisión de tu plan cada 4 semanas": {"ca": "Revisió del teu pla cada 4 setmanes", "en": "Plan review every 4 weeks"}, "Chat para dudas, respuesta en 72 h como máximo": {"ca": "Xat per a dubtes, resposta en 72 h com a màxim", "en": "Chat for questions, reply within 72 h at most"}, "Empezar": {"ca": "Començar", "en": "Get started"}, "El más elegido": {"ca": "El més triat", "en": "Most popular"}, "Entreno y nutrición, revisados contigo cada semana.": {"ca": "Entrenament i nutrició, revisats amb tu cada setmana.", "en": "Training and nutrition, reviewed with you every week."}, "Revisión cada domingo y ajustes": {"ca": "Revisió cada diumenge i ajustos", "en": "Sunday check-in and adjustments"}, "Chat con tu entrenador, respuesta en menos de 24 h": {"ca": "Xat amb el teu entrenador, resposta en menys de 24 h", "en": "Chat with your coach, reply within 24 h"}, "Videollamada de bienvenida": {"ca": "Videotrucada de benvinguda", "en": "Welcome video call"}, "Informe mensual de tu progreso": {"ca": "Informe mensual del teu progrés", "en": "Monthly progress report"}, "Calentamiento guiado, liga y retos del mes": {"ca": "Escalfament guiat, lliga i reptes del mes", "en": "Guided warm-up, league and monthly challenges"}, "El trato más cercano: hablamos cara a cara cada dos semanas.": {"ca": "El tracte més proper: parlem cara a cara cada dues setmanes.", "en": "The closest support: we talk face to face every two weeks."}, "Todo lo del plan Completo": {"ca": "Tot el del pla Complet", "en": "Everything in the Complete plan"}, "Videollamada contigo cada 15 días": {"ca": "Videotrucada amb tu cada 15 dies", "en": "Video call with you every 15 days"}, "Chat prioritario: respuesta el mismo día": {"ca": "Xat prioritari: resposta el mateix dia", "en": "Priority chat: same-day reply"}, "Informe mensual comentado contigo": {"ca": "Informe mensual comentat amb tu", "en": "Monthly report reviewed with you"}, "Plazas limitadas": {"ca": "Places limitades", "en": "Limited spots"}, "Mensual": {"ca": "Mensual", "en": "Monthly"}, "Trimestral · −10 %": {"ca": "Trimestral · −10 %", "en": "Quarterly · −10%"}, "Anual · −15 %": {"ca": "Anual · −15 %", "en": "Yearly · −15%"}, "Forma de pago": {"ca": "Forma de pagament", "en": "Payment option"}, "pago trimestral": {"ca": "pagament trimestral", "en": "quarterly payment"}, "pago anual": {"ca": "pagament anual", "en": "yearly payment"}, "78 €<small> cada 3 meses</small>": {"ca": "78 €<small> cada 3 mesos</small>", "en": "€78<small> every 3 months</small>"}, "Te sale a 26 € al mes": {"ca": "Et surt a 26 € al mes", "en": "Works out at €26 a month"}, "40 €<small> cada 3 meses</small>": {"ca": "40 €<small> cada 3 mesos</small>", "en": "€40<small> every 3 months</small>"}, "Te sale a 13,33 € al mes": {"ca": "Et surt a 13,33 € al mes", "en": "Works out at €13.33 a month"}, "132 €<small> cada 3 meses</small>": {"ca": "132 €<small> cada 3 mesos</small>", "en": "€132<small> every 3 months</small>"}, "Te sale a 44 € al mes": {"ca": "Et surt a 44 € al mes", "en": "Works out at €44 a month"}, "239 €<small> cada 3 meses</small>": {"ca": "239 €<small> cada 3 mesos</small>", "en": "€239<small> every 3 months</small>"}, "Te sale a 79,67 € al mes": {"ca": "Et surt a 79,67 € al mes", "en": "Works out at €79.67 a month"}, "295 €<small> al año</small>": {"ca": "295 €<small> l'any</small>", "en": "€295<small> a year</small>"}, "Te sale a 24,58 € al mes": {"ca": "Et surt a 24,58 € al mes", "en": "Works out at €24.58 a month"}, "153 €<small> al año</small>": {"ca": "153 €<small> l'any</small>", "en": "€153<small> a year</small>"}, "Te sale a 12,75 € al mes": {"ca": "Et surt a 12,75 € al mes", "en": "Works out at €12.75 a month"}, "499 €<small> al año</small>": {"ca": "499 €<small> l'any</small>", "en": "€499<small> a year</small>"}, "Te sale a 41,58 € al mes": {"ca": "Et surt a 41,58 € al mes", "en": "Works out at €41.58 a month"}, "899 €<small> al año</small>": {"ca": "899 €<small> l'any</small>", "en": "€899<small> a year</small>"}, "Te sale a 74,92 € al mes": {"ca": "Et surt a 74,92 € al mes", "en": "Works out at €74.92 a month"}, "Corrección de técnica: me mandas tus vídeos y te digo qué mejorar (hasta 2 a la semana)": {"ca": "Correcció de tècnica: m'envies els teus vídeos i et dic què millorar (fins a 2 a la setmana)", "en": "Technique check: send me your videos and I'll tell you what to improve (up to 2 a week)"}, "Plan para comer fuera, viajes y eventos": {"ca": "Pla per menjar fora, viatges i esdeveniments", "en": "Plan for eating out, travel and events"}, "Solo una parte del plan, a mitad de precio: elige entreno o nutrición.": {"ca": "Només una part del pla, a meitat de preu: tria entrenament o nutrició.", "en": "Just one part of the plan, at half price: choose training or nutrition."}, "Solo entreno": {"ca": "Només entrenament", "en": "Training only"}, "Solo nutrición": {"ca": "Només nutrició", "en": "Nutrition only"}, "Rutina a medida": {"ca": "Rutina a mida", "en": "Custom routine"}, "App con el vídeo de cada ejercicio y progresión": {"ca": "App amb el vídeo de cada exercici i progressió", "en": "App with a video for every exercise and progression"}, "Pautas de alimentación a medida, con opciones": {"ca": "Pautes d'alimentació a mida, amb opcions", "en": "Custom nutrition guidelines, with options"}, "Marca tus comidas en la app en un toque": {"ca": "Marca els teus àpats a l'app amb un toc", "en": "Log your meals in the app with one tap"}, "Resultados": {"ca": "Resultats", "en": "Results"}, "Personas reales, con su permiso.": {"ca": "Persones reals, amb el seu permís.", "en": "Real people, with their permission."}, "Solo publicamos resultados de clientes que nos han dado su permiso expreso.": {"ca": "Només publiquem resultats de clients que ens han donat el seu permís exprés.", "en": "We only publish results from clients who have given us their explicit permission."}, "Preguntas frecuentes": {"ca": "Preguntes freqüents", "en": "Frequently asked questions"}, "Lo que más nos preguntan.": {"ca": "El que més ens pregunten.", "en": "What people ask us most."}, "¿Necesito ir al gimnasio?": {"ca": "He d'anar al gimnàs?", "en": "Do I need to go to a gym?"}, "No. Diseñamos la rutina con el material que tengas: gimnasio completo, gimnasio básico o entrenar en casa con mancuernas o gomas.": {"ca": "No. Dissenyem la rutina amb el material que tinguis: gimnàs complet, gimnàs bàsic o entrenar a casa amb manuelles o gomes.", "en": "No. We design the routine with whatever equipment you have: a full gym, a basic gym, or training at home with dumbbells or bands."}, "¿Cuántos días tengo que entrenar?": {"ca": "Quants dies he d'entrenar?", "en": "How many days do I need to train?"}, "Los que puedas de verdad. Adaptamos la rutina a tus días disponibles, de 2 a 6 por semana, y a cuánto tiempo tienes por sesión.": {"ca": "Els que puguis de veritat. Adaptem la rutina als teus dies disponibles, de 2 a 6 per setmana, i al temps que tens per sessió.", "en": "As many as you really can. We fit the routine to your available days, from 2 to 6 a week, and to how much time you have per session."}, "¿Y si tengo una lesión o una molestia?": {"ca": "I si tinc una lesió o una molèstia?", "en": "What if I have an injury or some pain?"}, "Nos lo cuentas en el formulario y lo tenemos en cuenta desde el primer día. Si algo te molesta durante un entreno, cambias el ejercicio en la app y tu entrenador lo revisa.": {"ca": "Ens ho expliques al formulari i ho tenim en compte des del primer dia. Si alguna cosa et molesta durant un entrenament, canvies l'exercici a l'app i el teu entrenador ho revisa.", "en": "Tell us in the form and we take it into account from day one. If something bothers you during a workout, you swap the exercise in the app and your coach reviews it."}, "¿Y si no me gusta un ejercicio o la máquina está ocupada?": {"ca": "I si no m'agrada un exercici o la màquina està ocupada?", "en": "What if I don't like an exercise or the machine is taken?"}, "Lo cambias tú desde la app: escribes el ejercicio que quieres y eliges entre los que tienen vídeo. Puedes cambiarlo solo para hoy o en tu rutina a partir de ahora, y tu entrenador recibe un aviso para revisarlo.": {"ca": "El canvies tu des de l'app: escrius l'exercici que vols i tries entre els que tenen vídeo. Pots canviar-lo només per avui o a la teva rutina a partir d'ara, i el teu entrenador rep un avís per revisar-ho.", "en": "You swap it yourself in the app: type the exercise you want and pick from the ones with a video. You can change it just for today or in your routine from now on, and your coach gets a notification to review it."}, "¿Las pautas de alimentación son muy estrictas?": {"ca": "Les pautes d'alimentació són molt estrictes?", "en": "Are the nutrition guidelines very strict?"}, "Tienes varias opciones para cada comida y puedes cambiar alimentos por otros equivalentes. Si no quieres ver calorías, la app no te las enseña.": {"ca": "Tens diverses opcions per a cada àpat i pots canviar aliments per altres d'equivalents. Si no vols veure calories, l'app no te les mostra.", "en": "You have several options for each meal and can swap foods for equivalent ones. If you'd rather not see calories, the app won't show them."}, "¿Hay permanencia?": {"ca": "Hi ha permanència?", "en": "Is there a minimum commitment?"}, "No, con el pago mensual lo dejas cuando quieras, sin penalizaciones. Si pagas 3 meses o un año por adelantado, te ahorras un 10 % o un 15 %.": {"ca": "No, amb el pagament mensual ho deixes quan vulguis, sense penalitzacions. Si pagues 3 mesos o un any per avançat, t'estalvies un 10 % o un 15 %.", "en": "No, with monthly payment you can stop whenever you like, with no penalties. If you pay 3 months or a year in advance, you save 10% or 15%."}, "¿Puedo entrenar contigo en persona?": {"ca": "Puc entrenar amb tu en persona?", "en": "Can I train with you in person?"}, "De momento el seguimiento es online: chat, revisión de tu plan y videollamadas según el plan que elijas. Si más adelante abrimos entrenos presenciales, lo verás aquí.": {"ca": "De moment el seguiment és en línia: xat, revisió del teu pla i videotrucades segons el pla que triïs. Si més endavant obrim entrenaments presencials, ho veuràs aquí.", "en": "For now, coaching is online: chat, plan reviews and video calls depending on the plan you choose. If we open in-person sessions later on, you'll see it here."}, "Tu primer entreno puede ser esta semana.": {"ca": "El teu primer entrenament pot ser aquesta setmana.", "en": "Your first workout could be this week."}, "Rellena el formulario y en 1–2 días tendrás tu rutina, tus pautas de alimentación y tu app listas.": {"ca": "Omple el formulari i en 1–2 dies tindràs la teva rutina, les teves pautes d'alimentació i la teva app a punt.", "en": "Fill in the form and in 1–2 days your routine, nutrition guidelines and app will be ready."}, "Rellenar el formulario →": {"ca": "Omplir el formulari →", "en": "Fill in the form →"}, "¿Aún dudas?": {"ca": "Encara dubtes?", "en": "Still not sure?"}, "Haz el test gratis en 2 minutos": {"ca": "Fes el test gratuït en 2 minuts", "en": "Take the free 2-minute test"}, "y mira tu primer entreno.": {"ca": "i mira el teu primer entrenament.", "en": "and see your first workout."}, "Secciones": {"ca": "Seccions", "en": "Sections"}, "Idioma": {"ca": "Idioma", "en": "Language"}, "Ejemplo de pantalla de la app de Método Tesón con el entreno del día": {"ca": "Exemple de pantalla de l'app de Método Tesón amb l'entrenament del dia", "en": "Example of a Método Tesón app screen showing today's workout"}, "Vídeo de un ejercicio": {"ca": "Vídeo d'un exercici", "en": "Exercise video"}, "Barras de peso subiendo semana a semana": {"ca": "Barres de pes que pugen setmana a setmana", "en": "Weight bars rising week by week"}, "Intercambio de alimentos": {"ca": "Intercanvi d'aliments", "en": "Food swaps"}, "Conversación en el chat": {"ca": "Conversa al xat", "en": "Chat conversation"}, "Escala de energía en la revisión semanal": {"ca": "Escala d'energia a la revisió setmanal", "en": "Energy scale in the weekly check-in"}, "Ejemplo de informe mensual con la cintura bajando": {"ca": "Exemple d'informe mensual amb la cintura baixant", "en": "Sample monthly report with the waist going down"}, "Calentamiento guiado con temporizador": {"ca": "Escalfament guiat amb temporitzador", "en": "Guided warm-up with a timer"}, "Buscador para cambiar un ejercicio": {"ca": "Cercador per canviar un exercici", "en": "Search to swap an exercise"}, "Clasificación de la liga del mes": {"ca": "Classificació de la lliga del mes", "en": "Monthly league standings"}, "Versión del plan": {"ca": "Versió del pla", "en": "Plan version"}, "Qué parte quieres": {"ca": "Quina part vols", "en": "Which part you want"}, "Método Tesón": {"ca": "Método Tesón", "en": "Método Tesón"}, "Coaching online de entreno y nutrición con Jan Balada: rutina a medida y pautas de alimentación en tu app, chat con tu entrenador y ajustes según cómo vas (cada semana en Completo y Premium). Planes desde 15 € al mes. Pago mensual sin permanencia.": {"ca": "Coaching en línia d'entrenament i nutrició amb Jan Balada: rutina a mida i pautes d'alimentació a la teva app, xat amb el teu entrenador i ajustos segons com vas (cada setmana a Complet i Premium). Plans des de 15 € al mes. Pagament mensual sense permanència.", "en": "Online training and nutrition coaching with Jan Balada: a custom routine and nutrition guidelines in your app, chat with your coach and adjustments based on your progress (weekly on Complete and Premium). Plans from €15 a month. Monthly payment, no commitment."}, "¡Hola Jan! 👋 He visto tu web de Método Tesón (https://metodoteson.com/web/). Me gustaría saber más sobre tus servicios, ¿me cuentas cómo funciona? 💪": {"ca": "Hola Jan! 👋 He vist la teva web de Método Tesón (https://metodoteson.com/web/). M'agradaria saber més sobre els teus serveis, m'expliques com funciona? 💪", "en": "Hi Jan! 👋 I've seen your Método Tesón website (https://metodoteson.com/web/). I'd like to know more about your services, could you tell me how it works? 💪"}, "12 reps": {"ca": "12 reps", "en": "12 reps"}, "— reps": {"ca": "— reps", "en": "— reps"}, "IVA incluido. Paga cada mes, cada 3 meses (−10 %) o cada año (−15 %); con el pago mensual no hay permanencia. ¿No sabes cuál elegir? Haz el <a class=\"js-test\" href=\"test.html\" target=\"_blank\" rel=\"noopener\">test gratis de 2 minutos</a> y te recomiendo el tuyo.": {"ca": "IVA inclòs. Paga cada mes, cada 3 mesos (−10 %) o cada any (−15 %); amb el pagament mensual no hi ha permanència. No saps quin triar? Fes el <a class=\"js-test\" href=\"test.html\" target=\"_blank\" rel=\"noopener\">test gratuït de 2 minuts</a> i et recomano el teu.", "en": "VAT included. Pay monthly, every 3 months (−10%) or yearly (−15%); monthly payment has no commitment. Not sure which one? Take the <a class=\"js-test\" href=\"test.html\" target=\"_blank\" rel=\"noopener\">free 2-minute test</a> and I'll recommend yours."}, "<b>Hueco para un resultado</b>Se rellena cuando un cliente dé su permiso para publicarlo.": {"ca": "<b>Espai per a un resultat</b>S'omple quan un client doni el seu permís per publicar-lo.", "en": "<b>Space for a result</b>Filled in once a client gives permission to publish it."}, "¿Aún dudas? <a class=\"js-test\" href=\"https://metodoteson.com/web/test.html\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700\">Haz el test gratis en 2 minutos</a> y mira tu primer entreno.": {"ca": "Encara dubtes? <a class=\"js-test\" href=\"https://metodoteson.com/web/test.html\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700\">Fes el test gratuït en 2 minuts</a> i mira el teu primer entrenament.", "en": "Still not sure? <a class=\"js-test\" href=\"https://metodoteson.com/web/test.html\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700\">Take the free 2-minute test</a> and see your first workout."}, "Borrador: faltan tus precios. Cuando me los pases, los pongo aquí.": {"ca": "Esborrany: falten els preus.", "en": "Draft: prices missing."}, "Hablemos de tu plan": {"ca": "Parlem del teu pla", "en": "Let's talk about your plan"}, "Déjame tu nombre y tu teléfono y te abro WhatsApp con el mensaje ya escrito.": {"ca": "Deixa'm el teu nom i el teu telèfon i t'obro WhatsApp amb el missatge ja escrit.", "en": "Leave your name and phone number and I'll open WhatsApp with the message ready."}, "Tu nombre": {"ca": "El teu nom", "en": "Your name"}, "Teléfono de contacto": {"ca": "Telèfon de contacte", "en": "Contact phone"}, "Acepto que Jan, de Método Tesón, guarde estas respuestas y me escriba por WhatsApp sobre este plan. Puedo pedir que se borren cuando quiera.": {"ca": "Accepto que en Jan, de Método Tesón, guardi aquestes respostes i m'escrigui per WhatsApp sobre aquest pla. Puc demanar que s'esborrin quan vulgui.", "en": "I agree that Jan, from Método Tesón, may keep these answers and message me on WhatsApp about this plan. I can ask for them to be deleted at any time."}, "Ir a WhatsApp →": {"ca": "Anar a WhatsApp →", "en": "Go to WhatsApp →"}, "Cerrar": {"ca": "Tancar", "en": "Close"}, "Prefijo del país": {"ca": "Prefix del país", "en": "Country code"}, "Escribe tu nombre.": {"ca": "Escriu el teu nom.", "en": "Please enter your name."}, "Escribe un teléfono válido.": {"ca": "Escriu un telèfon vàlid.", "en": "Please enter a valid phone number."}, "Plan": {"ca": "Pla", "en": "Plan"}, "¡Hola Jan! Soy {nombre}, vengo de la web de Método Tesón (https://metodoteson.com/web/) y me interesaría saber más sobre el Plan {plan}. ¿Cuándo podemos hablar? Mi teléfono de contacto es {tel}": {"ca": "Hola Jan! Soc {nombre}, vinc de la web de Método Tesón (https://metodoteson.com/web/) i m'interessaria saber més sobre el Pla {plan}. Quan podem parlar? El meu telèfon de contacte és {tel}", "en": "Hi Jan! I'm {nombre}, I've come from the Método Tesón website (https://metodoteson.com/web/) and I'd like to know more about the {plan} Plan. When can we talk? My contact number is {tel}"}, "Acepto que guardes estos datos y me escribas por WhatsApp sobre este plan.": {"ca": "Accepto que guardis aquestes dades i m'escriguis per WhatsApp sobre aquest pla.", "en": "I agree that you may keep these details and message me on WhatsApp about this plan."}};
+// ---------- Idiomas de la web (es · ca · en), 28/11/2026 ----------
+(function () {
+  var LANGS = ['es', 'ca', 'en'];
+  var T = window.FP_TR || {};
+  function unidades(raiz) {
+    var out = [];
+    (function rec(el, dentro) {
+      if (!el || el.nodeType !== 1) return;
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'svg' || tag === 'SVG' || el.hasAttribute('data-no-tr')) return;
+      var propio = false;
+      if (!dentro) for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { propio = true; break; }
+      if (propio) { out.push(el); dentro = true; }
+      if (!dentro) for (var c = el.firstElementChild; c; c = c.nextElementSibling) rec(c, false);
+    })(raiz, false);
+    return out;
+  }
+  window.FP_UNIDADES = unidades;
+  function tr(es, l) { if (l === 'es') return es; var d = T[es]; return d && d[l] ? d[l] : es; }
+  window.FP_T = function (es) { return tr(es, window.FP_LANG || 'es'); };
+  window.FP_TRADUCIR = function (raiz) {
+    var l = window.FP_LANG || 'es';
+    unidades(raiz || document.body).forEach(function (el) {
+      if (el.dataset.es == null) el.dataset.es = el.innerHTML.trim();
+      var nuevo = tr(el.dataset.es, l); if (el.innerHTML.trim() !== nuevo) el.innerHTML = nuevo;
+    });
+    (raiz || document).querySelectorAll('[aria-label]').forEach(function (el) {
+      if (el.dataset.esAria == null) el.dataset.esAria = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', tr(el.dataset.esAria, l));
+    });
+  };
+  // 17/12/2026 (SEO): cada idioma tiene su propia página (index = es, ca.html, en.html).
+  // La página manda; ?lang= o la elección guardada llevan a la página de ese idioma.
+  var PAGINA = document.documentElement.getAttribute('data-pagina') || 'es';
+  var PAGINAS = { es: './', ca: 'ca.html', en: 'en.html' };
+  window.FP_IR_IDIOMA = function (l, empujar) {
+    if (!PAGINAS[l] || l === PAGINA) return false;
+    var q = new URLSearchParams(location.search); q.delete('lang');
+    var s = q.toString(), url = new URL(PAGINAS[l], location.href).pathname + (s ? '?' + s : '') + location.hash;
+    if (empujar) location.href = url; else location.replace(url);
+    return true;
+  };
+  function elegir() {
+    var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+    var quiero = LANGS.indexOf(q) >= 0 ? q : '';
+    if (!quiero && PAGINA === 'es') { try { var g = localStorage.getItem('fp_lang'); if (g === 'ca' || g === 'en') quiero = g; } catch (e) {} }
+    if (quiero && quiero !== PAGINA) window.FP_IR_IDIOMA(quiero, false);
+    return PAGINA;
+  }
+  window.FP_PONER_IDIOMA = function (l, guardar) {
+    if (LANGS.indexOf(l) < 0) l = 'es';
+    window.FP_LANG = l; document.documentElement.lang = l;
+    if (guardar) { try { localStorage.setItem('fp_lang', l); } catch (e) {} }
+    if (!document.documentElement.dataset.esTitle) { document.documentElement.dataset.esTitle = document.title; var md = document.querySelector('meta[name=description]'); if (md) document.documentElement.dataset.esDesc = md.content; }
+    document.title = tr(document.documentElement.dataset.esTitle, l);
+    var md2 = document.querySelector('meta[name=description]'); if (md2 && document.documentElement.dataset.esDesc) md2.content = tr(document.documentElement.dataset.esDesc, l);
+    window.FP_TRADUCIR(document.body);
+    if (window.FP_AL_CAMBIAR_IDIOMA) window.FP_AL_CAMBIAR_IDIOMA(l);
+    document.querySelectorAll('.js-idioma').forEach(function (s) { s.value = l; });
+  };
+  window.FP_LANG = elegir();
+})();
+</script>
+<script>
+// ------- Datos de la web: cámbialos aquí -------
+var WEB = {
+  formulario: 'https://docs.google.com/forms/d/e/1FAIpQLSfL1sSyGomZbEYxWkbrbjEIVHqMYTNbC_KUMqLSBntRvlw08g/viewform',
+  // 28/11/2026: el mismo formulario en catalán e inglés (las respuestas pasan solas al original)
+  formularioIdioma: { ca: 'https://docs.google.com/forms/d/e/1FAIpQLSeW4MG0Th8a2h_ppaFUx4zUWbkN3qJdoDyQSjXEpi2ja3FBGg/viewform', en: 'https://docs.google.com/forms/d/e/1FAIpQLScSVbmBGKcsKGDr4Gg_6ap5Zvv-ferdiWkf2MDC0Aqatr3ZVg/viewform' },
+  campoAmigo: 'entry.509349599',   // pregunta «¿Te ha recomendado alguien?» del formulario
+  metaPixel: '2199520344250651',   // ID del píxel de Meta (solo números). Vacío = apagado: no sale el aviso de cookies ni se mide nada.
+  contacto: { whatsapp: '34681193409', email: 'janbaladacaudetd@gmail.com', instagram: '' },   // whatsapp: solo números con prefijo (p. ej. 34600000000) · instagram: sin @
+  planes: [
+    { nombre: 'Esencial', variantes: [
+      { nombre: 'Esencial', precio: 29, tri: 78, anual: 295, periodo: '/mes', detalle: 'Tu plan a medida y la app, con una revisión al mes.',
+        incluye: ['Rutina y pautas de alimentación a medida', 'App con vídeos y progresión', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 72 h como máximo'] },
+      { nombre: 'Basic', precio: 15, tri: 40, anual: 153, periodo: '/mes', detalle: 'Solo una parte del plan, a mitad de precio: elige entreno o nutrición.',
+        partes: [
+          { nombre: 'Solo entreno', incluye: ['Rutina a medida', 'App con el vídeo de cada ejercicio y progresión', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 72 h como máximo'] },
+          { nombre: 'Solo nutrición', incluye: ['Pautas de alimentación a medida, con opciones', 'Marca tus comidas en la app en un toque', 'Revisión de tu plan cada 4 semanas', 'Chat para dudas, respuesta en 72 h como máximo'] }
+        ] }
+    ] },
+    { nombre: 'Completo', precio: 49, tri: 132, anual: 499, periodo: '/mes', detalle: 'Entreno y nutrición, revisados contigo cada semana.', destacado: true, sello: 'El más elegido',
+      incluye: ['Rutina y pautas de alimentación a medida', 'Revisión cada domingo y ajustes', 'Chat con tu entrenador, respuesta en menos de 24 h', 'Videollamada de bienvenida', 'Informe mensual de tu progreso', 'Calentamiento guiado, liga y retos del mes'] },
+    { nombre: 'Premium', precio: 89, tri: 239, anual: 899, periodo: '/mes', detalle: 'El trato más cercano: hablamos cara a cara cada dos semanas.',
+      incluye: ['Todo lo del plan Completo', 'Videollamada contigo cada 15 días', 'Chat prioritario: respuesta el mismo día', 'Corrección de técnica: me mandas tus vídeos y te digo qué mejorar (hasta 2 a la semana)', 'Plan para comer fuera, viajes y eventos', 'Informe mensual comentado contigo'] }
+  ],
+  resultados: []             // solo testimonios reales y con permiso
+};
+
+(function () {
+  var faltanPrecios = WEB.planes.some(function (p) { return !p.variantes && p.precio === null; });
+  // Tarjetas de planes. El Esencial tiene dos versiones: Esencial (29 €) y Basic (15 €, solo entreno o solo nutrición).
+  // Forma de pago (8/12/2026): mensual, trimestral (−10 %) o anual (−15 %).
+  var PAGO = 'mes';
+  function eurEs(n) { return (Math.round(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function precioHtml(v) {
+    if (v.precio === null) return '<p class="precio hueco">— €<small> ' + v.periodo + '</small></p>';
+    var total = PAGO === 'tri' ? v.tri : PAGO === 'anual' ? v.anual : null;
+    if (!total) return '<p class="precio">' + v.precio + ' €<small> ' + v.periodo + '</small></p>';
+    return '<p class="precio">' + total + ' €<small> ' + (PAGO === 'tri' ? 'cada 3 meses' : 'al año') + '</small></p>' +
+      '<p class="precio-mes">Te sale a ' + eurEs(total / (PAGO === 'tri' ? 3 : 12)) + ' € al mes</p>';
+  }
+  function htmlPlan(p) {
+    var vi = p.vSel || 0, v = p.variantes ? p.variantes[vi] : p, pi = v.pSel || 0;
+    var cab = p.variantes
+      ? '<div class="plan-tog" role="group" aria-label="Versión del plan">' + p.variantes.map(function (x, i) { return '<button type="button" class="' + (i === vi ? 'on' : '') + '" data-pv="' + i + '" aria-pressed="' + (i === vi) + '">' + x.nombre + '</button>'; }).join('<span class="plan-tog-sep" aria-hidden="true"></span>') + '</div>'
+      : '<h3>' + p.nombre + '</h3>';
+    var partes = v.partes ? '<div class="plan-partes" role="group" aria-label="Qué parte quieres">' + v.partes.map(function (x, i) { return '<button type="button" class="' + (i === pi ? 'on' : '') + '" data-pp="' + i + '" aria-pressed="' + (i === pi) + '">' + x.nombre + '</button>'; }).join('') + '</div>' : '';
+    var inc = v.partes ? v.partes[pi].incluye : v.incluye;
+    return (p.sello ? '<span class="sello">' + p.sello + '</span>' : '') + cab +
+      precioHtml(v) +
+      '<p style="color:var(--muted)">' + v.detalle + '</p>' + partes + '<ul>' + inc.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      (p.extra ? '<a class="boton secundario" href="#preguntas">' + p.boton + '</a>' : '<button type="button" class="boton principal js-plan">Empezar</button>');
+  }
+  var cajaPlanes = document.getElementById('planes');
+  var togPago = document.getElementById('pago-tog');
+  if (togPago) togPago.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pago]'); if (!b || b.dataset.pago === PAGO) return;
+    PAGO = b.dataset.pago;
+    togPago.querySelectorAll('[data-pago]').forEach(function (x) { var on = x.dataset.pago === PAGO; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    cajaPlanes.querySelectorAll('[data-plan]').forEach(function (card) { card.innerHTML = htmlPlan(WEB.planes[+card.dataset.plan]); if (window.FP_TRADUCIR) window.FP_TRADUCIR(card); });
+  });
+  cajaPlanes.innerHTML = WEB.planes.map(function (p, i) { return '<div class="plan' + (p.destacado ? ' destacado' : '') + (p.extra ? ' extra' : '') + '" data-plan="' + i + '">' + htmlPlan(p) + '</div>'; }).join('');
+  cajaPlanes.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pv],[data-pp]'); if (!b) return;
+    var card = b.closest('[data-plan]'), p = WEB.planes[+card.dataset.plan];
+    if (b.dataset.pv != null) p.vSel = +b.dataset.pv; else (p.variantes ? p.variantes[p.vSel || 0] : p).pSel = +b.dataset.pp;
+    card.innerHTML = htmlPlan(p);
+    if (window.FP_TRADUCIR) window.FP_TRADUCIR(card);
+    var nb = card.querySelector(b.dataset.pv != null ? '[data-pv="' + b.dataset.pv + '"]' : '[data-pp="' + b.dataset.pp + '"]'); if (nb) nb.focus();
+  });
+  document.getElementById('nota-precios').hidden = !faltanPrecios;
+
+  // ------- Ventana «Empezar»: nombre + teléfono y WhatsApp con el plan elegido (28/11/2026)
+  var pop = document.getElementById('pop-plan'), popPlan = '';
+  function nombrePlan(p) {
+    var v = p.variantes ? p.variantes[p.vSel || 0] : p;
+    return FP_T(v.nombre) + (v.partes ? ' · ' + FP_T(v.partes[v.pSel || 0].nombre) : '') + (PAGO === 'tri' ? ' · ' + FP_T('pago trimestral') : PAGO === 'anual' ? ' · ' + FP_T('pago anual') : '');
+  }
+  function popTel() {
+    var t = document.getElementById('pop-tel').value.trim(), d = t.replace(/\D/g, ''), pf = document.getElementById('pop-pref').value;
+    if (/^\+/.test(t)) return '+' + d;
+    if (/^00/.test(d)) return '+' + d.slice(2);
+    d = d.replace(/^0+/, '');
+    if (d.indexOf(pf) === 0 && d.length - pf.length >= 9) d = d.slice(pf.length);
+    return '+' + pf + d;
+  }
+  function telBonito(t) {
+    var m = /^\+34(\d{3})(\d{3})(\d{3})$/.exec(t); if (m) return '+34 ' + m[1] + ' ' + m[2] + ' ' + m[3];
+    var pf = document.getElementById('pop-pref').value; return t.indexOf('+' + pf) === 0 ? '+' + pf + ' ' + t.slice(pf.length + 1) : t;
+  }
+  function popError() {
+    var tc = popTel().replace(/\D/g, '');
+    if (!document.getElementById('pop-nombre').value.trim()) return FP_T('Escribe tu nombre.');
+    if (/^34/.test(tc) ? !/^34[6-9]\d{8}$/.test(tc) : (tc.length < 8 || tc.length > 15)) return FP_T('Escribe un teléfono válido.');
+    return '';
+  }
+  function popActualizar() {
+    var nombre = document.getElementById('pop-nombre').value.trim().slice(0, 60);
+    var msg = FP_T('¡Hola Jan! Soy {nombre}, vengo de la web de Método Tesón (https://metodoteson.com/web/) y me interesaría saber más sobre el Plan {plan}. ¿Cuándo podemos hablar? Mi teléfono de contacto es {tel}')
+      .replace('{nombre}', nombre).replace('{plan}', popPlan).replace('{tel}', telBonito(popTel()));
+    if (document.getElementById('pop-acepto').checked) msg += '\n\n✅ ' + FP_T('Acepto que guardes estos datos y me escribas por WhatsApp sobre este plan.');
+    document.getElementById('pop-ir').href = 'https://wa.me/' + WEB.contacto.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+  cajaPlanes.addEventListener('click', function (e) {
+    var b = e.target.closest('.js-plan'); if (!b) return;
+    popPlan = nombrePlan(WEB.planes[+b.closest('[data-plan]').dataset.plan]);
+    document.getElementById('pop-nombre-plan').textContent = FP_T('Plan') + ' ' + popPlan;
+    document.getElementById('pop-error').textContent = '';
+    popActualizar();
+    if (pop.showModal) pop.showModal(); else pop.setAttribute('open', '');
+    setTimeout(function () { document.getElementById('pop-nombre').focus(); }, 50);
+  });
+  ['input', 'change'].forEach(function (t) { document.getElementById('pop-form').addEventListener(t, function () { popActualizar(); if (document.getElementById('pop-error').textContent) document.getElementById('pop-error').textContent = popError(); }); });
+  document.getElementById('pop-pref').addEventListener('change', function () {
+    document.getElementById('pop-pref-ver').textContent = '+' + this.value;
+    document.getElementById('pop-tel').placeholder = this.value === '34' ? '6xx xxx xxx' : '';
+  });
+  document.getElementById('pop-ir').addEventListener('click', function (e) {
+    var err = popError(); popActualizar();
+    if (err) { e.preventDefault(); document.getElementById('pop-error').textContent = err; return; }
+    if (window.MT_EVENTO) MT_EVENTO('generate_lead', { pagina: 'web', via: 'whatsapp' });
+    setTimeout(function () { pop.close ? pop.close() : pop.removeAttribute('open'); }, 300);
+  });
+  document.getElementById('pop-form').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('pop-ir').click(); });
+  document.getElementById('pop-cerrar').addEventListener('click', function () { pop.close ? pop.close() : pop.removeAttribute('open'); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+
+  // Sin resultados con permiso todavía: la sección no se enseña (28/11/2026)
+  document.getElementById('resultados').hidden = !WEB.resultados.length;
+  var res = document.getElementById('lista-resultados');
+  res.innerHTML = WEB.resultados.length
+    ? WEB.resultados.map(function (r) { return '<div class="resultado" style="border-style:solid;text-align:left"><b>' + r.nombre + '</b>' + r.texto + '</div>'; }).join('')
+    : [1, 2, 3].map(function () { return '<div class="resultado"><b>Hueco para un resultado</b>Se rellena cuando un cliente dé su permiso para publicarlo.</div>'; }).join('');
+
+  // Si llega con el enlace de un cliente (?ref=codigo), el formulario se abre con su código ya puesto.
+  var ref = '';
+  try { ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^a-z0-9]/gi, '').toLowerCase(); if (ref) localStorage.setItem('fp_ref', ref); else ref = localStorage.getItem('fp_ref') || ''; } catch (e) {}
+  function urlFormIdioma() { return ((WEB.formularioIdioma || {})[window.FP_LANG] || WEB.formulario) + (ref ? '?usp=pp_url&' + WEB.campoAmigo + '=' + encodeURIComponent(ref) : ''); }
+  var urlForm = urlFormIdioma();
+  if (ref) { var av = document.createElement('div'); av.className = 'aviso-amigo'; av.textContent = '🎁 Vienes recomendado por un amigo: cuando te apuntes, ya saldrá su código en el formulario.'; document.body.insertBefore(av, document.body.firstChild); }
+  window.FP_URL_FORM = WEB.formulario ? urlForm : '';
+  document.querySelectorAll('.js-formulario').forEach(function (a) {
+    if (WEB.formulario) a.href = urlForm;
+    else { a.removeAttribute('target'); a.href = '#precios'; }
+  });
+  // «Contáctame»: abre WhatsApp con un mensaje ya escrito para Jan
+  window.FP_AL_CAMBIAR_IDIOMA = function () { if (window.FP_ENLACES_TEST) window.FP_ENLACES_TEST();
+    if (WEB.formulario) { window.FP_URL_FORM = urlFormIdioma(); document.querySelectorAll('.js-formulario').forEach(function (a) { a.href = window.FP_URL_FORM; }); } document.querySelectorAll('.js-wa').forEach(function (a) { if (WEB.contacto.whatsapp) a.href = 'https://wa.me/' + WEB.contacto.whatsapp + '?text=' + encodeURIComponent(FP_T('¡Hola Jan! 👋 He visto tu web de Método Tesón (https://metodoteson.com/web/). Me gustaría saber más sobre tus servicios, ¿me cuentas cómo funciona? 💪')); }); };
+  window.FP_AL_CAMBIAR_IDIOMA();
+  document.querySelectorAll('.js-idioma').forEach(function (sel) { sel.addEventListener('change', function () { try { localStorage.setItem('fp_lang', sel.value); } catch (e) {} if (!window.FP_IR_IDIOMA(sel.value, true)) FP_PONER_IDIOMA(sel.value, true); }); });
+  FP_PONER_IDIOMA(FP_LANG);
+  // 09/12/2026 (D-009): si la visita llega con etiquetas de campaña (UTM), el test las recibe para guardarlas con el contacto
+  var UTM_Q = (function () { var q = new URLSearchParams(location.search), s = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = String(q.get(k) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40); if (v) s += '&' + k + '=' + encodeURIComponent(v); }); return s; })();
+  window.FP_ENLACES_TEST = function () { document.querySelectorAll('.js-test').forEach(function (a) { a.href = 'https://metodoteson.com/web/test.html?lang=' + (window.FP_LANG || 'es') + (ref ? '&ref=' + encodeURIComponent(ref) : '') + UTM_Q; }); };
+  window.FP_ENLACES_TEST();
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  var c = WEB.contacto, links = [];
+  if (c.whatsapp) links.push('<a href="https://wa.me/' + c.whatsapp + '" target="_blank" rel="noopener">WhatsApp · ' + c.whatsapp.slice(2).replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4') + '</a>');
+  if (c.email) links.push('<a href="mailto:' + c.email + '">Email · ' + c.email + '</a>');
+  if (c.instagram) links.push('<a href="https://instagram.com/' + c.instagram + '" target="_blank" rel="noopener">Instagram @' + c.instagram + '</a>');
+  document.getElementById('contacto').innerHTML = links.length ? links.join('') : 'Contacto: pendiente';
+})();
+
+// Preguntas frecuentes: se abren y cierran deslizando hacia abajo (28/11/2026)
+(function () {
+  var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.preguntas details').forEach(function (d) {
+    var s = d.querySelector('summary'), c = d.querySelector('p'), anim = null;
+    if (!s || !c) return;
+    s.addEventListener('click', function (e) {
+      if (reducir || !c.animate) return;
+      e.preventDefault();
+      if (anim) { anim.cancel(); anim = null; }
+      if (!d.open) {
+        d.open = true;
+        var h = c.scrollHeight;
+        anim = c.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var h2 = c.offsetHeight;
+        anim = c.animate([{ height: h2 + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 220, easing: 'ease-in' });
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
+    });
+  });
+})();
+</script>
+<script src="medicion.js"></script>
+
+
+</body></html>

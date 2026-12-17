@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,6 +16,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icono-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <title>Entrenador personal online con app · Método Tesón</title>
+<link rel="canonical" href="https://metodoteson.com/web/">
+<link rel="alternate" hreflang="es" href="https://metodoteson.com/web/">
+<link rel="alternate" hreflang="ca" href="https://metodoteson.com/web/ca.html">
+<link rel="alternate" hreflang="en" href="https://metodoteson.com/web/en.html">
+<link rel="alternate" hreflang="x-default" href="https://metodoteson.com/web/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -526,13 +531,23 @@ window.FP_TR = {"Cookies": {"ca": "Galetes", "en": "Cookies"}, "Aviso legal": {"
       el.setAttribute('aria-label', tr(el.dataset.esAria, l));
     });
   };
+  // 17/12/2026 (SEO): cada idioma tiene su propia página (index = es, ca.html, en.html).
+  // La página manda; ?lang= o la elección guardada llevan a la página de ese idioma.
+  var PAGINA = document.documentElement.getAttribute('data-pagina') || 'es';
+  var PAGINAS = { es: './', ca: 'ca.html', en: 'en.html' };
+  window.FP_IR_IDIOMA = function (l, empujar) {
+    if (!PAGINAS[l] || l === PAGINA) return false;
+    var q = new URLSearchParams(location.search); q.delete('lang');
+    var s = q.toString(), url = new URL(PAGINAS[l], location.href).pathname + (s ? '?' + s : '') + location.hash;
+    if (empujar) location.href = url; else location.replace(url);
+    return true;
+  };
   function elegir() {
     var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
-    if (LANGS.indexOf(q) >= 0) return q;
-    try { var g = localStorage.getItem('fp_lang'); if (LANGS.indexOf(g) >= 0) return g; } catch (e) {}
-    var ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es']);
-    for (var i = 0; i < ls.length; i++) { var c = String(ls[i]).toLowerCase().slice(0, 2); if (c === 'ca' || c === 'es') return c; if (c === 'en') return 'en'; if (c === 'eu' || c === 'gl') return 'es'; }
-    return 'en';
+    var quiero = LANGS.indexOf(q) >= 0 ? q : '';
+    if (!quiero && PAGINA === 'es') { try { var g = localStorage.getItem('fp_lang'); if (g === 'ca' || g === 'en') quiero = g; } catch (e) {} }
+    if (quiero && quiero !== PAGINA) window.FP_IR_IDIOMA(quiero, false);
+    return PAGINA;
   }
   window.FP_PONER_IDIOMA = function (l, guardar) {
     if (LANGS.indexOf(l) < 0) l = 'es';
@@ -696,7 +711,7 @@ var WEB = {
   window.FP_AL_CAMBIAR_IDIOMA = function () { if (window.FP_ENLACES_TEST) window.FP_ENLACES_TEST();
     if (WEB.formulario) { window.FP_URL_FORM = urlFormIdioma(); document.querySelectorAll('.js-formulario').forEach(function (a) { a.href = window.FP_URL_FORM; }); } document.querySelectorAll('.js-wa').forEach(function (a) { if (WEB.contacto.whatsapp) a.href = 'https://wa.me/' + WEB.contacto.whatsapp + '?text=' + encodeURIComponent(FP_T('¡Hola Jan! 👋 He visto tu web de Método Tesón (https://metodoteson.com/web/). Me gustaría saber más sobre tus servicios, ¿me cuentas cómo funciona? 💪')); }); };
   window.FP_AL_CAMBIAR_IDIOMA();
-  document.querySelectorAll('.js-idioma').forEach(function (sel) { sel.addEventListener('change', function () { FP_PONER_IDIOMA(sel.value, true); }); });
+  document.querySelectorAll('.js-idioma').forEach(function (sel) { sel.addEventListener('change', function () { try { localStorage.setItem('fp_lang', sel.value); } catch (e) {} if (!window.FP_IR_IDIOMA(sel.value, true)) FP_PONER_IDIOMA(sel.value, true); }); });
   FP_PONER_IDIOMA(FP_LANG);
   // 09/12/2026 (D-009): si la visita llega con etiquetas de campaña (UTM), el test las recibe para guardarlas con el contacto
   var UTM_Q = (function () { var q = new URLSearchParams(location.search), s = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = String(q.get(k) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40); if (v) s += '&' + k + '=' + encodeURIComponent(v); }); return s; })();
