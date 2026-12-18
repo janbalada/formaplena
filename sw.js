@@ -66,8 +66,14 @@ self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   // 18/12/2026: la notificación de «Jan te ha escrito» abre el chat (con la app abierta, se lo dice; cerrada, la abre ahí).
   var chat = !!(e.notification.data && e.notification.data.abrir === 'chat');
+  // Avisos de Jan («te ha escrito», «espera tu respuesta»): abren su panel.
+  var panel = !!(e.notification.data && e.notification.data.abrir === 'panel');
   var base = new URL('./', self.location).pathname;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (ws) {
+    if (panel) {
+      var pw = ws.filter(function (w) { return 'focus' in w && new URL(w.url).pathname.indexOf(base + 'coach/') === 0; })[0];
+      return pw ? pw.focus() : self.clients.openWindow('./coach/');
+    }
     ws = ws.filter(function (w) { var p = new URL(w.url).pathname; return 'focus' in w && (p === base || p === base + 'index.html'); });
     if (!ws.length) return self.clients.openWindow(chat ? './?chat=1' : './');
     if (chat) ws[0].postMessage({ tipo: 'ir-chat' });
