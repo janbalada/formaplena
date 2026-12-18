@@ -57,15 +57,20 @@ self.addEventListener('push', function (e) {
     if (!lista.length) lista = [{ id: 'fp', titulo: 'Método Tesón', texto: 'Tienes un aviso nuevo en tu app.' }];
     return Promise.all(lista.slice(-3).map(function (a) {
       return self.registration.showNotification(a.titulo || 'Método Tesón', {
-        body: a.texto || '', icon: 'icons/icono-192.png', badge: 'icons/favicon-32.png', tag: a.id || 'fp', data: { url: './' }
+        body: a.texto || '', icon: 'icons/icono-192.png', badge: 'icons/favicon-32.png', tag: a.abrir === 'chat' ? 'chat' : (a.id || 'fp'), renotify: true, data: { abrir: a.abrir || '' }
       });
     }));
   }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
+  // 18/12/2026: la notificación de «Jan te ha escrito» abre el chat (con la app abierta, se lo dice; cerrada, la abre ahí).
+  var chat = !!(e.notification.data && e.notification.data.abrir === 'chat');
+  var base = new URL('./', self.location).pathname;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (ws) {
-    for (var i = 0; i < ws.length; i++) if ('focus' in ws[i]) return ws[i].focus();
-    return self.clients.openWindow('./');
+    ws = ws.filter(function (w) { var p = new URL(w.url).pathname; return 'focus' in w && (p === base || p === base + 'index.html'); });
+    if (!ws.length) return self.clients.openWindow(chat ? './?chat=1' : './');
+    if (chat) ws[0].postMessage({ tipo: 'ir-chat' });
+    return ws[0].focus();
   }));
 });
