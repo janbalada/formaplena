@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Cuéntale a Jan, entrenador personal de Método Tesón, qué quieres conseguir y te escribe por WhatsApp en menos de 24 horas.">
+<meta name="description" content="Cuéntale a Jan, entrenador personal de Método Tesón, qué quieres conseguir y te escribe por WhatsApp en 5 minutos, de 7:00 a 22:00 (hora española).">
 <meta name="theme-color" content="#1E1516">
 <meta property="og:title" content="Escríbeme · Método Tesón">
-<meta property="og:description" content="Cuéntame tu objetivo y te digo cómo empezar. Te contesto por WhatsApp en menos de 24 horas.">
+<meta property="og:description" content="Cuéntame tu objetivo y te digo cómo empezar. Te contesto por WhatsApp en 5 minutos, de 7:00 a 22:00 (hora española).">
 <meta property="og:image" content="https://metodoteson.com/web/icons/compartir-cima-es.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -84,7 +84,7 @@ input[aria-invalid=true], select[aria-invalid=true] { border-color: var(--error)
   <main id="caja">
     <div class="et">Escríbeme</div>
     <h1>Cuéntame tu objetivo y te digo <em>cómo empezar</em>.</h1>
-    <p class="sub">Te contesto yo, Jan, por WhatsApp en menos de 24 horas. Sin compromiso.</p>
+    <p class="sub">Te contesto yo, Jan, por WhatsApp en 5 minutos, de 7:00 a 22:00 (hora española). Sin compromiso.</p>
     <form id="form" novalidate>
       <label class="campo">Tu nombre<input type="text" id="nombre" autocomplete="given-name" maxlength="60" placeholder="Laura" required></label>
       <label class="campo">Tu WhatsApp<input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="600 000 000" required></label>
@@ -159,7 +159,7 @@ $('form').addEventListener('submit', function (ev) {
       if (window.MT_EVENTO) MT_EVENTO('generate_lead', { pagina: 'escribeme', via: 'formulario' });
       var nombre = datos.nombre.split(' ')[0].replace(/[<>&"]/g, '');
       $('caja').innerHTML = '<div class="ok"><div class="ico">✅</div><h2>¡Recibido, ' + nombre + '!</h2>' +
-        '<p>Te escribo por WhatsApp en menos de 24 horas. Si quieres ir adelantando, haz el test: en 2 minutos ves tus calorías orientativas y el plan que te encaja.</p>' +
+        '<p>Te escribo por WhatsApp en 5 minutos, de 7:00 a 22:00 (hora española). Si quieres ir adelantando, haz el test: en 2 minutos ves tus calorías orientativas y el plan que te encaja.</p>' +
         '<a class="btn" href="test.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">Hacer el test gratis →</a>' +
         '<a class="sec" href="./">Ver la web</a></div>';
       window.scrollTo(0, 0);
