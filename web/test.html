@@ -157,7 +157,16 @@ input[type=text], input[type=tel], input[type=number] { font: inherit; font-size
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .idioma select { font: inherit; font-weight: 700; font-size: 13px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 8px; min-height: 30px; cursor: pointer; }
 .aviso-amigo { background: var(--soft); color: var(--violeta); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 14px; margin-bottom: 16px; }
-/* 03/12/2026: ventana al acabar el test para que el cliente escriba a Jan por WhatsApp con un toque */
+/* 20/12/2026: reto de 7 días gratis */
+.reto7 { overflow: hidden; margin-top: 14px; border-radius: 24px; background: #2A0D13; }
+.reto7 > svg { display: block; width: 100%; height: 150px; }
+.reto7-txt { padding: 18px 20px 20px; }
+.reto7 h3 { font-size: 26px; font-weight: 900; line-height: 1.1; }
+.reto7 p { margin: 8px 0 0; color: #EBDCDC; }
+.reto7 .btn { width: 100%; margin-top: 16px; background: var(--oro); color: #2B1A06; }
+.reto7 .btn:hover { background: #F2D787; }
+.reto7 .btn svg, .wa-cuerpo .btn.borde svg { width: 21px; height: 21px; fill: currentColor; }
+.wa-cuerpo .btn.borde { border-color: var(--oro); color: var(--oro); }/* 03/12/2026: ventana al acabar el test para que el cliente escriba a Jan por WhatsApp con un toque */
 .wa-fondo { position: fixed; inset: 0; z-index: 50; background: rgba(15, 8, 9, .78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; animation: wa-fade .25s ease; }
 .wa-fondo[hidden] { display: none; }
 .wa-caja { position: relative; width: 100%; max-width: 420px; background: var(--surface); border: 2px solid #B97A7D; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); animation: wa-sube .35s cubic-bezier(.2, .9, .3, 1.2); }
@@ -552,7 +561,7 @@ function resultado(r) {
   var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t('Hola Jan, soy {nombre}. He hecho el test de Método Tesón y me gustaría saber más.').replace('{nombre}', R.nombre));
   var h = '<section class="paso on"><div class="res-hero"><small data-no-tr>' + t('{nombre}, este es tu punto de partida').replace('{nombre}', esc(R.nombre)) + '</small><h2>' + esc(t(r.objetivo)) + '</h2>' +
     '<div class="cifras"><div><b>' + r.kcal.toLocaleString(LANG === 'en' ? 'en-GB' : LANG + '-ES') + '</b><span>kcal al día, aprox.</span></div><div><b>' + r.prot + ' g</b><span>de proteína al día</span></div></div></div>' +
-    '<p class="nota">Estimación orientativa a partir de tus respuestas. En tu plan la vamos ajustando con tu progreso real.</p>' + avisoSaludHtml() +
+    '<p class="nota">Estimación orientativa a partir de tus respuestas. En tu plan la vamos ajustando con tu progreso real.</p>' + avisoSaludHtml() + retoHtml() +
     '<div class="tarjeta"><h3 data-no-tr>' + t('Tu semana: {plan}').replace('{plan}', esc(t(r.plan))) + '</h3><p class="meta">Encaja con tus días y con lo que buscas.</p>';
   // 09/12/2026: si el servidor no manda ejemplo (su IA está apagada), sale el de la plantilla (se hace en cada pintada, así sigue el idioma)
   var ej = r.ejemplo;
@@ -604,6 +613,7 @@ function abrirVentanaWa(r, reco) {
     '<div class="wa-cuerpo"><div class="wa-burbuja" data-no-tr><small>' + esc(t('Tu mensaje ya está escrito:')) + '</small>' + esc(msg) + '</div>' +
     '<div class="wa-pasos" data-no-tr><span><b>1</b>' + esc(t('Pulsa el botón')) + '</span><span><b>2</b>' + esc(t('Dale a enviar')) + '</span><span><b>3</b>' + esc(t('Jan te responde')) + '</span></div>' +
     '<a class="btn wa" id="wa-ir" href="' + esc(url) + '" target="_blank" rel="noopener" data-no-tr>' + ICO_WA + esc(t('Enviar por WhatsApp')) + '</a>' +
+    (LANG === 'en' ? '' : '<a class="btn borde" id="wa-reto" data-reto href="' + esc(urlReto()) + '" target="_blank" rel="noopener" data-no-tr>' + esc(t('Probar 7 días gratis')) + '</a>') +
     '<button type="button" class="wa-luego" id="wa-luego">Ahora no, ver mi resultado</button></div></div>';
   document.body.appendChild(d);
   traducir(d);
@@ -615,9 +625,27 @@ function abrirVentanaWa(r, reco) {
   d.addEventListener('click', function (ev) {
     if (ev.target === d || ev.target.closest('#wa-cerrar') || ev.target.closest('#wa-luego')) { cerrar(); return; }
     if (ev.target.closest('#wa-ir')) { marca('whatsapp-ventana-envia'); setTimeout(cerrar, 300); }
+    if (ev.target.closest('#wa-reto')) setTimeout(cerrar, 300);
   });
   document.getElementById('wa-ir').focus();
 }
+// ---------- 20/12/2026: reto de 7 días gratis. La persona lo pide por WhatsApp y Jan le manda el enlace de su recorrido ----------
+// Quien nunca ha entrenado va a «desde cero»; el resto, según su objetivo.
+function rutaReto() {
+  if (R.nivel === 'cero') return 'empezar desde cero';
+  return { grasa: 'perder grasa', musculo: 'ganar músculo', ambos: 'perder grasa y ganar músculo', rendimiento: 'ganar músculo', salud: 'empezar desde cero' }[R.objetivo] || 'empezar desde cero';
+}
+function urlReto() {
+  return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t('¡Hola Jan! Soy {nombre} y acabo de hacer el test. Quiero los 7 días gratis para {ruta}.').replace('{nombre}', R.nombre || '').replace('{ruta}', t(rutaReto())));
+}
+// Los 7 días están en castellano: en inglés no se ofrecen
+function retoHtml() {
+  if (LANG === 'en') return '';
+  return '<div class="reto7"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="r7c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A0E18"/><stop offset=".5" stop-color="#A3282A"/><stop offset="1" stop-color="#F08A48"/></linearGradient><radialGradient id="r7h"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".3" stop-color="#FBD98A" stop-opacity=".7"/><stop offset="1" stop-color="#F6A458" stop-opacity="0"/></radialGradient></defs><rect x="-400" width="1200" height="150" fill="url(#r7c)"/><circle cx="300" cy="34" r="80" fill="url(#r7h)"/><path d="M-400 120l130-34 110 28 130-40 120 34 110-26 90 30 120-34 130 36 160-30v96H-400z" fill="#8F2630"/><path d="M300 34l-52 50-26 14-66 52h144z" fill="#4A0B14"/><path d="M300 34l40 44 30 14 60 58H300z" fill="#B5373B"/><path d="M130 146C200 144 236 138 232 124s-10-18 20-26 34-14 26-26 4-22 22-34" fill="none" stroke="#FFF3D6" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="34" r="11" fill="#FBE7A8"/></svg>' +
+    '<div class="reto7-txt"><h3>' + t('Empieza con 7 días gratis') + '</h3><p>' + t('Una cosa corta al día para {ruta}. Se lo pides a Jan por WhatsApp y te manda tu guía.').replace('{ruta}', t(rutaReto())) + '</p>' +
+    '<a class="btn" data-reto href="' + esc(urlReto()) + '" target="_blank" rel="noopener">' + ICO_WA + t('Quiero mis 7 días') + '</a></div></div>';
+}
+document.addEventListener('click', function (ev) { if (ev.target.closest('[data-reto]')) marca('reto-7-dias'); });
 // ---------- Todos los planes (igual que en la web) ----------
 var PLANES_WEB = [
   { nombre: 'Esencial', variantes: [
@@ -681,6 +709,12 @@ Object.assign(TR, {
   'Envíale tu resultado a Jan por WhatsApp y te contesta en menos de 5 minutos.': { ca: 'Envia el teu resultat a en Jan per WhatsApp i et respon en menys de 5 minuts.', en: 'Send your result to Jan on WhatsApp and he\'ll reply in under 5 minutes.' },
   'Tu mensaje ya está escrito:': { ca: 'El teu missatge ja està escrit:', en: 'Your message is ready:' },
   'Pulsa el botón': { ca: 'Prem el botó', en: 'Tap the button' },
+  'Empieza con 7 días gratis': { ca: 'Comença amb 7 dies gratis' },
+  'Quiero mis 7 días': { ca: 'Vull els meus 7 dies' },
+  'Probar 7 días gratis': { ca: 'Provar 7 dies gratis' },
+  'Una cosa corta al día para {ruta}. Se lo pides a Jan por WhatsApp y te manda tu guía.': { ca: 'Una cosa curta al dia per {ruta}. L\'hi demanes a en Jan per WhatsApp i t\'envia la teva guia (en castellà).' },
+  '¡Hola Jan! Soy {nombre} y acabo de hacer el test. Quiero los 7 días gratis para {ruta}.': { ca: 'Hola Jan! Soc {nombre} i acabo de fer el test. Vull els 7 dies gratis per {ruta}.' },
+  'perder grasa': { ca: 'perdre greix' }, 'ganar músculo': { ca: 'guanyar múscul' }, 'perder grasa y ganar músculo': { ca: 'perdre greix i guanyar múscul' }, 'empezar desde cero': { ca: 'començar des de zero' },
   'Dale a enviar': { ca: 'Dona-li a enviar', en: 'Hit send' },
   'Jan te responde': { ca: 'En Jan et respon', en: 'Jan replies' },
   'Enviar por WhatsApp': { ca: 'Enviar per WhatsApp', en: 'Send on WhatsApp' },
