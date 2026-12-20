@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B0A10">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Tus 7 días · Método Tesón</title>
+<meta property="og:title" content="Tus 7 días · Método Tesón">
+<meta property="og:description" content="Una cosa corta al día. Mañana es tu día 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="reto.css">
+</head>
+<body data-clave="reto7-cero">
+<header class="hero">
+  <svg class="escena" viewBox="0 0 400 780" preserveAspectRatio="xMidYMax slice" aria-label="Tu subida: los 7 días hasta la cima">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B0A10"/><stop offset=".2" stop-color="#4A0E18"/><stop offset=".4" stop-color="#A3282A"/><stop offset=".55" stop-color="#E8703A"/><stop offset=".64" stop-color="#F6A458"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".25" stop-color="#FBD98A" stop-opacity=".75"/><stop offset="1" stop-color="#F6A458" stop-opacity="0"/></radialGradient>
+      <radialGradient id="perla" cx=".38" cy=".3"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".6" stop-color="#FBE7A8"/><stop offset="1" stop-color="#E2B95A"/></radialGradient>
+      <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D0494B"/><stop offset="1" stop-color="#8C1E26"/></linearGradient>
+      <linearGradient id="som" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E0F19"/><stop offset="1" stop-color="#3A0810"/></linearGradient>
+      <linearGradient id="lejos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4474A"/><stop offset="1" stop-color="#D98579"/></linearGradient>
+      <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#250A0E"/><stop offset="1" stop-color="#1E1516"/></linearGradient>
+    </defs>
+    <rect x="-3000" width="6400" height="780" fill="url(#cielo)"/>
+    <g fill="#FFE9C0"><circle cx="372" cy="66" r="1.5"/><circle cx="330" cy="34" r="1.1"/><circle cx="388" cy="140" r="1.2"/><circle cx="300" cy="84" r="1"/><circle cx="-60" cy="90" r="1.4"/><circle cx="470" cy="80" r="1.4"/><circle cx="540" cy="150" r="1.2"/></g>
+    <g class="rayos" id="rayos" fill="#FFE3A0" opacity=".16"><path d="M262 296L236-60h52zM262 296L420-40l50 34zM262 296L560 120l26 56zM262 296L90-50 40-18zM262 296L-60 130l-20 54zM262 296L620 330v54zM262 296L-110 340v50z"/></g>
+    <circle class="sol" id="sol" cx="262" cy="296" r="150" fill="url(#halo)" opacity=".55"/>
+    <path class="f" d="M-600 480l120-70 110 60 130-86 110 70 90-44 80 52 120-60 60 44 90-58 100 60 90-50 120 70 130-70 150 66v300H-600z" fill="url(#lejos)" opacity=".75"/>
+    <path class="f" d="M-600 560l140-70 120 58 130-80 100 60 110-66 90 62L300 520l90-60 100 66 120-74 150 80 140-50 100 60v300H-600z" fill="#7A1620"/>
+    <path d="M262 312L206 384l-34 20-62 98-46 30-70 106H262z" fill="url(#som)"/>
+    <path d="M262 312l40 52 22 12 58 92 44 34 74 136H262l-10-130 18-92z" fill="url(#luz)"/>
+    <path d="M262 312l-30 39 14 8 12-8 10 16 14-12 12 12 2-9z" fill="#FFF1DC"/>
+    <path class="f" d="M-600 650q160-50 330-22t330-8 280 6 340-16 320 30v160H-600z" fill="url(#suelo)"/>
+    <g fill="#14060A"><path d="M22 668l14-36 14 36zM26 650l10-30 10 30zM350 662l15-40 15 40zM354 642l11-32 11 32zM378 668l11-30 11 30zM-60 670l14-36 14 36zM480 664l15-40 15 40zM520 668l12-32 12 32z"/></g>
+    <path id="ruta" d="M70 728C150 722 236 722 236 690S120 664 118 634s112-28 116-58-76-34-74-62 84-22 88-50-54-34-46-60 50-30 60-92" fill="none" stroke="#2A090E" stroke-opacity=".55" stroke-width="15" stroke-linecap="round"/>
+    <path d="M70 728C150 722 236 722 236 690S120 664 118 634s112-28 116-58-76-34-74-62 84-22 88-50-54-34-46-60 50-30 60-92" fill="none" stroke="#C98B82" stroke-width="7" stroke-linecap="round"/>
+    <path id="hecha" d="M70 728C150 722 236 722 236 690S120 664 118 634s112-28 116-58-76-34-74-62 84-22 88-50-54-34-46-60 50-30 60-92" fill="none" stroke="#FFF3D6" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="262" cy="300" r="21" fill="url(#perla)"/>
+    <g id="etapas"></g>
+    <g id="yo" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-19v-14M0-19l-5 16M0-19l5 16M-9-45l9 12 9-12" /></g><circle cx="0" cy="-42" r="5.4" fill="currentColor"/></g>
+  </svg>
+  <div class="env txt">
+    <span class="marca"><img src="icons/icono-192.png" alt="" width="34" height="34">Método Tesón</span>
+    <h1>Tus 7&nbsp;días</h1>
+    <p>Para empezar desde cero con una cosa corta al día. Mañana es tu día&nbsp;1.</p>
+  </div>
+</header>
+
+<div class="avance"><div class="env">
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <p id="cuenta" aria-live="polite"></p>
+</div></div>
+
+<main>
+<div class="env">
+  <ol class="dias">
+    <li class="dia" id="d1"><div class="ficha">
+      <div class="tope"><span class="n">1</span><div><h2>Sal a caminar</h2><span class="t">Cuando te vaya bien</span></div></div>
+      <div class="mas">10 min</div>
+      <svg class="huellas" viewBox="0 0 320 34" aria-hidden="true"></svg>
+      <p>Solo diez minutos, a tu paso. Si puedes hablar mientras caminas, vas bien.</p>
+    </div></li>
+
+    <li class="dia der" id="d2"><div class="ficha">
+      <div class="tope"><span class="n">2</span><div><h2>Tus primeros ejercicios</h2><span class="t">Unos 8 minutos, en casa</span></div></div>
+      <p>Haz una vuelta a estos cuatro, con calma, y descansa lo que necesites entre uno y otro. Si te ves bien, haz otra.</p>
+      <ul class="ejs">
+        <li><svg data-ej="Marcha en el sitio"></svg><span class="linea"><b>Marcha en el sitio</b><em>20</em></span><small>10 con cada pierna. Más fácil: levanta menos la rodilla</small></li>
+        <li><svg data-ej="Sentarse y levantarse"></svg><span class="linea"><b>Sentarse y levantarse</b><em>8</em></span><small>Más fácil: ayúdate con las manos</small></li>
+        <li><svg data-ej="Flexiones en la pared"></svg><span class="linea"><b>Flexiones en la pared</b><em>8</em></span><small>Más fácil: ponte más cerca de la pared</small></li>
+        <li><svg data-ej="Puente de glúteo"></svg><span class="linea"><b>Puente de glúteo</b><em>8</em></span><small>Más fácil: sube un poco menos</small></li>
+      </ul>
+    </div></li>
+
+    <li class="dia" id="d3"><div class="ficha comida">
+      <div class="tope"><span class="n">3</span><div><h2>Un plato completo</h2><span class="t">En la comida o en la cena</span></div></div>
+      <p>Sin pesar nada. Con mirar el plato basta:</p>
+      <img class="plato" src="img/cero3.webp" width="780" height="780" loading="lazy" alt="Plato con brócoli, tomate, huevo y garbanzos">
+      <div class="partes"><div style="--c:#7DBE6A"><b>Verdura</b>medio plato</div><div style="--c:#F3C54B"><b>Proteína</b>un cuarto</div><div style="--c:#D9A36A"><b>Hidratos</b>un cuarto</div></div>
+    </div></li>
+
+    <li class="dia der" id="d4"><div class="ficha">
+      <div class="tope"><span class="n">4</span><div><h2>Ponle un momento</h2><span class="t">2 minutos</span></div></div>
+      <p>Es más fácil ser constante si lo juntas con algo que ya haces cada día. Por ejemplo: «Después de comer, camino 10 minutos».</p>
+      <label class="nota">Después de…<textarea id="m1" rows="1" maxlength="150" placeholder="comer, dejar a los niños, el café"></textarea></label>
+      <label class="nota">Voy a…<textarea id="m2" rows="1" maxlength="150" placeholder="caminar 10 minutos"></textarea></label>
+      <p>Y hoy, hazlo una vez.</p>
+    </div></li>
+
+    <li class="dia" id="d5"><div class="ficha">
+      <div class="tope"><span class="n">5</span><div><h2>Los mismos, un poco más</h2><span class="t">Unos 10 minutos, en casa</span></div></div>
+      <p>Los cuatro ejercicios del día 2, con un par de repeticiones más.</p>
+      <ul class="sube">
+        <li>Marcha en el sitio<s>20</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg><em>24</em></li>
+        <li>Sentarse y levantarse<s>8</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg><em>10</em></li>
+        <li>Flexiones en la pared<s>8</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg><em>10</em></li>
+        <li>Puente de glúteo<s>8</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg><em>10</em></li>
+      </ul>
+      <p class="sub">Si el primer día te costó mucho, repítelo igual. También cuenta.</p>
+    </div></li>
+
+    <li class="dia der" id="d6"><div class="ficha comida">
+      <div class="tope"><span class="n">6</span><div><h2>Suma una fruta</h2><span class="t">En el postre o la merienda</span></div></div>
+      <p>No quites nada: solo añade una pieza de fruta a lo que ya comes. Con yogur y unas nueces está muy buena.</p>
+      <img class="plato" src="img/fruta.webp" width="780" height="780" loading="lazy" alt="Bol de yogur con plátano, fresas y nueces">
+    </div></li>
+
+    <li class="dia" id="d7"><div class="ficha">
+      <div class="tope"><span class="n">7</span><div><h2>Mira lo que has hecho</h2><span class="t">5 minutos</span></div></div>
+      <p>Empezar es lo que más cuesta, y ya lo has hecho. Apúntalo y lo tienes a mano para la llamada.</p>
+      <label class="nota">Lo que más me ha gustado<textarea id="n1" rows="2" maxlength="300"></textarea></label>
+      <label class="nota">Lo que más me ha costado<textarea id="n2" rows="2" maxlength="300"></textarea></label>
+      <label class="nota">Lo que quiero mantener<textarea id="n3" rows="2" maxlength="300"></textarea></label>
+    </div></li>
+  </ol>
+</div>
+
+<section class="llegada" id="llamada"><div class="env">
+  <svg class="astro" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="120" fill="url(#halo)" opacity=".8"/><circle r="44" fill="url(#perla)"/><path d="M-10 20v-40M-10-20h26l-7 9 7 9h-26" fill="none" stroke="#8A5A1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Tu llamada con Jan</h2>
+  <p>Al día siguiente, 15 minutos. Vemos cómo te ha ido y te cuento cómo podrías seguir.</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/34681193409?text=Hola%20Jan%2C%20estoy%20con%20los%207%20d%C3%ADas.%20Te%20cuento%20c%C3%B3mo%20voy%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.600 18.700z"/></svg>Escribir a Jan</a>
+</div></section>
+
+<section class="sigue">
+  <div class="env"><h2>Y esto es solo el principio</h2><p>Estos 7 días son una guía corta. Tu plan se hace a tu medida y lo llevas en la app.</p></div>
+  <div class="moviles" tabindex="0" role="region" aria-label="Pantallas de la app">
+    <figure><div class="tel"><img src="img/app-dieta.webp" loading="lazy" alt="Pantalla de la dieta en la app"></div><figcaption><b>Tu menú entero</b>Con cantidades, cambios y la lista de la compra.</figcaption></figure>
+    <figure><div class="tel"><img src="img/app-ejercicio.webp" loading="lazy" alt="Pantalla de un ejercicio en la app"></div><figcaption><b>Tu rutina completa</b>Cada ejercicio en vídeo y tus pesos apuntados.</figcaption></figure>
+    <figure><div class="tel"><img src="img/app-chat.webp" loading="lazy" alt="Pantalla del chat con Jan en la app"></div><figcaption><b>Jan contigo</b>Le escribes cuando dudas y cada semana revisa cómo vas.</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="env">
+  <p>Es una guía orientativa. Si tienes una lesión, una enfermedad o una alergia, estás embarazada o tomas medicación, escribe a Jan antes de empezar. Si notas dolor en un ejercicio, para.</p>
+  <p>Las pantallas de la app son de una clienta de ejemplo. Lo que marcas y escribes aquí se guarda solo en tu móvil. <a href="https://metodoteson.com/web/privacidad.html">Privacidad</a></p>
+</div></footer>
+
+<script src="reto.js"></script>
+</body>
+</html>
