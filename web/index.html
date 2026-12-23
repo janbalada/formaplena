@@ -142,6 +142,8 @@ section[id], main[id] { scroll-margin-top: 84px; }
 }
 /* 08/12/2026 (28): en móviles muy estrechos (320–370 px) el selector de idioma quedaba fuera de la pantalla */
 @media (max-width: 370px) { .cab nav a[href="#metodo"] { display: none; } }
+@media (max-width: 425px) { .cab.con-blog nav a[href="#metodo"] { display: none; } }
+@media (max-width: 340px) { .cab.con-blog nav { gap: 7px; font-size: 13px; } }
 
 /* Portada */
 .portada { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 40px 72px; }
@@ -347,9 +349,10 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
   <header class="cab">
     <a class="marca" href="#inicio"><i>T</i>Método Tesón</a>
     <nav aria-label="Secciones">
-      <a href="#metodo">Método</a><a href="#incluye">Qué incluye</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a href="#metodo">Método</a><a href="#incluye">Qué incluye</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="/web/blog/" data-desde="2026-12-25T08:00:00+01:00" hidden>Blog</a>
       <label class="idioma" data-no-tr><span class="sr">Idioma</span><select class="js-idioma" aria-label="Idioma"><option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option></select></label>
     </nav>
+    <script>document.querySelectorAll('[data-desde]').forEach(function(a){if(Date.now()>=Date.parse(a.getAttribute('data-desde'))){a.hidden=false;a.closest('.cab').classList.add('con-blog')}});</script>
     <div class="cab-btns">
       <a class="cab-btn blanco js-test" href="https://metodoteson.com/web/test.html" target="_blank" rel="noopener">Prueba</a>
       <a class="cab-btn rojo js-wa" href="https://wa.me/34681193409" target="_blank" rel="noopener">Contáctame</a>

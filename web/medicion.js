@@ -92,7 +92,7 @@
     c.setAttribute('aria-label', 'Cookies');
     c.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#1E1516;color:#FAF7F7;border:1px solid #3E2C2D;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:500 14px/1.45 Inter,system-ui,sans-serif';
     // El permiso se guarda una vez para toda la web, así que el aviso nombra todo lo que la web puede cargar con él: Google Analytics y el píxel de Meta de la portada
-    c.innerHTML = '<p style="margin:0 0 10px">' + x.meta + ' <a href="privacidad.html" style="color:#F2C9CB">' + x.mas + '</a></p>' +
+    c.innerHTML = '<p style="margin:0 0 10px">' + x.meta + ' <a href="/web/privacidad.html" style="color:#F2C9CB">' + x.mas + '</a></p>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end">' +
       '<button type="button" data-m="no" style="font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid #6E5F65;background:transparent;color:#FAF7F7;cursor:pointer">' + x.no + '</button>' +
       '<button type="button" data-m="si" style="font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:0;background:#FAF7F7;color:#800E13;cursor:pointer">' + x.si + '</button></div>';
