@@ -151,6 +151,15 @@ section[id], main[id] { scroll-margin-top: 84px; }
 .portada h1 em { font-style: normal; background: var(--grad-txt); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .portada .entrada { font-size: 19px; color: var(--muted); max-width: 33em; margin-top: 22px; }
 .portada .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+/* 23/12/2026: cinta de los 7 días gratis, arriba del todo */
+.cinta7 { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 11px 18px 12px; border-radius: 18px; background: var(--oro); color: #2B1A06; text-decoration: none; transition: background .15s ease; }
+.cinta7:hover { background: #F2D787; }
+.cinta7:focus-visible { outline: 3px solid #FAF7F7; outline-offset: 3px; }
+.cinta7 b { display: block; font-family: var(--f-disp); font-weight: 900; font-size: 20px; line-height: 1.2; }
+.cinta7 small { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.cinta7 i { font-style: normal; font-weight: 800; font-size: 24px; line-height: 1; }
+@media (min-width: 700px) { .cinta7 > span { display: flex; align-items: baseline; gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .cinta7 { transition: none; } }
 .portada .datos { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
 .portada .datos div { font-size: 14px; color: var(--muted); }
 .portada .datos b { display: block; font-family: var(--f-disp); font-size: 26px; color: var(--ink); font-weight: 800; }
@@ -360,6 +369,8 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
   </header>
 
   <main id="inicio">
+    <!-- 23/12/2026: los 7 días gratis que ofrecen los vídeos. Va arriba porque en el móvil, en la primera visita, el aviso de cookies tapa los botones. La guía está en castellano: en.html no la lleva -->
+    <a class="cinta7 js-7dias" href="7dias.html"><span><b>Pide tus 7 días gratis</b><small>Una cosa corta al día, sin gimnasio</small></span><i aria-hidden="true">→</i></a>
     <section class="portada">
       <div>
         <p class="etiqueta">Entrenador personal online · entreno y nutrición</p>
@@ -735,6 +746,8 @@ var WEB = {
   var UTM_Q = (function () { var q = new URLSearchParams(location.search), s = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = String(q.get(k) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40); if (v) s += '&' + k + '=' + encodeURIComponent(v); }); return s; })();
   window.FP_ENLACES_TEST = function () { document.querySelectorAll('.js-test').forEach(function (a) { a.href = 'https://metodoteson.com/web/test.html?lang=' + (window.FP_LANG || 'es') + (ref ? '&ref=' + encodeURIComponent(ref) : '') + UTM_Q; }); };
   window.FP_ENLACES_TEST();
+  // 23/12/2026: el enlace a los 7 días gratis lleva las etiquetas de campaña y el código de amigo
+  document.querySelectorAll('.js-7dias').forEach(function (a) { var s = (ref ? '&ref=' + encodeURIComponent(ref) : '') + UTM_Q; a.href = '7dias.html' + (s ? '?' + s.slice(1) : ''); a.addEventListener('click', function () { if (window.MT_EVENTO) MT_EVENTO('clic_7dias', { pagina: location.pathname }); }); });
   document.getElementById('anio').textContent = new Date().getFullYear();
   var c = WEB.contacto, links = [];
   if (c.whatsapp) links.push('<a href="https://wa.me/' + c.whatsapp + '" target="_blank" rel="noopener">WhatsApp · ' + c.whatsapp.slice(2).replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4') + '</a>');
