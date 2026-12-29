@@ -1,5 +1,9 @@
 // Blog «Ciencia con Tesón»: filtros por objetivo, vídeo al tocar y «leído al 75 %». Sin librerías.
 (function () {
+  // Artículos con fecha: la tarjeta sale sola a partir de «data-desde»; antes, no está en la lista
+  document.querySelectorAll('.tarjeta[data-desde]').forEach(function (t) {
+    if (Date.now() >= Date.parse(t.dataset.desde)) t.hidden = false; else t.remove();
+  });
   var botones = document.querySelectorAll('.filtros button');
   botones.forEach(function (b) {
     b.addEventListener('click', function () {
